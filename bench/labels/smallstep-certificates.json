@@ -17,6 +17,13 @@
       "verdict": "tp"
     },
     {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 617,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "acme/challenge.go",
       "line": 1800,
       "rule_id": "go.ecdsa.VerifyASN1",
@@ -212,6 +219,20 @@
       "verdict": "tp"
     },
     {
+      "file": "api/api_test.go",
+      "line": 1501,
+      "rule_id": "go.x509.DSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "api/api_test.go",
+      "line": 1502,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "api/ssh_test.go",
       "line": 39,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -219,6 +240,13 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "api/ssh_test.go",
+      "line": 207,
+      "rule_id": "go.x509.SHA1WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "authority/authorize_test.go",
@@ -233,6 +261,20 @@
       "verdict": "tp"
     },
     {
+      "file": "authority/provisioner/aws.go",
+      "line": 63,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/provisioner/aws_test.go",
+      "line": 317,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "authority/provisioner/aws_test.go",
       "line": 319,
       "rule_id": "go.rsa.GenerateKey",
@@ -240,6 +282,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "authority/provisioner/aws_test.go",
+      "line": 579,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "authority/provisioner/aws_test.go",
@@ -404,6 +453,20 @@
       }
     },
     {
+      "file": "authority/provisioner/utils_test.go",
+      "line": 434,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/provisioner/utils_test.go",
+      "line": 542,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "authority/ssh_test.go",
       "line": 139,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -545,10 +608,80 @@
       "verdict": "tp"
     },
     {
+      "file": "authority/tls_test.go",
+      "line": 968,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 969,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1186,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1187,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1390,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1391,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "ca/ca_test.go",
       "line": 70,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 315,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 316,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 674,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 675,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "ca/client.go",
@@ -560,6 +693,13 @@
       }
     },
     {
+      "file": "ca/client.go",
+      "line": 1453,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "ca/client_test.go",
       "line": 113,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -567,6 +707,13 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "cas/cloudcas/certificate.go",
+      "line": 101,
+      "rule_id": "go.x509.MarshalPKCS1PublicKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cas/cloudcas/certificate_test.go",
@@ -590,6 +737,62 @@
       "verdict": "tp"
     },
     {
+      "file": "cas/cloudcas/cloudcas_test.go",
+      "line": 297,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 289,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 289,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 289,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 291,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 291,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas.go",
+      "line": 291,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 335,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "cas/softcas/softcas_test.go",
       "line": 414,
       "rule_id": "go.rsa.GenerateKey",
@@ -597,6 +800,41 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 428,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 437,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 438,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 459,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 460,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cas/softcas/softcas_test.go",
@@ -615,6 +853,118 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 523,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 524,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 545,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 546,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 576,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 722,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 933,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 934,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 935,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 936,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 937,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 938,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 939,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 940,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 941,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/softcas/softcas_test.go",
+      "line": 942,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cas/stepcas/stepcas_test.go",
@@ -674,6 +1024,27 @@
       }
     },
     {
+      "file": "cas/vaultcas/vaultcas.go",
+      "line": 216,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/vaultcas/vaultcas.go",
+      "line": 218,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cas/vaultcas/vaultcas.go",
+      "line": 220,
+      "rule_id": "go.x509.Ed25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "internal/cryptoutil/cryptoutil_test.go",
       "line": 74,
       "rule_id": "go.rsa.GenerateKey",
@@ -705,6 +1076,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "scep/authority_test.go",
+      "line": 121,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "scep/authority_test.go",
@@ -767,6 +1145,62 @@
       "verdict": "tp"
     },
     {
+      "file": "test/integration/scep/common_test.go",
+      "line": 470,
+      "rule_id": "go.x509.SHA1WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 280,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 282,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 284,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 321,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 323,
+      "rule_id": "go.x509.DSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 325,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 327,
+      "rule_id": "go.x509.Ed25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "test/integration/scep/windows_go1.23_test.go",
       "line": 47,
       "rule_id": "go.rsa.GenerateKey",
@@ -783,6 +1217,41 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "webhook/options_test.go",
+      "line": 54,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "webhook/options_test.go",
+      "line": 63,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "webhook/options_test.go",
+      "line": 78,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "webhook/options_test.go",
+      "line": 131,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "webhook/options_test.go",
+      "line": 152,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     }
   ],
   "missed": [

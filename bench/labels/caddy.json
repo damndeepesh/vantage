@@ -252,6 +252,27 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 136,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 137,
+      "rule_id": "go.x509.DSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 138,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     }
   ],
   "missed": []

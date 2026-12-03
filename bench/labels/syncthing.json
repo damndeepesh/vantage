@@ -14,6 +14,20 @@
       }
     },
     {
+      "file": "cmd/dev/stvanity/main.go",
+      "line": 185,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/dev/stvanity/main.go",
+      "line": 187,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "lib/signature/signature.go",
       "line": 30,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -21,6 +35,13 @@
       "params": {
         "curve": "P-521"
       }
+    },
+    {
+      "file": "lib/signature/signature.go",
+      "line": 36,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "lib/signature/signature.go",
@@ -35,6 +56,20 @@
       "verdict": "tp"
     },
     {
+      "file": "lib/signature/signature.go",
+      "line": 146,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
+      "line": 117,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "lib/tlsutil/tlsutil.go",
       "line": 119,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -45,9 +80,30 @@
     },
     {
       "file": "lib/tlsutil/tlsutil.go",
+      "line": 126,
+      "rule_id": "go.x509.PureEd25519",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
       "line": 127,
       "rule_id": "go.ed25519.GenerateKey",
       "verdict": "tp"
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
+      "line": 284,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
+      "line": 286,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     }
   ],
   "missed": []

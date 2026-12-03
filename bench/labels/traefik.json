@@ -11,6 +11,104 @@
       "verdict": "tp"
     },
     {
+      "file": "integration/acme_test.go",
+      "line": 144,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 167,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 190,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 214,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 235,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 240,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 265,
+      "rule_id": "go.x509.ECDSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 286,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 308,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 329,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 349,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 369,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 389,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "integration/acme_test.go",
+      "line": 412,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "integration/fixtures/ocsp/gencert.go",
       "line": 31,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -29,6 +127,13 @@
       }
     },
     {
+      "file": "integration/fixtures/ocsp/gencert.go",
+      "line": 83,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/api/handler_certificate_test.go",
       "line": 30,
       "rule_id": "go.rsa.GenerateKey",
@@ -36,6 +141,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "pkg/api/handler_certificate_test.go",
+      "line": 75,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/middlewares/auth/digest_auth_request_test.go",
@@ -60,6 +172,20 @@
       "params": {
         "key_bits": "4096"
       }
+    },
+    {
+      "file": "pkg/provider/acme/account.go",
+      "line": 38,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/provider/acme/account.go",
+      "line": 61,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/provider/kubernetes/crd/kubernetes.go",
@@ -249,6 +375,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "pkg/tls/generate/generate.go",
+      "line": 50,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     }
   ],
   "missed": [],

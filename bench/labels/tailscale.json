@@ -50,6 +50,13 @@
       }
     },
     {
+      "file": "cmd/derper/cert.go",
+      "line": 230,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "cmd/derper/cert_test.go",
       "line": 38,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -57,6 +64,13 @@
       "params": {
         "curve": "P-224"
       }
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 118,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cmd/derper/ipcert.go",
@@ -69,12 +83,26 @@
     },
     {
       "file": "cmd/derper/ipcert.go",
+      "line": 126,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
       "line": 406,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 428,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cmd/derper/ipcert_test.go",
@@ -118,15 +146,6 @@
     {
       "file": "cmd/tailscale/cli/debug.go",
       "line": 1257,
-      "rule_id": "go.tls.X25519",
-      "verdict": "tp",
-      "params": {
-        "curve": "X25519"
-      }
-    },
-    {
-      "file": "cmd/tailscale/cli/debug.go",
-      "line": 1257,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
@@ -143,6 +162,15 @@
       }
     },
     {
+      "file": "cmd/tailscale/cli/debug.go",
+      "line": 1257,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
       "file": "cmd/tailscale/cli/ssh_test.go",
       "line": 27,
       "rule_id": "go.ed25519.GenerateKey",
@@ -156,6 +184,20 @@
       "params": {
         "key_bits": "unknown"
       }
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1422,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1444,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "cmd/tsidp/tsidp_test.go",
@@ -201,6 +243,27 @@
       "params": {
         "curve": "X25519"
       }
+    },
+    {
+      "file": "control/controlclient/sign_supported.go",
+      "line": 43,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "control/controlclient/sign_supported_test.go",
+      "line": 34,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "control/controlclient/sign_supported_test.go",
+      "line": 40,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "derp/derphttp/derphttp_ipcert_test.go",
@@ -261,6 +324,27 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 330,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 347,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 360,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "feature/acme/certstore.go",
@@ -339,12 +423,75 @@
     },
     {
       "file": "prober/tls_test.go",
+      "line": 32,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 33,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 47,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 48,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
       "line": 59,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "4096"
       }
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 66,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 188,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 211,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 224,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 275,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "ssh/tailssh/hostkeys.go",
@@ -417,6 +564,20 @@
       "params": {
         "key_bits": "1024"
       }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 134,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 143,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "tempfork/acme/jws_test.go",
@@ -555,6 +716,20 @@
       "line": 1032,
       "rule_id": "go.ed25519.Verify",
       "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1223,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1228,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",
@@ -831,6 +1006,34 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 56,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 101,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 153,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 154,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "types/key/disco.go",

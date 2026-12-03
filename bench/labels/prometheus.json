@@ -20,6 +20,13 @@
       }
     },
     {
+      "file": "discovery/stackit/server_test.go",
+      "line": 66,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "model/relabel/relabel.go",
       "line": 417,
       "rule_id": "go.md5.Sum",

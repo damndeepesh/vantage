@@ -380,6 +380,20 @@
       }
     },
     {
+      "file": "jose-util/generator/utils.go",
+      "line": 80,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "jose-util/generator/utils.go",
+      "line": 90,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "jwk.go",
       "line": 179,
       "rule_id": "go.sha1.Sum",

@@ -7,6 +7,15 @@
     {
       "file": "cmd/spire-agent/cli/run/run_test.go",
       "line": 1877,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 1877,
       "rule_id": "go.tls.X25519",
       "verdict": "tp",
       "params": {
@@ -15,11 +24,20 @@
     },
     {
       "file": "cmd/spire-agent/cli/run/run_test.go",
-      "line": 1877,
+      "line": 2277,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
       }
     },
     {
@@ -27,24 +45,6 @@
       "line": 2277,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
-    },
-    {
-      "file": "cmd/spire-agent/cli/run/run_test.go",
-      "line": 2277,
-      "rule_id": "go.tls.X25519",
-      "verdict": "tp",
-      "params": {
-        "curve": "X25519"
-      }
-    },
-    {
-      "file": "cmd/spire-agent/cli/run/run_test.go",
-      "line": 2277,
-      "rule_id": "go.tls.CurveP256",
-      "verdict": "tp",
-      "params": {
-        "curve": "P-256"
-      }
     },
     {
       "file": "cmd/spire-server/cli/run/run_test.go",
@@ -67,8 +67,11 @@
     {
       "file": "cmd/spire-server/cli/run/run_test.go",
       "line": 2019,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "cmd/spire-server/cli/run/run_test.go",
@@ -82,11 +85,8 @@
     {
       "file": "cmd/spire-server/cli/run/run_test.go",
       "line": 2019,
-      "rule_id": "go.tls.CurveP256",
-      "verdict": "tp",
-      "params": {
-        "curve": "P-256"
-      }
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "cmd/spire-server/cli/x509/mint.go",
@@ -100,17 +100,17 @@
     {
       "file": "pkg/agent/broker/endpoints_test.go",
       "line": 57,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
-    },
-    {
-      "file": "pkg/agent/broker/endpoints_test.go",
-      "line": 57,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkg/agent/broker/endpoints_test.go",
+      "line": 57,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "pkg/agent/client/client_test.go",
@@ -344,6 +344,69 @@
       }
     },
     {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 126,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 127,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 128,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 129,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 130,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 131,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 135,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 136,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 137,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/agent/plugin/nodeattestor/awsiid/iid_test.go",
       "line": 174,
       "rule_id": "go.rsa.SignPKCS1v15",
@@ -407,6 +470,41 @@
       }
     },
     {
+      "file": "pkg/common/diskcertmanager/cert_manager_test.go",
+      "line": 289,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/block.go",
+      "line": 85,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/block.go",
+      "line": 87,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/keys.go",
+      "line": 79,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/keys.go",
+      "line": 108,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/common/plugin/sshpop/handshake_test.go",
       "line": 34,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -448,17 +546,17 @@
     {
       "file": "pkg/common/telemetry/prometheus_test.go",
       "line": 148,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
-    },
-    {
-      "file": "pkg/common/telemetry/prometheus_test.go",
-      "line": 148,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 148,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "pkg/common/telemetry/prometheus_test.go",
@@ -490,24 +588,15 @@
     {
       "file": "pkg/common/tlspolicy/tls_helper_test.go",
       "line": 112,
-      "rule_id": "go.tls.X25519",
+      "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
-        "curve": "X25519"
+        "curve": "P-256"
       }
     },
     {
       "file": "pkg/common/tlspolicy/tls_helper_test.go",
       "line": 112,
-      "rule_id": "go.tls.CurveP256",
-      "verdict": "tp",
-      "params": {
-        "curve": "P-256"
-      }
-    },
-    {
-      "file": "pkg/common/tlspolicy/tls_helper_test.go",
-      "line": 113,
       "rule_id": "go.tls.X25519",
       "verdict": "tp",
       "params": {
@@ -521,6 +610,15 @@
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 113,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
       }
     },
     {
@@ -629,12 +727,6 @@
     {
       "file": "pkg/common/tlspolicy/tlspolicy.go",
       "line": 297,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
-    },
-    {
-      "file": "pkg/common/tlspolicy/tlspolicy.go",
-      "line": 297,
       "rule_id": "go.tls.SecP256r1MLKEM768",
       "verdict": "tp"
     },
@@ -645,13 +737,10 @@
       "verdict": "tp"
     },
     {
-      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
-      "line": 99,
-      "rule_id": "go.tls.X25519",
-      "verdict": "tp",
-      "params": {
-        "curve": "X25519"
-      }
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
@@ -660,6 +749,15 @@
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 99,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
       }
     },
     {
@@ -830,19 +928,19 @@
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
       "line": 209,
-      "rule_id": "go.tls.X25519",
+      "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
-        "curve": "X25519"
+        "curve": "P-256"
       }
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
       "line": 209,
-      "rule_id": "go.tls.CurveP256",
+      "rule_id": "go.tls.X25519",
       "verdict": "tp",
       "params": {
-        "curve": "P-256"
+        "curve": "X25519"
       }
     },
     {
@@ -863,19 +961,19 @@
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
       "line": 242,
-      "rule_id": "go.tls.X25519",
+      "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
-        "curve": "X25519"
+        "curve": "P-256"
       }
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
       "line": 242,
-      "rule_id": "go.tls.CurveP256",
+      "rule_id": "go.tls.X25519",
       "verdict": "tp",
       "params": {
-        "curve": "P-256"
+        "curve": "X25519"
       }
     },
     {
@@ -935,12 +1033,6 @@
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
       "line": 392,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
-    },
-    {
-      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
-      "line": 392,
       "rule_id": "go.tls.SecP256r1MLKEM768",
       "verdict": "tp"
     },
@@ -952,7 +1044,7 @@
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
-      "line": 422,
+      "line": 392,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
     },
@@ -967,7 +1059,7 @@
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
-      "line": 430,
+      "line": 422,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
     },
@@ -985,7 +1077,7 @@
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
-      "line": 466,
+      "line": 430,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
     },
@@ -997,6 +1089,12 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 466,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
@@ -1015,6 +1113,34 @@
       "line": 491,
       "rule_id": "go.tls.SecP384r1MLKEM1024",
       "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/util/csr.go",
+      "line": 28,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/common_test.go",
+      "line": 86,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/upstreamca_test.go",
+      "line": 117,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/upstreamca_test.go",
+      "line": 163,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/common/x509util/keyid.go",
@@ -1115,17 +1241,73 @@
     {
       "file": "pkg/server/endpoints/bundle/server_test.go",
       "line": 58,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
-    },
-    {
-      "file": "pkg/server/endpoints/bundle/server_test.go",
-      "line": 58,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/server_test.go",
+      "line": 58,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 118,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 118,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 119,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 119,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 87,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 87,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 88,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 88,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/server/plugin/keymanager/azurekeyvault/client_fake.go",
@@ -1176,6 +1358,104 @@
       "verdict": "tp"
     },
     {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1478,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1478,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1479,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1479,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/server/plugin/keymanager/keymanager.go",
       "line": 80,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -1210,6 +1490,13 @@
       "params": {
         "key_bits": "4096"
       }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip.go",
+      "line": 638,
+      "rule_id": "go.x509.ParsePKCS1PublicKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
@@ -1266,6 +1553,69 @@
       }
     },
     {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 126,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 127,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 128,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 129,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 130,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 131,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 135,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 136,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 137,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/server/plugin/nodeattestor/awsiid/iid.go",
       "line": 547,
       "rule_id": "go.rsa.VerifyPKCS1v15",
@@ -1302,6 +1652,27 @@
       }
     },
     {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 181,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/challenge.go",
+      "line": 29,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/challenge.go",
+      "line": 31,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "pkg/server/plugin/nodeattestor/tpmdevid/devid.go",
       "line": 470,
       "rule_id": "go.rsa.VerifyPKCS1v15",
@@ -1312,6 +1683,13 @@
       "line": 61,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop.go",
+      "line": 556,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_ext_test.go",
@@ -1360,12 +1738,26 @@
     },
     {
       "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 72,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
       "line": 737,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 778,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "pkg/server/plugin/upstreamauthority/gcpcas/gcpcas_test.go",
@@ -1406,8 +1798,11 @@
     {
       "file": "support/oidc-discovery-provider/config_test.go",
       "line": 178,
-      "rule_id": "go.tls.X25519MLKEM768",
-      "verdict": "tp"
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "support/oidc-discovery-provider/config_test.go",
@@ -1421,15 +1816,6 @@
     {
       "file": "support/oidc-discovery-provider/config_test.go",
       "line": 178,
-      "rule_id": "go.tls.CurveP256",
-      "verdict": "tp",
-      "params": {
-        "curve": "P-256"
-      }
-    },
-    {
-      "file": "support/oidc-discovery-provider/main_test.go",
-      "line": 30,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
     },
@@ -1441,6 +1827,12 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "support/oidc-discovery-provider/main_test.go",
+      "line": 30,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
     },
     {
       "file": "test/fixture/nodeattestor/x509pop/generate.go",
@@ -1489,6 +1881,62 @@
     },
     {
       "file": "test/testkey/keys.go",
+      "line": 30,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 53,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 76,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 99,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 122,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 146,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 170,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 194,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
       "line": 317,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -1531,6 +1979,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "test/util/cert_fixtures.go",
+      "line": 72,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
       "file": "test/util/cert_generation.go",

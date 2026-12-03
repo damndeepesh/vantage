@@ -14,6 +14,20 @@
       }
     },
     {
+      "file": "client/pkg/transport/listener.go",
+      "line": 354,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "client/pkg/transport/listener_test.go",
+      "line": 632,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
       "file": "server/etcdserver/api/membership/cluster.go",
       "line": 237,
       "rule_id": "go.sha1.Sum",
@@ -42,6 +56,13 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "tests/e2e/utils.go",
+      "line": 233,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     }
   ],
   "missed": []
