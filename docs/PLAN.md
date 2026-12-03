@@ -9,20 +9,20 @@ Product: open-source (Apache-2.0) CLI that inventories quantum-vulnerable crypto
 4. **Rules are data, not code.** Algorithm registry, exposure rules, replacement advice, milestone mapping are versioned data files with source URL, evidence tag, `verified_on`. [U] rules stay out of the default pack.
 5. **Don't build what's free.** Container/filesystem inventory = import Trivy/cbomkit output.
 6. **One feature per branch**, tests, `make check` green, `wip:` checkpoints; ship small.
-7. **Market gates are real.** Phases 3+ depend on buyer evidence from Phase 0, not on enthusiasm.
+7. **Market gates are real.** Phases 1-2 proceed regardless (they build the credibility asset). The week-8 Phase 0 review decides whether Phase 3+ starts; if the gate fails, stop at the free OSS tool.
 
 ## 1. Phase map
 | # | Phase | Weeks | Output | Gate to continue |
 |---|---|---|---|---|
-| 0 | Validate buyers (parallel with everything) | 1-8 | 20 interviews, outreach list, price test | ≥8 name a budget owner + current workaround; ≥3 would pay (else stop at OSS) |
-| 1 | Core model, registry, writers | 1-3 | Finding model, algorithm registry (data), JSON/CBOM/SARIF writers, walker, CLI | CBOM validates against official schema; SARIF uploads |
-| 2 | First detector + accuracy harness | 3-6 | Detector for language #1, labelled corpus, P/R report | Published P/R on ≥50 labelled repos; findings explainable |
-| 3 | Endpoint probe (TLS/SSH/certs) | 6-8 | PQ group detection, SSH KEX list, cert parsing | Matches known servers (Cloudflare PQ yes, classical-only no) |
-| 4 | Policy, baseline, diff | 8-10 | Policy pack v1, baseline file, PR diff, exposure scoring | Diff stable across runs; every rule cites a source |
-| 5 | CI packaging + v0.1 launch | 10-12 | GitHub composite Action, SARIF, release pipeline, docs, benchmark post | Fresh-machine install <60s; HN/PKI launch done |
-| 6 | Coverage expansion | 12-20 | Languages #2-#4, config/IaC, binary strings, CBOM import | Each language ships only with its own P/R numbers |
-| 7 | Hosted evidence layer (closed repo) | 14-26 | History, tracker, reassessment states, exports, signed CBOM | ≥3 design partners committed (Phase 0 gate) |
-| 8 | Enterprise & scale | 26+ | SSO, roles, audit trail, ticketing, cloud discovery, collector | Paying customers asking for each item |
+| 0 | Validate buyers (parallel; gates Phase 3+) | 1-8 | 20 interviews, outreach list, price test | ≥8 name a budget owner + current workaround; ≥3 would pay (else stop at OSS) |
+| 1 | Core model, fingerprint, registry, writers | 1-4 | Finding model, algorithm registry (data), JSON/CBOM/SARIF writers, walker, CLI | CBOM validates against official schema; SARIF uploads |
+| 2 | First detector + accuracy harness | 4-8 | Detector for language #1, labelled corpus, P/R report | Published P/R on ≥50 labelled repos; findings explainable |
+| 3 | Endpoint probe (3a groups/KEX, 3b certs) | 9-12 | PQ group detection, SSH KEX list, cert parsing | Matches known servers (Cloudflare PQ yes, classical-only no) |
+| 4 | Policy, baseline, diff | 12-14 | Policy pack v1, baseline file, PR diff, exposure scoring | Diff stable across runs; every rule cites a source |
+| 5 | CI packaging + v0.1 launch | 14-16 | GitHub composite Action, SARIF, release pipeline, docs, benchmark post | Fresh-machine install <60s; HN/PKI launch done |
+| 6 | Coverage expansion | 16-24 | Languages #2-#4, config/IaC, binary strings, CBOM import | Each language ships only with its own P/R numbers |
+| 7 | Hosted evidence layer (closed repo; after Phase 6, not parallel) | 24-36 | History, tracker, reassessment states, exports, signed CBOM | ≥3 design partners committed (Phase 0 gate) |
+| 8 | Enterprise & scale | 36+ | SSO, roles, audit trail, ticketing, cloud discovery, collector | Paying customers asking for each item |
 
 ## 2. Phase details
 
@@ -39,7 +39,12 @@ Product: open-source (Apache-2.0) CLI that inventories quantum-vulnerable crypto
   - Exposure derivation in `policy` (not in detectors)
   - Walker (ignore-crate semantics), JSON writer, **CBOM 1.6 writer** (cryptoProperties: assetType, algorithmProperties incl. `nistQuantumSecurityLevel`, `classicalSecurityLevel`, protocolProperties, certificateProperties), **SARIF 2.1.0 writer** (respect 10 MB / 5,000-result limits)
   - CLI: `vantage scan <path>`, `--format json|cbom|sarif`, exit codes
-- Exit: CBOM validates with cyclonedx-cli against the official 1.6 schema in CI; SARIF accepted by GitHub code scanning on a test repo; deterministic output (same input, same bytes); 100% of enum paths tested.
+  - **Fingerprint** (stable finding identity): rule id + algorithm + enclosing symbol + normalized snippet hash, never the line number; survives renames; feeds SARIF `partialFingerprints`
+  - **Suppressions** (reason + optional expiry) and test-code path classification, so the Phase 2 harness can label false positives
+  - **Partial-scan semantics:** parse failure/timeout is reported per file with a distinct exit code; limits for max file size, skip binary/generated/vendored, per-file timeout
+  - Config precedence (`.vantage.toml` < flags), JSON output carries a schema version; honour `NO_COLOR`, severity never colour-only, plain-text mode
+- Exit: CBOM validates with cyclonedx-cli against the official 1.6 schema in CI; SARIF validates offline against the 2.1.0 schema in CI and is accepted by GitHub code scanning on a test repo (manual, once); deterministic output (same input, same bytes); fingerprint unchanged when lines shift or files are renamed (tested); all enum paths tested.
+- Before seeding the registry: close research backlog items 1, 3, 5 (PQC-KNOWLEDGE §9).
 - Dependencies: none new beyond clap/serde (+ `ignore`, serde-sarif if kept after review).
 - Risks: over-modelling (mitigate: `#[non_exhaustive]`, only fields writers need).
 
@@ -48,25 +53,28 @@ Product: open-source (Apache-2.0) CLI that inventories quantum-vulnerable crypto
 - Deliverables
   - Detector: RSA/ECDSA/ECDH/DH/DSA/Ed25519/X25519, AES modes, SHA-1/MD5, PQ (ML-KEM/ML-DSA) usage; resolves key size/curve/mode from constants and literals, else `unknown`
   - Fixtures per rule (positive, negative, comment/string/test-vector traps, vendored code)
-  - **Labelled corpus** (≥50 repos / ≥N hand-labelled uses, published) and a harness reporting per-rule and per-language precision/recall
+  - **Labelled corpus:** 10-15 fully hand-labelled repos plus synthetic fixtures (positives, negatives, comment/string/test-vector traps), published; harness reports per-rule and per-language precision/recall. Grow to 50 repos in Phase 6
   - Head-to-head run vs sonar-cryptography/cbomkit and Trivy on the same corpus (run their tools; copy nothing)
-- Exit: published numbers; every finding has `--explain`; false-positive classes documented; target set after the first corpus run (no invented target).
+- Exit: published numbers; every finding has `--explain`; false-positive classes documented; **precision floor ≥0.9 on the default rule pack** (a target, revisited after the first corpus run; rules below it ship as opt-in). Recall reported, not gated.
 - Risks: grammar staleness (tree-sitter-java last released 2024-12-21), single-file analysis misses indirection (record as `unknown`, not guess), labelling cost.
 - Licence guard: do not copy from GPL (cryptobom-forge, CryptoGuard) or unlicensed code (java-sec-code); BenchmarkJava (GPL-2.0) is input only.
 
 ### Phase 3: endpoint probe
-- Deliverables: TLS probe (hand-rolled ClientHello, no heavy TLS stack): offer PQ group + key_share, read ServerHello/HelloRetryRequest; records negotiated group, version, cipher, cert chain (x509-parser); SSH KEXINIT name-list reader (flags `mlkem768x25519-sha256`, `sntrup761x25519-sha512`, classical-only); host allow-list file, rate limit, timeouts, no port-scan mode.
-- Exit: against known servers (a Cloudflare host with PQ, a classical-only host, an OpenSSH 10 and older SSH server) results match; codepoints re-confirmed against RFC 10024/IANA CSV; ML-DSA sig-scheme codepoints marked draft.
+- **3a (2 weeks):** TLS group detection with a hand-rolled ClientHello: offer PQ group + key_share, read ServerHello/HelloRetryRequest, record negotiated group/version/cipher. SSH KEXINIT name-list reader
+- **3b (1-2 weeks):** certificate collection through a real TLS stack (TLS 1.3 encrypts the Certificate message, so a raw hello cannot read it; rustls + aws-lc-rs, or a TLS 1.2 side connection), parsed with x509-parser.
+- Also (flags `mlkem768x25519-sha256`, `sntrup761x25519-sha512`, classical-only); host allow-list file, rate limit, timeouts, no port-scan mode.
+- Exit: tested in CI against **local** servers (OpenSSL 3.5 `s_server` with X25519MLKEM768, a classical-only server, OpenSSH 9 and 10 containers), not third-party hosts; one manual check against a public PQ host; codepoints re-confirmed against RFC 10024/IANA CSV; ML-DSA sig-scheme codepoints marked draft.
 - Risks: middleboxes dropping large hybrid ClientHellos (no failure-rate data found): add fallback hello and report both; legal: scan only listed hosts and say so in docs.
 
 ### Phase 4: policy, baseline, diff
 - Deliverables: policy pack v1 as data: EO 14412/M-26-15 (2030-12-31 key establishment, 2031-12-31 signatures, TLS 1.3 by 2030-01-02), NIST IR 8547 (deprecated after 2030, disallowed after 2035), UK NCSC (2028/2031/2035), EU (end-2026 start, end-2030 high-risk); each rule: source URL, evidence tag, `verified_on`. Baseline file; PR diff "new quantum-vulnerable usage introduced"; suppress comments and a documented `.vantage.toml`.
-- Exit: CNSA 2.0 and India rules excluded until read from primary text; stable fingerprint (path/line churn does not reopen findings); diff tested on real PR histories.
+- Exit: CNSA 2.0 and India rules excluded until read from primary text; diff tested on real PR histories (fingerprint from Phase 1 keeps findings stable under line churn); suppressions reviewed for expiry.
 - Risks: regulatory dates change (FAR rule due ~2026-12-19): policy updates ship as data releases, not code.
 
 ### Phase 5: CI packaging + v0.1 launch
 - Deliverables: composite GitHub Action that downloads a checksummed release binary (Linux/macOS), SARIF upload, PR comment with diff; release pipeline (signed binaries, provenance, SBOM of vantage itself); docs site/README with demo; benchmark post with corpus + numbers; `cargo install vantage-crypto`.
-- Exit: install-to-first-result <60s on a clean machine; action works on a public test repo; security.md and vulnerability reporting enabled; make repo public.
+- Exit: install-to-first-result <60s on a clean machine; action works on a public test repo; SECURITY.md and vulnerability reporting enabled; DCO chosen for contributions (open-core); platform stance written down (Linux/macOS now, Windows later, Homebrew tap); repo made public.
+- Measurable launch bar: public benchmark post with numbers and a one-command reproduction.
 - Launch: HN, PKI Consortium community, r/netsec. Draft posts only; nothing posted without your explicit go.
 
 ### Phase 6: coverage expansion
@@ -88,7 +96,7 @@ Product: open-source (Apache-2.0) CLI that inventories quantum-vulnerable crypto
 - **Docs:** SPEC, ARCHITECTURE, DESIGN_DECISIONS updated per PR (docs-drift CI enforces).
 - **Release:** SemVer, CHANGELOG, tags; breaking output changes bump a documented schema version.
 - **Licensing:** Apache-2.0 core; hosted layer separate closed repo; dependency licences checked (all researched crates MIT/Apache).
-- **Budget:** solo; Phases 1-5 about 12 weeks; hosted layer only after paid pilots.
+- **Budget:** solo; Phases 1-5 about 16 weeks including interviews (a reviewer judged 12 optimistic; the likeliest slips are Phase 2 labelling and Phase 3). Hosted layer only after paid pilots.
 
 ## 4. Risk register
 | Risk | Severity | Mitigation | Source |
@@ -105,4 +113,4 @@ Product: open-source (Apache-2.0) CLI that inventories quantum-vulnerable crypto
 ## 5. Next actions
 1. Approve the Phase 1 plan (`.agent/plans/finding-model.md`) and start branch `feature/finding-model`.
 2. Start Phase 0 interviews this week.
-3. Close research backlog items 1-3 (PQC-KNOWLEDGE §9) before Phase 4.
+3. Close research backlog items 1, 3, 5 (PQC-KNOWLEDGE §9) before Phase 1 seeds the registry; item 2 before Phase 4.

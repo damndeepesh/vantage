@@ -20,13 +20,14 @@ Source: NIST IR 8547 (final, October 2026) Tables 2-5 **[P]**, read from https:/
 | Elliptic-curve DH / MQV (≥112-bit) | vulnerable | Deprecated after 2030, disallowed after 2035 |
 | RSA key transport / encryption | vulnerable | table row not captured in my extract; read it before shipping the rule [U] |
 | DSA | vulnerable | not captured in my extract [U] |
-| AES-128 | category-1 reference (key search) | symmetric, not in the Table 2/4 vulnerable lists [P: category table] |
+| AES-128 | NIST category-1 reference (key search) | symmetric; not in the quantum-vulnerable tables [P: category table] |
 | AES-192/256, SHA-2/SHA-3 | categories 3-5 references | not listed as vulnerable [P] |
 | ML-KEM, ML-DSA, SLH-DSA, LMS/HSS, XMSS | quantum-resistant | approved targets (Tables 3, 5) [P] |
 
+- Reviewer note checked: in the **final** IR 8547 every quantum-vulnerable row (RSA, ECDSA ≥112; EdDSA ≥128; DH/ECDH ≥112) reads deprecated after 2030, disallowed after 2035 [P]. An earlier draft may have split by strength; do not rely on the draft.
 - IR 8547 supersedes the earlier SP 800-57 projection that 112-bit public-key schemes would be disallowed on 2031-01-01: NIST now deprecates all quantum-vulnerable signatures after 2030 and disallows after 2035 [P].
 - The 2030-2035 window does **not** change earlier federal deadlines (below) [P].
-- Grover's algorithm: widely stated to halve effective symmetric key strength and weaken hash preimage. **No primary page confirming this was opened** [U]; NIST's own category definitions use AES-128 key search (category 1), SHA-256 collision (category 2), AES-192 (3), SHA-384 collision (4), AES-256 (5) [L: https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)]. Rule for v0: mark AES-128 and 128-bit-output hashes as `weakened`, AES-256/SHA-384+ as `resistant`, and show the basis.
+- Grover's algorithm: widely stated to halve effective symmetric key strength and weaken hash preimage. **No primary page confirming this was opened** [U]; NIST's own category definitions use AES-128 key search (category 1), SHA-256 collision (category 2), AES-192 (3), SHA-384 collision (4), AES-256 (5) [L: https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)]. Rule for v0: do **not** flag AES-128 or SHA-256 as quantum-vulnerable (they are NIST category references, not in Tables 2/4). Report symmetric/hash strength as a separate `note`, and flag classically broken primitives (MD5, SHA-1, DES/3DES, RC4) as `classically-weak`, a different reason from quantum exposure.
 - **Rule: exposure is derived, never guessed.** CycloneDX has no "quantum-vulnerable" field (bundle spec lane); we derive from algorithm family + usage and record `nistQuantumSecurityLevel` (0 = no NIST PQC category met).
 - Cipher-suite-level exposure: a TLS handshake with only classical key exchange is HNDL-exposed even if AES-256-GCM protects the data.
 
@@ -48,13 +49,14 @@ Sizes in bytes, from the standards [P: FIPS 203 Table 3, FIPS 204 Table 2, FIPS 
 | SLH-DSA-*-256s / 256f | 5 | 64 | 128 | sig 29792 / 49856 |
 ML-KEM shared secret is 32 bytes. SLH-DSA private-key sizes are from liboqs [L], public/signature from FIPS 205 [P]. LMS/HSS and XMSS (SP 800-208) are stateful hash-based signatures, also quantum-resistant [P: IR 8547 Table 3].
 
-OIDs (NIST CSOR, derived from arc definitions) [L]: ML-KEM-512/768/1024 = 2.16.840.1.101.3.4.4.1/.2/.3; ML-DSA-44/65/87 = 2.16.840.1.101.3.4.3.17/.18/.19; SLH-DSA 2.16.840.1.101.3.4.3.20 to .31. Recheck against CSOR before shipping.
+OIDs (NIST CSOR, derived from arc definitions; re-verified 2026-12-04; pre-hash ML-DSA and HashSLH-DSA OIDs not yet captured [U]): ML-KEM-512/768/1024 = 2.16.840.1.101.3.4.4.1/.2/.3; ML-DSA-44/65/87 = 2.16.840.1.101.3.4.3.17/.18/.19; SLH-DSA 2.16.840.1.101.3.4.3.20 to .31. Recheck against CSOR before shipping.
 
 IETF: RFC 10024 TLS hybrid key exchange (Proposed Standard, Aug 2026) [L]; RFC 9881 (ML-DSA in X.509) and RFC 9935 (ML-KEM in X.509) known from snippets only [U]; composite signatures still drafts [U].
 
 ## 4. Protocol facts for the endpoint probe
 - **TLS NamedGroups (IANA)** [L]: X25519MLKEM768 = 0x11EC (4588, recommended), SecP256r1MLKEM768 = 0x11EB (4587), SecP384r1MLKEM1024 = 0x11ED (4589), all RFC 10024. Pure ML-KEM groups MLKEM512/768/1024 = 512/513/514 (0x0200-0x0202), still draft-ietf-tls-mlkem-10, not an RFC. Decimal values re-verified against the IANA CSV (2026-12-04); hex is the arithmetic conversion (4588 = 0x11EC), not page text.
 - **TLS SignatureSchemes** [L]: mldsa44 0x0904, mldsa65 0x0905, mldsa87 0x0906, draft-ietf-tls-mldsa-06 (may change).
+- **Limit:** in TLS 1.3 the Certificate message is encrypted under handshake keys, so a raw ClientHello can detect the negotiated group but cannot read the certificate chain. Certificates need a real TLS stack (rustls with aws-lc-rs for hybrid, or a separate TLS 1.2 connection).
 - Probe method (RFC 8446 §4.1.1-4.1.4) [L]: offer a PQ group in supported_groups with a key_share. ServerHello on that group = supported; HelloRetryRequest naming a PQ group = supported without a share for it; a server choosing a group without a share MUST send HelloRetryRequest. Hybrid shares are large (client 1216 B, server 1120 B for X25519MLKEM768, draft-05) [L].
 - **SSH** [L]: OpenSSH 9.0 (2022-04-08) default `sntrup761x25519-sha512`; OpenSSH 10.0 (2025-04-09) default `mlkem768x25519-sha256`. Server KEX name-lists are sent in plaintext at the start of key exchange (RFC 4253), so a probe can read them. Whether 10.0 dropped sntrup from defaults: not stated [U].
 - **IKEv2** [L]: RFC 9370 (Proposed Standard, May 2023) adds multiple key exchanges (IKE_INTERMEDIATE, ADDKE transforms). Deployment status not checked [U].
@@ -102,9 +104,10 @@ Identifiers below come from official docs a lane opened [L] unless noted. Each r
 Independent verifier (2026-12-04) re-opened and confirmed: IANA groups and ML-DSA sig schemes, RFC 10024 status/date, OpenSSH 9.0/10.0 defaults, Go 1.24 default, NCSC and EU milestones, CSOR OIDs (derived from arcs), Trivy crypto docs, JDK 24 ML-KEM/ML-DSA names. Nothing contradicted.
 
 ## 9. Open questions that gate shipping (research backlog)
+Items 1, 3 and 5 must close before Phase 1 seeds the registry; 2 before the Phase 4 policy pack.
 1. RSA key transport and DSA rows of IR 8547 Table 4 (extract is incomplete): re-read the PDF text.
 2. CNSA 2.0 per-category dates from the NSA document (blocked: automated fetch refused).
 3. Grover/hash statement from a primary NIST page.
-4. Confirm OIDs against CSOR and TLS hex codepoints against the IANA CSV.
+4. Capture pre-hash ML-DSA / HashSLH-DSA OIDs (CSOR).
 5. Rust, rest of Go/Python, Node RSA/WebCrypto, OpenSSL legacy API identifiers.
 6. India milestone dates from primary text.
