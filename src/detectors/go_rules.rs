@@ -1,0 +1,482 @@
+//! Go rule table: which standard-library identifiers indicate which
+//! cryptographic use, and where their parameters appear.
+//!
+//! Identifiers come from the package listings on pkg.go.dev, read on
+//! 2026-12-04 (see `docs/DETECTION-CATALOG.md`).
+
+use crate::finding::{Algorithm, Usage};
+
+/// Where a rule's parameter can be read from the call.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParamSource {
+    /// Nothing to resolve.
+    None,
+    /// Key size in bits is this argument (literal or constant).
+    KeyBitsArg(usize),
+    /// Curve is this argument, e.g. `elliptic.P256()`.
+    CurveArg(usize),
+    /// `dsa.ParameterSizes` constant such as `dsa.L2048N256` is this argument.
+    DsaSizesArg(usize),
+    /// The curve is fixed by the identifier.
+    Curve(&'static str),
+    /// The parameter set is fixed by the identifier.
+    Set(&'static str),
+}
+
+/// The algorithm a rule reports.
+#[derive(Debug, Clone)]
+pub enum Algo {
+    Plain(Algorithm),
+    Hybrid(&'static str),
+}
+
+impl Algo {
+    pub fn to_algorithm(&self) -> Algorithm {
+        match self {
+            Algo::Plain(a) => a.clone(),
+            Algo::Hybrid(name) => Algorithm::Hybrid(name.to_string()),
+        }
+    }
+}
+
+/// One identifier-to-finding rule.
+#[derive(Debug, Clone)]
+pub struct Rule {
+    /// Import path, e.g. `crypto/rsa`.
+    pub package: &'static str,
+    pub function: &'static str,
+    pub algorithm: Algo,
+    pub usage: Usage,
+    pub params: ParamSource,
+}
+
+const fn rule(
+    package: &'static str,
+    function: &'static str,
+    algorithm: Algo,
+    usage: Usage,
+    params: ParamSource,
+) -> Rule {
+    Rule {
+        package,
+        function,
+        algorithm,
+        usage,
+        params,
+    }
+}
+
+use Algo::{Hybrid, Plain};
+use ParamSource as P;
+use Usage as U;
+
+const RSA: &str = "crypto/rsa";
+const ECDSA: &str = "crypto/ecdsa";
+const ECDH: &str = "crypto/ecdh";
+const ED25519: &str = "crypto/ed25519";
+const DSA: &str = "crypto/dsa";
+const MLKEM: &str = "crypto/mlkem";
+const TLS: &str = "crypto/tls";
+const X_CURVE25519: &str = "golang.org/x/crypto/curve25519";
+
+static RULES: &[Rule] = &[
+    // RSA
+    rule(
+        RSA,
+        "GenerateKey",
+        Plain(Algorithm::Rsa),
+        U::KeyGeneration,
+        P::KeyBitsArg(1),
+    ),
+    rule(
+        RSA,
+        "GenerateMultiPrimeKey",
+        Plain(Algorithm::Rsa),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "EncryptPKCS1v15",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "DecryptPKCS1v15",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "DecryptPKCS1v15SessionKey",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "EncryptOAEP",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "EncryptOAEPWithOptions",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "DecryptOAEP",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "SignPKCS1v15",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(RSA, "SignPSS", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(
+        RSA,
+        "VerifyPKCS1v15",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        RSA,
+        "VerifyPSS",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    // ECDSA
+    rule(
+        ECDSA,
+        "GenerateKey",
+        Plain(Algorithm::Ecdsa),
+        U::KeyGeneration,
+        P::CurveArg(0),
+    ),
+    rule(
+        ECDSA,
+        "Sign",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        ECDSA,
+        "SignASN1",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        ECDSA,
+        "Verify",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        ECDSA,
+        "VerifyASN1",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::None,
+    ),
+    // ECDH: the curve is the constructor name
+    rule(
+        ECDH,
+        "P256",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-256"),
+    ),
+    rule(
+        ECDH,
+        "P384",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-384"),
+    ),
+    rule(
+        ECDH,
+        "P521",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-521"),
+    ),
+    rule(
+        ECDH,
+        "X25519",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::Curve("X25519"),
+    ),
+    rule(
+        X_CURVE25519,
+        "X25519",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::Curve("X25519"),
+    ),
+    rule(
+        X_CURVE25519,
+        "ScalarMult",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::Curve("X25519"),
+    ),
+    rule(
+        X_CURVE25519,
+        "ScalarBaseMult",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::Curve("X25519"),
+    ),
+    // Ed25519
+    rule(
+        ED25519,
+        "GenerateKey",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        ED25519,
+        "NewKeyFromSeed",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        ED25519,
+        "Sign",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        ED25519,
+        "Verify",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        ED25519,
+        "VerifyWithOptions",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    // DSA (deprecated legacy algorithm)
+    rule(
+        DSA,
+        "GenerateParameters",
+        Plain(Algorithm::Dsa),
+        U::KeyGeneration,
+        P::DsaSizesArg(2),
+    ),
+    rule(
+        DSA,
+        "GenerateKey",
+        Plain(Algorithm::Dsa),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(DSA, "Sign", Plain(Algorithm::Dsa), U::Signature, P::None),
+    rule(DSA, "Verify", Plain(Algorithm::Dsa), U::Signature, P::None),
+    // Post-quantum KEM: the parameter set is in the name
+    rule(
+        MLKEM,
+        "GenerateKey768",
+        Plain(Algorithm::MlKem),
+        U::KeyGeneration,
+        P::Set("ML-KEM-768"),
+    ),
+    rule(
+        MLKEM,
+        "GenerateKey1024",
+        Plain(Algorithm::MlKem),
+        U::KeyGeneration,
+        P::Set("ML-KEM-1024"),
+    ),
+    rule(
+        MLKEM,
+        "NewDecapsulationKey768",
+        Plain(Algorithm::MlKem),
+        U::KeyExchange,
+        P::Set("ML-KEM-768"),
+    ),
+    rule(
+        MLKEM,
+        "NewDecapsulationKey1024",
+        Plain(Algorithm::MlKem),
+        U::KeyExchange,
+        P::Set("ML-KEM-1024"),
+    ),
+    rule(
+        MLKEM,
+        "NewEncapsulationKey768",
+        Plain(Algorithm::MlKem),
+        U::KeyExchange,
+        P::Set("ML-KEM-768"),
+    ),
+    rule(
+        MLKEM,
+        "NewEncapsulationKey1024",
+        Plain(Algorithm::MlKem),
+        U::KeyExchange,
+        P::Set("ML-KEM-1024"),
+    ),
+    // TLS named groups (constants referenced in CurvePreferences)
+    rule(
+        TLS,
+        "X25519MLKEM768",
+        Hybrid("x25519-mlkem768"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        TLS,
+        "SecP256r1MLKEM768",
+        Hybrid("secp256r1-mlkem768"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        TLS,
+        "SecP384r1MLKEM1024",
+        Hybrid("secp384r1-mlkem1024"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        TLS,
+        "X25519",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::Curve("X25519"),
+    ),
+    rule(
+        TLS,
+        "CurveP256",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-256"),
+    ),
+    rule(
+        TLS,
+        "CurveP384",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-384"),
+    ),
+    rule(
+        TLS,
+        "CurveP521",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::Curve("P-521"),
+    ),
+    // Classically weak primitives
+    rule(
+        "crypto/des",
+        "NewCipher",
+        Plain(Algorithm::Des),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        "crypto/des",
+        "NewTripleDESCipher",
+        Plain(Algorithm::TripleDes),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        "crypto/rc4",
+        "NewCipher",
+        Plain(Algorithm::Rc4),
+        U::Encryption,
+        P::None,
+    ),
+    rule("crypto/md5", "New", Plain(Algorithm::Md5), U::Hash, P::None),
+    rule("crypto/md5", "Sum", Plain(Algorithm::Md5), U::Hash, P::None),
+    rule(
+        "crypto/sha1",
+        "New",
+        Plain(Algorithm::Sha1),
+        U::Hash,
+        P::None,
+    ),
+    rule(
+        "crypto/sha1",
+        "Sum",
+        Plain(Algorithm::Sha1),
+        U::Hash,
+        P::None,
+    ),
+];
+
+/// Look up the rule for `package.function`.
+pub fn find(package: &str, function: &str) -> Option<&'static Rule> {
+    RULES
+        .iter()
+        .find(|r| r.package == package && r.function == function)
+}
+
+/// Map a curve constructor name from `crypto/elliptic` to its curve name.
+pub fn elliptic_curve_name(function: &str) -> Option<&'static str> {
+    match function {
+        "P224" => Some("P-224"),
+        "P256" => Some("P-256"),
+        "P384" => Some("P-384"),
+        "P521" => Some("P-521"),
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    #[test]
+    fn no_duplicate_rules() {
+        let mut seen = HashSet::new();
+        for r in RULES {
+            assert!(
+                seen.insert((r.package, r.function)),
+                "duplicate rule {}.{}",
+                r.package,
+                r.function
+            );
+        }
+    }
+
+    #[test]
+    fn lookup_finds_known_and_rejects_unknown() {
+        assert!(find("crypto/rsa", "GenerateKey").is_some());
+        assert!(find("crypto/rsa", "Nope").is_none());
+        assert!(find("example.com/rsa", "GenerateKey").is_none());
+    }
+
+    #[test]
+    fn elliptic_names_map_to_nist_curve_names() {
+        assert_eq!(elliptic_curve_name("P256"), Some("P-256"));
+        assert_eq!(elliptic_curve_name("Marshal"), None);
+    }
+}

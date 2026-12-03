@@ -53,3 +53,10 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Dependencies: `ignore` (gitignore semantics; hand-rolling them is error-prone), `serde_json` (output and registry), dev-only `tempfile`. All MIT/Apache.
 - Rejected: walkdir plus a hand-written ignore parser; panicking on unreadable files; exit 0 on partial scans.
 - Not yet: per-file detector timeouts, binary-file sniffing, `--fail-on`.
+
+## D-008 Go detector (2026-12-04)
+- Context: first language detector (D-005).
+- Decision: tree-sitter-go parses each file; imports are resolved to import paths (aliases honoured, dot and blank imports ignored); every `pkg.Func` selector is matched against a rule table (`src/detectors/go_rules.rs`) built from pkg.go.dev listings read 2026-12-04. Key size is read from integer literals and file-level constants, curve from `elliptic.PXXX()` or the identifier, DSA modulus from `dsa.LxxxNyyy`; anything else stays `unknown`. Calls are High confidence, bare references (TLS group constants) Medium, test files and testdata Low. `vendor/` is skipped. Syntax errors add a warning, which makes the scan partial. Evidence hash is over whitespace-stripped call text, so line moves keep the fingerprint.
+- Added families `des`, `3des`, `rc4` (evidence `derived`/`unverified`, classically weak only).
+- Dependencies: `tree-sitter`, `tree-sitter-go` (MIT).
+- Not yet: constant propagation through local variables, `sha256`/`sha512`/`sha3`/`hmac`/`x509`/`x/crypto` rules (identifiers still [U]), accuracy corpus.

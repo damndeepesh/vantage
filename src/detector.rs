@@ -27,13 +27,21 @@ impl fmt::Display for DetectError {
 
 impl std::error::Error for DetectError {}
 
+/// What a detector found in one file. Warnings (for example syntax errors
+/// that may hide findings) make the scan partial; they are never dropped.
+#[derive(Debug, Default)]
+pub struct Detection {
+    pub findings: Vec<Finding>,
+    pub warnings: Vec<String>,
+}
+
 pub trait Detector {
     /// Stable identifier, e.g. `go`.
     fn id(&self) -> &'static str;
     /// Whether this detector wants the file at `path` (relative, `/`-separated).
     fn handles(&self, path: &str) -> bool;
     /// Find cryptographic uses in `source`.
-    fn detect(&self, path: &str, source: &str) -> Result<Vec<Finding>, DetectError>;
+    fn detect(&self, path: &str, source: &str) -> Result<Detection, DetectError>;
 }
 
 /// A file that could not be fully scanned. Never silent: it makes the scan
@@ -115,7 +123,15 @@ pub fn scan(
         report.files_scanned += 1;
         for detector in interested {
             match detector.detect(&file.relative, &source) {
-                Ok(findings) => report.findings.extend(findings),
+                Ok(detection) => {
+                    report.findings.extend(detection.findings);
+                    report
+                        .issues
+                        .extend(detection.warnings.into_iter().map(|message| ScanIssue {
+                            path: file.relative.clone(),
+                            message: format!("{}: {message}", detector.id()),
+                        }));
+                }
                 Err(err) => report.issues.push(ScanIssue {
                     path: file.relative.clone(),
                     message: format!("{} detector failed: {err}", detector.id()),
@@ -147,11 +163,16 @@ mod tests {
         fn handles(&self, path: &str) -> bool {
             path.ends_with(".txt")
         }
-        fn detect(&self, path: &str, source: &str) -> Result<Vec<Finding>, DetectError> {
+        fn detect(&self, path: &str, source: &str) -> Result<Detection, DetectError> {
             if source.contains("BOOM") {
                 return Err(DetectError("exploded".into()));
             }
-            Ok(source
+            let warnings = if source.contains("WARN") {
+                vec!["suspicious".to_string()]
+            } else {
+                Vec::new()
+            };
+            let findings = source
                 .lines()
                 .enumerate()
                 .filter(|(_, l)| l.contains("RSA"))
@@ -165,7 +186,8 @@ mod tests {
                         Location::new(path, i as u32 + 1, None),
                     )
                 })
-                .collect())
+                .collect();
+            Ok(Detection { findings, warnings })
         }
     }
 
@@ -229,6 +251,17 @@ mod tests {
         let report = run(dir.path(), &WalkOptions { max_file_bytes: 4 });
         assert_eq!(report.issues.len(), 1);
         assert_eq!(report.issues[0].path, "big.txt");
+    }
+
+    #[test]
+    fn detector_warnings_make_the_scan_partial() {
+        let dir = tempfile::tempdir().unwrap();
+        write(dir.path(), "w.txt", "RSA WARN");
+        let report = run(dir.path(), &WalkOptions::default());
+        assert_eq!(report.findings.len(), 1);
+        assert_eq!(report.issues.len(), 1);
+        assert_eq!(report.issues[0].message, "fake: suspicious");
+        assert!(!report.is_complete());
     }
 
     #[test]

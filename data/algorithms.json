@@ -2,132 +2,462 @@
   "schema_version": 1,
   "families": [
     {
-      "id": "rsa", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) sections 3, Tables 2 and 4", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "rsa",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) sections 3, Tables 2 and 4",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Applies at >=112 bits of classical strength (signatures and SP 800-56B key establishment)."
     },
     {
-      "id": "ecdsa", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 2", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "ecdsa",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 2",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Applies at >=112 bits."
     },
     {
-      "id": "ed25519", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 2 (EdDSA, >=128 bits)", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "ed25519",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 2 (EdDSA, >=128 bits)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "EdDSA family; Ed448 is covered by the same row."
     },
     {
-      "id": "ecdh", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 4 (Elliptic Curve DH and MQV, >=112 bits)", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "ecdh",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 3 and Table 4 (Elliptic Curve DH and MQV, >=112 bits)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": null
     },
     {
-      "id": "x25519", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "Derived: X25519 is elliptic-curve Diffie-Hellman; IR 8547 section 3 states ECC key establishment is vulnerable to Shor's algorithm", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "derived" },
+      "id": "x25519",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "Derived: X25519 is elliptic-curve Diffie-Hellman; IR 8547 section 3 states ECC key establishment is vulnerable to Shor's algorithm",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "derived"
+      },
       "note": "IR 8547 Table 4 names NIST curves; X25519 is classified by the underlying mathematics."
     },
     {
-      "id": "dh", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": { "deprecated_after": 2030, "disallowed_after": 2035 },
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) Table 4 (Finite Field DH and MQV, >=112 bits)", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "dh",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": {
+        "deprecated_after": 2030,
+        "disallowed_after": 2035
+      },
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) Table 4 (Finite Field DH and MQV, >=112 bits)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": null
     },
     {
-      "id": "dsa", "kind": "public-key", "exposure": "vulnerable", "classically_weak": false,
-      "nist_quantum_level": 0, "transition": null,
-      "basis": { "source": "Derived: DSA is a discrete-logarithm scheme, so Shor's algorithm applies. Not listed in IR 8547 Tables 2 and 4, so no transition date is recorded.", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "derived" },
+      "id": "dsa",
+      "kind": "public-key",
+      "exposure": "vulnerable",
+      "classically_weak": false,
+      "nist_quantum_level": 0,
+      "transition": null,
+      "basis": {
+        "source": "Derived: DSA is a discrete-logarithm scheme, so Shor's algorithm applies. Not listed in IR 8547 Tables 2 and 4, so no transition date is recorded.",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "derived"
+      },
       "note": "Go marks crypto/dsa as a deprecated legacy algorithm."
     },
     {
-      "id": "aes", "kind": "symmetric", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Tables 1 and 6: AES-128/192/256 meet categories 1/3/5", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "aes",
+      "kind": "symmetric",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Tables 1 and 6: AES-128/192/256 meet categories 1/3/5",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Not flagged as quantum-vulnerable. Key size 128 bits or more."
     },
     {
-      "id": "chacha20", "kind": "symmetric", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "Derived: 256-bit symmetric key. IR 8547 covers NIST-approved primitives only, so ChaCha20 is not named.", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "derived" },
+      "id": "chacha20",
+      "kind": "symmetric",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "Derived: 256-bit symmetric key. IR 8547 covers NIST-approved primitives only, so ChaCha20 is not named.",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "derived"
+      },
       "note": null
     },
     {
-      "id": "sha2", "kind": "hash", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Tables 1 and 8", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "sha2",
+      "kind": "hash",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Tables 1 and 8",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "SHA-224 and SHA-512/224 offer 112-bit collision strength; the 112-bit symmetric level is disallowed in 2030."
     },
     {
-      "id": "sha3", "kind": "hash", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Table 1 (SHA3-384 is the category 4 reference)", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "sha3",
+      "kind": "hash",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3 and Table 1 (SHA3-384 is the category 4 reference)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": null
     },
     {
-      "id": "hmac", "kind": "mac", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3: symmetric primitives with at least 128 bits of classical security meet at least category 1", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "hmac",
+      "kind": "mac",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 4.1.3: symmetric primitives with at least 128 bits of classical security meet at least category 1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Strength depends on the underlying hash and key."
     },
     {
-      "id": "sha1", "kind": "hash", "exposure": "unknown", "classically_weak": true,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) Table 8 and footnote 4: SHA-1 is deprecated and will be disallowed in FIPS-validated modules after 2030; collision strength below 80 bits", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "sha1",
+      "kind": "hash",
+      "exposure": "unknown",
+      "classically_weak": true,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) Table 8 and footnote 4: SHA-1 is deprecated and will be disallowed in FIPS-validated modules after 2030; collision strength below 80 bits",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Classically weak, a different reason from quantum exposure."
     },
     {
-      "id": "md5", "kind": "hash", "exposure": "unknown", "classically_weak": true,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "Not in IR 8547. Classically broken per widely documented collision attacks; primary source not yet captured.", "url": null, "evidence": "unverified" },
+      "id": "md5",
+      "kind": "hash",
+      "exposure": "unknown",
+      "classically_weak": true,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "Not in IR 8547. Classically broken per widely documented collision attacks; primary source not yet captured.",
+        "url": null,
+        "evidence": "unverified"
+      },
       "note": "Flag as classically weak; source to be added."
     },
     {
-      "id": "ml-kem", "kind": "post-quantum", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) Table 5 and FIPS 203", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "ml-kem",
+      "kind": "post-quantum",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) Table 5 and FIPS 203",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Security category depends on the parameter set (512, 768, 1024)."
     },
     {
-      "id": "ml-dsa", "kind": "post-quantum", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) Table 3 and FIPS 204", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "ml-dsa",
+      "kind": "post-quantum",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) Table 3 and FIPS 204",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Security category depends on the parameter set (44, 65, 87)."
     },
     {
-      "id": "slh-dsa", "kind": "post-quantum", "exposure": "resistant", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) Table 3 and FIPS 205", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "slh-dsa",
+      "kind": "post-quantum",
+      "exposure": "resistant",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) Table 3 and FIPS 205",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Twelve parameter sets."
     },
     {
-      "id": "hybrid", "kind": "hybrid", "exposure": "unknown", "classically_weak": false,
-      "nist_quantum_level": null, "transition": null,
-      "basis": { "source": "NIST IR 8547 (final, Oct 2026) section 4.1.2: a hybrid key establishment is acceptable if at least one input comes from an approved scheme", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", "evidence": "primary" },
+      "id": "3des",
+      "kind": "symmetric",
+      "exposure": "unknown",
+      "classically_weak": true,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "Derived: Triple DES is a 112-bit symmetric standard; NIST IR 8547 section 4.1.3 says symmetric standards at the 112-bit level will be disallowed in 2030 but does not name TDEA",
+        "url": null,
+        "evidence": "derived"
+      },
+      "note": "Classically weak, a different reason from quantum exposure."
+    },
+    {
+      "id": "des",
+      "kind": "symmetric",
+      "exposure": "unknown",
+      "classically_weak": true,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "Not in IR 8547. Single DES has a 56-bit key and is long broken; primary source not yet captured",
+        "url": null,
+        "evidence": "unverified"
+      },
+      "note": "Flag as classically weak; source to be added."
+    },
+    {
+      "id": "rc4",
+      "kind": "symmetric",
+      "exposure": "unknown",
+      "classically_weak": true,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "Not in IR 8547. RC4 is a deprecated stream cipher with known biases; primary source not yet captured",
+        "url": null,
+        "evidence": "unverified"
+      },
+      "note": "Flag as classically weak; source to be added."
+    },
+    {
+      "id": "hybrid",
+      "kind": "hybrid",
+      "exposure": "unknown",
+      "classically_weak": false,
+      "nist_quantum_level": null,
+      "transition": null,
+      "basis": {
+        "source": "NIST IR 8547 (final, Oct 2026) section 4.1.2: a hybrid key establishment is acceptable if at least one input comes from an approved scheme",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+        "evidence": "primary"
+      },
       "note": "Policy resolves exposure per hybrid: resistant only when a post-quantum component such as ML-KEM is named."
     }
   ],
   "parameter_sets": [
-    { "name": "ML-KEM-512", "family": "ml-kem", "nist_category": 1, "oid": "2.16.840.1.101.3.4.4.1", "public_key_bytes": 800, "output_bytes": 768 },
-    { "name": "ML-KEM-768", "family": "ml-kem", "nist_category": 3, "oid": "2.16.840.1.101.3.4.4.2", "public_key_bytes": 1184, "output_bytes": 1088 },
-    { "name": "ML-KEM-1024", "family": "ml-kem", "nist_category": 5, "oid": "2.16.840.1.101.3.4.4.3", "public_key_bytes": 1568, "output_bytes": 1568 },
-    { "name": "ML-DSA-44", "family": "ml-dsa", "nist_category": 2, "oid": "2.16.840.1.101.3.4.3.17", "public_key_bytes": 1312, "output_bytes": 2420 },
-    { "name": "ML-DSA-65", "family": "ml-dsa", "nist_category": 3, "oid": "2.16.840.1.101.3.4.3.18", "public_key_bytes": 1952, "output_bytes": 3309 },
-    { "name": "ML-DSA-87", "family": "ml-dsa", "nist_category": 5, "oid": "2.16.840.1.101.3.4.3.19", "public_key_bytes": 2592, "output_bytes": 4627 },
-    { "name": "SLH-DSA-SHA2-128s", "family": "slh-dsa", "nist_category": 1, "oid": "2.16.840.1.101.3.4.3.20", "public_key_bytes": 32, "output_bytes": 7856 },
-    { "name": "SLH-DSA-SHAKE-128s", "family": "slh-dsa", "nist_category": 1, "oid": null, "public_key_bytes": 32, "output_bytes": 7856 },
-    { "name": "SLH-DSA-SHA2-128f", "family": "slh-dsa", "nist_category": 1, "oid": null, "public_key_bytes": 32, "output_bytes": 17088 },
-    { "name": "SLH-DSA-SHAKE-128f", "family": "slh-dsa", "nist_category": 1, "oid": null, "public_key_bytes": 32, "output_bytes": 17088 },
-    { "name": "SLH-DSA-SHA2-192s", "family": "slh-dsa", "nist_category": 3, "oid": null, "public_key_bytes": 48, "output_bytes": 16224 },
-    { "name": "SLH-DSA-SHAKE-192s", "family": "slh-dsa", "nist_category": 3, "oid": null, "public_key_bytes": 48, "output_bytes": 16224 },
-    { "name": "SLH-DSA-SHA2-192f", "family": "slh-dsa", "nist_category": 3, "oid": null, "public_key_bytes": 48, "output_bytes": 35664 },
-    { "name": "SLH-DSA-SHAKE-192f", "family": "slh-dsa", "nist_category": 3, "oid": null, "public_key_bytes": 48, "output_bytes": 35664 },
-    { "name": "SLH-DSA-SHA2-256s", "family": "slh-dsa", "nist_category": 5, "oid": null, "public_key_bytes": 64, "output_bytes": 29792 },
-    { "name": "SLH-DSA-SHAKE-256s", "family": "slh-dsa", "nist_category": 5, "oid": null, "public_key_bytes": 64, "output_bytes": 29792 },
-    { "name": "SLH-DSA-SHA2-256f", "family": "slh-dsa", "nist_category": 5, "oid": null, "public_key_bytes": 64, "output_bytes": 49856 },
-    { "name": "SLH-DSA-SHAKE-256f", "family": "slh-dsa", "nist_category": 5, "oid": null, "public_key_bytes": 64, "output_bytes": 49856 }
+    {
+      "name": "ML-KEM-512",
+      "family": "ml-kem",
+      "nist_category": 1,
+      "oid": "2.16.840.1.101.3.4.4.1",
+      "public_key_bytes": 800,
+      "output_bytes": 768
+    },
+    {
+      "name": "ML-KEM-768",
+      "family": "ml-kem",
+      "nist_category": 3,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "public_key_bytes": 1184,
+      "output_bytes": 1088
+    },
+    {
+      "name": "ML-KEM-1024",
+      "family": "ml-kem",
+      "nist_category": 5,
+      "oid": "2.16.840.1.101.3.4.4.3",
+      "public_key_bytes": 1568,
+      "output_bytes": 1568
+    },
+    {
+      "name": "ML-DSA-44",
+      "family": "ml-dsa",
+      "nist_category": 2,
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "public_key_bytes": 1312,
+      "output_bytes": 2420
+    },
+    {
+      "name": "ML-DSA-65",
+      "family": "ml-dsa",
+      "nist_category": 3,
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "public_key_bytes": 1952,
+      "output_bytes": 3309
+    },
+    {
+      "name": "ML-DSA-87",
+      "family": "ml-dsa",
+      "nist_category": 5,
+      "oid": "2.16.840.1.101.3.4.3.19",
+      "public_key_bytes": 2592,
+      "output_bytes": 4627
+    },
+    {
+      "name": "SLH-DSA-SHA2-128s",
+      "family": "slh-dsa",
+      "nist_category": 1,
+      "oid": "2.16.840.1.101.3.4.3.20",
+      "public_key_bytes": 32,
+      "output_bytes": 7856
+    },
+    {
+      "name": "SLH-DSA-SHAKE-128s",
+      "family": "slh-dsa",
+      "nist_category": 1,
+      "oid": null,
+      "public_key_bytes": 32,
+      "output_bytes": 7856
+    },
+    {
+      "name": "SLH-DSA-SHA2-128f",
+      "family": "slh-dsa",
+      "nist_category": 1,
+      "oid": null,
+      "public_key_bytes": 32,
+      "output_bytes": 17088
+    },
+    {
+      "name": "SLH-DSA-SHAKE-128f",
+      "family": "slh-dsa",
+      "nist_category": 1,
+      "oid": null,
+      "public_key_bytes": 32,
+      "output_bytes": 17088
+    },
+    {
+      "name": "SLH-DSA-SHA2-192s",
+      "family": "slh-dsa",
+      "nist_category": 3,
+      "oid": null,
+      "public_key_bytes": 48,
+      "output_bytes": 16224
+    },
+    {
+      "name": "SLH-DSA-SHAKE-192s",
+      "family": "slh-dsa",
+      "nist_category": 3,
+      "oid": null,
+      "public_key_bytes": 48,
+      "output_bytes": 16224
+    },
+    {
+      "name": "SLH-DSA-SHA2-192f",
+      "family": "slh-dsa",
+      "nist_category": 3,
+      "oid": null,
+      "public_key_bytes": 48,
+      "output_bytes": 35664
+    },
+    {
+      "name": "SLH-DSA-SHAKE-192f",
+      "family": "slh-dsa",
+      "nist_category": 3,
+      "oid": null,
+      "public_key_bytes": 48,
+      "output_bytes": 35664
+    },
+    {
+      "name": "SLH-DSA-SHA2-256s",
+      "family": "slh-dsa",
+      "nist_category": 5,
+      "oid": null,
+      "public_key_bytes": 64,
+      "output_bytes": 29792
+    },
+    {
+      "name": "SLH-DSA-SHAKE-256s",
+      "family": "slh-dsa",
+      "nist_category": 5,
+      "oid": null,
+      "public_key_bytes": 64,
+      "output_bytes": 29792
+    },
+    {
+      "name": "SLH-DSA-SHA2-256f",
+      "family": "slh-dsa",
+      "nist_category": 5,
+      "oid": null,
+      "public_key_bytes": 64,
+      "output_bytes": 49856
+    },
+    {
+      "name": "SLH-DSA-SHAKE-256f",
+      "family": "slh-dsa",
+      "nist_category": 5,
+      "oid": null,
+      "public_key_bytes": 64,
+      "output_bytes": 49856
+    }
   ]
 }

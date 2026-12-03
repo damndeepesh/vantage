@@ -2,6 +2,7 @@
 
 pub mod cli;
 pub mod detector;
+pub mod detectors;
 pub mod finding;
 pub mod output;
 pub mod policy;

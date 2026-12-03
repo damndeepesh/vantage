@@ -5,7 +5,8 @@ use std::path::PathBuf;
 
 use clap::{Parser, Subcommand, ValueEnum};
 
-use crate::detector::{self, Detector};
+use crate::detector;
+use crate::detectors;
 use crate::output::json;
 use crate::registry::Registry;
 use crate::walk::WalkOptions;
@@ -42,18 +43,13 @@ pub enum Format {
     Json,
 }
 
-/// Detectors compiled into this build.
-fn detectors() -> Vec<Box<dyn Detector>> {
-    Vec::new()
-}
-
 /// Run the CLI and return the process exit status.
 pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     match cli.command {
         Command::Scan { path, format } => {
             let registry = Registry::embedded();
             let report =
-                match detector::scan(&path, &WalkOptions::default(), &detectors(), registry) {
+                match detector::scan(&path, &WalkOptions::default(), &detectors::all(), registry) {
                     Ok(report) => report,
                     Err(e) => {
                         let _ = writeln!(err, "vantage: {e}");

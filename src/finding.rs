@@ -40,6 +40,9 @@ pub enum Algorithm {
     X25519,
     Aes,
     ChaCha20,
+    Des,
+    TripleDes,
+    Rc4,
     Md5,
     Sha1,
     Sha2,
@@ -67,6 +70,9 @@ impl Algorithm {
             Algorithm::X25519 => "x25519".into(),
             Algorithm::Aes => "aes".into(),
             Algorithm::ChaCha20 => "chacha20".into(),
+            Algorithm::Des => "des".into(),
+            Algorithm::TripleDes => "3des".into(),
+            Algorithm::Rc4 => "rc4".into(),
             Algorithm::Md5 => "md5".into(),
             Algorithm::Sha1 => "sha1".into(),
             Algorithm::Sha2 => "sha2".into(),
@@ -91,6 +97,7 @@ impl Serialize for Algorithm {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Usage {
+    KeyGeneration,
     KeyExchange,
     Signature,
     Encryption,
@@ -230,11 +237,20 @@ impl Finding {
             h.update((part.len() as u64).to_le_bytes());
             h.update(part.as_bytes());
         }
-        h.finalize()[..16]
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect()
+        hex16(&h.finalize())
     }
+}
+
+/// Hash of normalized evidence (whitespace removed), as stored in
+/// [`Finding::evidence_hash`]. The evidence itself is never kept.
+pub fn evidence_hash(evidence: &str) -> String {
+    let normalized: String = evidence.split_whitespace().collect();
+    hex16(&Sha256::digest(normalized.as_bytes()))
+}
+
+/// First 16 bytes of a digest as lowercase hex.
+fn hex16(digest: &[u8]) -> String {
+    digest[..16].iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// Deterministic output order: path, line, column, rule id.
@@ -320,6 +336,19 @@ mod tests {
         b.symbol = Some("a".into());
         b.evidence_hash = Some("bc".into());
         assert_ne!(a.fingerprint(), b.fingerprint());
+    }
+
+    #[test]
+    fn evidence_hash_ignores_whitespace_but_not_content() {
+        assert_eq!(
+            evidence_hash("rsa.GenerateKey( r,  2048 )"),
+            evidence_hash("rsa.GenerateKey(r,\n2048)")
+        );
+        assert_ne!(
+            evidence_hash("rsa.GenerateKey(r, 2048)"),
+            evidence_hash("rsa.GenerateKey(r, 4096)")
+        );
+        assert_eq!(evidence_hash("x").len(), 32);
     }
 
     #[test]
