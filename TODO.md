@@ -12,3 +12,9 @@
 - [ ] Baseline + PR diff
 - [ ] Policy pack v1 (EO 14412 / M-26-15)
 - [ ] GitHub composite Action
+
+## Research backlog (gates Phase 4 policy pack)
+- [ ] IR 8547 RSA key-transport and DSA rows
+- [ ] CNSA 2.0 per-category dates from the NSA document
+- [ ] Confirm OIDs (CSOR) and TLS hex codepoints (IANA CSV)
+- [ ] Rust, rest of Go/Python, Node RSA/WebCrypto, OpenSSL legacy identifiers

@@ -1,11 +1,19 @@
 updated: 2026-12-04
 milestone: MVP
 branch: main
-task: "Scaffold project"
-status: in_progress
-plan: null
-done: []
+task: "Phase plan + PQC research written; awaiting validation results"
+status: review
+plan: .agent/plans/finding-model.md
+done:
+  - scaffold committed (97e97e5), name Vantage, crate vantage-crypto
+  - docs/PQC-KNOWLEDGE.md (7 research lanes + primary NIST PDFs read)
+  - docs/PLAN.md (phases 0-8)
 next:
-  - Finding model: parameters, confidence, advice
-blockers: []
-notes: []
+  - fold in verifier + plan-review findings, then commit docs
+  - user approves finding-model plan, branch feature/finding-model
+  - start Phase 0 buyer interviews in parallel
+blockers:
+  - CNSA 2.0 dates unreadable (nsa.gov 403 to automated fetch); policy pack excludes them until read from primary text
+notes:
+  - IR 8547 text extracts via macOS PDFKit (swift), not the zlib script
+  - Do not copy code from GPL or unlicensed repos (cryptobom-forge, CryptoGuard, java-sec-code)
