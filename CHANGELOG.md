@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Initial project scaffold
 
 ### Fixed
+- Go detector: files using Go 1.26 `new(expr)` no longer make the scan partial; a parse fallback handles them (199 -> 1 affected files on the benchmark corpus, the remaining one is invalid Go)
 - Go detector: ML-DSA (`crypto/mldsa`) is now detected (GenerateKey, NewPrivateKey, NewPublicKey, Verify, with parameter set), as are `ecdsa.ParseUncompressedPublicKey` and `elliptic.GenerateKey`
 - Go detector: a local variable, parameter or range/type-switch binding that is in scope and shadows an imported crypto package is no longer reported; the check is scope-aware, so `sha1 := sha1.New()` and a later same-name local are still detected (found by the accuracy harness)
 - Go detector: RSA, ECDSA, ECDH/X25519, Ed25519, DSA, ML-KEM, TLS hybrid groups, DES/3DES/RC4, MD5, SHA-1, with key size, curve and parameter set where statically known

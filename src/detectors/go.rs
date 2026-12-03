@@ -30,9 +30,21 @@ impl Detector for GoDetector {
         parser
             .set_language(&tree_sitter_go::LANGUAGE.into())
             .map_err(|e| DetectError(format!("cannot load the Go grammar: {e}")))?;
-        let tree = parser
+        let mut tree = parser
             .parse(source, None)
             .ok_or_else(|| DetectError("the parser produced no tree".into()))?;
+        if tree.root_node().has_error() {
+            // tree-sitter-go (0.25, the newest) predates Go 1.26 `new(expr)`.
+            // Retry with `new(` spelled as a same-length call so every byte
+            // offset, and therefore every line and snippet, stays valid.
+            if let Some(retry) = rewrite_new_calls(source) {
+                if let Some(second) = parser.parse(&retry, None) {
+                    if !second.root_node().has_error() {
+                        tree = second;
+                    }
+                }
+            }
+        }
         let root = tree.root_node();
 
         let file = FileContext::new(root, source.as_bytes());
@@ -53,6 +65,27 @@ impl Detector for GoDetector {
         });
         Ok(detection)
     }
+}
+
+/// `source` with each builtin `new(` rewritten to `nex(` (same length), or
+/// `None` when there is none. Only used as a parse fallback; text is always
+/// read from the original source.
+fn rewrite_new_calls(source: &str) -> Option<String> {
+    let bytes = source.as_bytes();
+    let mut out = bytes.to_vec();
+    let mut changed = false;
+    let mut at = 0;
+    while let Some(found) = source[at..].find("new(") {
+        let i = at + found;
+        let word_start = i == 0 || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
+        if word_start {
+            out[i + 2] = b'x';
+            changed = true;
+        }
+        at = i + 4;
+    }
+    // Only ASCII bytes were changed, so the result is still valid UTF-8.
+    changed.then(|| String::from_utf8(out).expect("ASCII edit keeps UTF-8"))
 }
 
 /// Vendored dependencies are not the project's own crypto choices.
@@ -572,6 +605,27 @@ mod tests {
     fn a_shadowed_parameter_set_helper_is_not_resolved() {
         let src = "package p\nimport \"crypto/mldsa\"\nfunc f(mldsa cfg) {\n}\nfunc g() {\n\tmldsa := cfg{}\n\tmldsa.GenerateKey(mldsa.MLDSA65())\n}\n";
         assert!(findings(src).is_empty());
+    }
+
+    #[test]
+    fn go_1_26_new_with_an_expression_parses_without_a_syntax_warning() {
+        let src = "package p\nimport \"crypto/rsa\"\nfunc f() {\n\tx := new(10)\n\ty := new(uint64(2))\n\t_, _ = x, y\n\trsa.GenerateKey(r, 2048)\n}\n";
+        let d = detect("a.go", src);
+        assert!(d.warnings.is_empty(), "{:?}", d.warnings);
+        assert_eq!(d.findings.len(), 1);
+        assert_eq!(d.findings[0].location.line, 7);
+    }
+
+    #[test]
+    fn a_genuine_syntax_error_still_warns_and_new_of_a_type_is_untouched() {
+        let d = detect(
+            "a.go",
+            "package p\nfunc f() { p := new(int); _ = p; if { }\n",
+        );
+        assert_eq!(d.warnings.len(), 1);
+        let src = "package p\nfunc f() { _ = new(int); renew(1) }\n";
+        assert!(rewrite_new_calls(src).unwrap().contains("nex(int)"));
+        assert!(rewrite_new_calls(src).unwrap().contains("renew(1)"));
     }
 
     #[test]

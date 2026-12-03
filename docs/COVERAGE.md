@@ -31,8 +31,9 @@ work, ahead of a second language.
 ## Known limitations
 
 - **Go 1.26 `new(expr)`** (for example `new(10)`) is not parsed by tree-sitter-go 0.25, the
-  newest release. 199 of 9,824 files in this corpus are affected. The detector recovers around
-  the error (a regex cross-check found all 16 covered uses in those files reported), but the scan
-  is reported as partial (exit code 3). Revisit when a newer grammar ships.
+  newest release. On a parse error the detector retries with `new(` spelled as a same-length call
+  (`nex(`), so offsets stay valid. This took the corpus from 199 files with parse errors to 1,
+  and that one is a generic method, which Go itself rejects. Other post-1.26 syntax would still
+  surface as a partial scan (exit code 3).
 - `crypto/hpke` constants (`hpke.KEM_X25519_HKDF_SHA256`) are not covered.
 - Files over 1 MiB are skipped and reported.

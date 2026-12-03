@@ -82,7 +82,7 @@ const CAVEATS: &str = "\
   invisible to it. See `docs/COVERAGE.md` for what is out of scope and how big it is.
 - **Parameters**: `correct` includes labelled `unknown` (the detector rightly did not guess);
   `unknown` means a determinable value was not resolved; `wrong` is a guess and fails the gate.
-- **Parse-error files** are files the Go grammar could not fully parse (tree-sitter-go 0.25 lacks Go 1.26 `new(expr)`). The detector recovers around the error; on this corpus a regex cross-check found no covered API use lost in those files.
+- **Parse-error files** are files the Go grammar could not fully parse even after the `new(expr)` fallback (see `docs/COVERAGE.md`). The detector recovers around the error and the scan is reported as partial.
 - Small repositories dominate neither split; read per-repo rows before trusting a total.
 ";
 
