@@ -4,9 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Real-repository accuracy benchmark: 12 pinned Go repositories, hand-reviewed labels, regression gate (`make bench-corpus`), generated `bench/RESULTS.md`, `docs/COVERAGE.md`
+- Accuracy harness (`src/bench`, `cargo run --example accuracy`, `make bench`): inline `// want:` labels, per-rule precision/recall, parameter correct/unknown/wrong, confidence calibration; synthetic Go corpus (`bench/synthetic/go`) enforced exactly by `make check`
 - `--format cbom` (CycloneDX 1.6 cryptographic-asset components with occurrences); CBOM and SARIF output are validated against the official schemas in tests
 - `--format sarif` (SARIF 2.1.0, 5,000-result cap, skipped files as notifications)
 - Initial project scaffold
+
+### Fixed
+- Go detector: ML-DSA (`crypto/mldsa`) is now detected (GenerateKey, NewPrivateKey, NewPublicKey, Verify, with parameter set), as are `ecdsa.ParseUncompressedPublicKey` and `elliptic.GenerateKey`
+- Go detector: a local variable, parameter or range/type-switch binding that is in scope and shadows an imported crypto package is no longer reported; the check is scope-aware, so `sha1 := sha1.New()` and a later same-name local are still detected (found by the accuracy harness)
 - Go detector: RSA, ECDSA, ECDH/X25519, Ed25519, DSA, ML-KEM, TLS hybrid groups, DES/3DES/RC4, MD5, SHA-1, with key size, curve and parameter set where statically known
 - `vantage scan <path>` with JSON output (schema v1), `.gitignore`-aware file walker, `Detector` interface and scan engine; exit codes 0 complete, 1 failure, 3 partial scan
 - Algorithm registry (`data/algorithms.json`, 18 families, 18 post-quantum parameter sets) with validation, and policy deriving quantum exposure, NIST level and IR 8547 transition years

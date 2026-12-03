@@ -15,6 +15,8 @@ pub enum ParamSource {
     KeyBitsArg(usize),
     /// Curve is this argument, e.g. `elliptic.P256()`.
     CurveArg(usize),
+    /// Parameter set is this argument, e.g. `mldsa.MLDSA65()`.
+    MlDsaSetArg(usize),
     /// `dsa.ParameterSizes` constant such as `dsa.L2048N256` is this argument.
     DsaSizesArg(usize),
     /// The curve is fixed by the identifier.
@@ -76,6 +78,8 @@ const ECDH: &str = "crypto/ecdh";
 const ED25519: &str = "crypto/ed25519";
 const DSA: &str = "crypto/dsa";
 const MLKEM: &str = "crypto/mlkem";
+const MLDSA: &str = "crypto/mldsa";
+const ELLIPTIC: &str = "crypto/elliptic";
 const TLS: &str = "crypto/tls";
 const X_CURVE25519: &str = "golang.org/x/crypto/curve25519";
 
@@ -244,6 +248,50 @@ static RULES: &[Rule] = &[
         Plain(Algorithm::X25519),
         U::KeyExchange,
         P::Curve("X25519"),
+    ),
+    // ML-DSA (FIPS 204): post-quantum signatures
+    rule(
+        MLDSA,
+        "GenerateKey",
+        Plain(Algorithm::MlDsa),
+        U::KeyGeneration,
+        P::MlDsaSetArg(0),
+    ),
+    rule(
+        MLDSA,
+        "NewPrivateKey",
+        Plain(Algorithm::MlDsa),
+        U::KeyGeneration,
+        P::MlDsaSetArg(0),
+    ),
+    rule(
+        MLDSA,
+        "NewPublicKey",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::MlDsaSetArg(0),
+    ),
+    rule(
+        MLDSA,
+        "Verify",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::None,
+    ),
+    // Public-key parsing and the deprecated elliptic key generator
+    rule(
+        ECDSA,
+        "ParseUncompressedPublicKey",
+        Plain(Algorithm::Ecdsa),
+        U::Other,
+        P::CurveArg(0),
+    ),
+    rule(
+        ELLIPTIC,
+        "GenerateKey",
+        Plain(Algorithm::Ecdh),
+        U::KeyGeneration,
+        P::CurveArg(0),
     ),
     // Ed25519
     rule(
@@ -436,6 +484,16 @@ pub fn find(package: &str, function: &str) -> Option<&'static Rule> {
     RULES
         .iter()
         .find(|r| r.package == package && r.function == function)
+}
+
+/// Map an ML-DSA parameter constructor in `crypto/mldsa` to its parameter set.
+pub fn mldsa_parameter_set(function: &str) -> Option<&'static str> {
+    match function {
+        "MLDSA44" => Some("ML-DSA-44"),
+        "MLDSA65" => Some("ML-DSA-65"),
+        "MLDSA87" => Some("ML-DSA-87"),
+        _ => None,
+    }
 }
 
 /// Map a curve constructor name from `crypto/elliptic` to its curve name.

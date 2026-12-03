@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "selection": "Go infrastructure and security tools under OSI licences, mixing crypto-heavy (certificate authorities, TLS servers, JOSE) with crypto-light (monitoring, proxies) projects and small to large codebases. Chosen and split before any vantage output was looked at. Code is fetched at a pinned commit and never committed here.",
+  "repos": [
+    {"name": "caddy", "url": "https://github.com/caddyserver/caddy", "commit": "23ef0d17ecbf79da414e48e2918886d4d1356d34", "license": "Apache-2.0", "split": "dev"},
+    {"name": "smallstep-certificates", "url": "https://github.com/smallstep/certificates", "commit": "0626075584ac8cd560bcbe542fa46135ccc18b7e", "license": "Apache-2.0", "split": "dev"},
+    {"name": "boulder", "url": "https://github.com/letsencrypt/boulder", "commit": "c1bfae76233d69a216ca9d434d324dd3a8969757", "license": "MPL-2.0", "split": "dev"},
+    {"name": "tailscale", "url": "https://github.com/tailscale/tailscale", "commit": "bf353f9754167bb7ab2e59d2ea056baf90e493fd", "license": "BSD-3-Clause", "split": "dev"},
+    {"name": "cfssl", "url": "https://github.com/cloudflare/cfssl", "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b", "license": "BSD-2-Clause", "split": "dev"},
+    {"name": "go-jose", "url": "https://github.com/go-jose/go-jose", "commit": "14a45b3a2e4ba87a8b434315290806710d0ebd49", "license": "Apache-2.0", "split": "dev"},
+    {"name": "spire", "url": "https://github.com/spiffe/spire", "commit": "c789ee7fccfaaf5310ad8c8b983aea7da514832a", "license": "Apache-2.0", "split": "dev"},
+    {"name": "syncthing", "url": "https://github.com/syncthing/syncthing", "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3", "license": "MPL-2.0", "split": "dev"},
+    {"name": "etcd", "url": "https://github.com/etcd-io/etcd", "commit": "d53e2e0eace8344730ebcbb71efebb744880f33c", "license": "Apache-2.0", "split": "test"},
+    {"name": "traefik", "url": "https://github.com/traefik/traefik", "commit": "ab1ac8cf1eee7d328b04bf7cf4efaa2a399874ea", "license": "MIT", "split": "test"},
+    {"name": "prometheus", "url": "https://github.com/prometheus/prometheus", "commit": "156d82aa18e4bd18ef7d48fa55b0d25e16722350", "license": "Apache-2.0", "split": "test"},
+    {"name": "cert-manager", "url": "https://github.com/cert-manager/cert-manager", "commit": "6880cc6c7dbe01060fda62c9ad38b10d8823021f", "license": "Apache-2.0", "split": "test"}
+  ]
+}

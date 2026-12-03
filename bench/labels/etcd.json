@@ -1,0 +1,48 @@
+{
+  "repo": "etcd",
+  "commit": "d53e2e0eace8344730ebcbb71efebb744880f33c",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "client/pkg/transport/listener.go",
+      "line": 322,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "server/etcdserver/api/membership/cluster.go",
+      "line": 237,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "server/etcdserver/api/membership/member.go",
+      "line": 74,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "tests/e2e/utils.go",
+      "line": 164,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "tests/e2e/utils.go",
+      "line": 195,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    }
+  ],
+  "missed": []
+}

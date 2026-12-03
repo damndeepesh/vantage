@@ -1,4 +1,4 @@
-.PHONY: setup dev fmt check build
+.PHONY: setup dev fmt check build bench bench-corpus bench-results
 
 setup:
 	rustup component add rustfmt clippy
@@ -18,3 +18,17 @@ check:
 
 build:
 	cargo build --release --locked
+
+# Accuracy report for the synthetic corpus (also enforced by `make check`).
+bench:
+	cargo run -q --locked --example accuracy -- bench/synthetic/go
+
+# Real-repo accuracy gate: fetch pinned repos, score against bench/labels, fail on regression.
+bench-corpus:
+	scripts/bench-fetch.sh
+	cargo run -q --locked --example accuracy -- --corpus --gate > /dev/null
+
+# Rewrite bench/RESULTS.md and bench/baseline.json after an intentional change.
+bench-results:
+	scripts/bench-fetch.sh
+	cargo run -q --locked --example accuracy -- --corpus --write-baseline --write-results > /dev/null

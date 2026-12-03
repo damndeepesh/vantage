@@ -9,7 +9,7 @@
 - [x] CBOM 1.6 writer, validated against the official schema in tests
 - [x] SARIF 2.1.0 writer (validated against official schema)
 - [ ] First-language detector (tree-sitter) + fixtures
-- [ ] Labelled corpus + precision/recall harness
+- [x] Labelled corpus + precision/recall harness (synthetic + 12 pinned repos, gate in `make bench-corpus`; owner spot-check of labels and an independent recall sample still open)
 - [ ] TLS/SSH probe with PQ group detection (confirm codepoints in RFC 10024)
 - [ ] Baseline + PR diff
 - [ ] Policy pack v1 (EO 14412 / M-26-15)

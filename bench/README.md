@@ -1,0 +1,60 @@
+# Accuracy benchmark
+
+Measures what the Go detector reports against hand-written labels.
+
+## Synthetic corpus (`bench/synthetic/go/`)
+
+Small Go files written to exercise one behaviour each. A label is an inline comment:
+
+    rsa.GenerateKey(rand.Reader, 2048) // want: go.rsa.GenerateKey key_bits=2048
+
+- A trailing `want:` labels its own line; a comment-only `want:` line labels the next code line.
+- `;` separates several expectations on one line.
+- Parameters: `key_bits`, `curve`, `mode`, `parameter_set`. `unknown` asserts the detector must NOT resolve it.
+- A line with no `want:` is a negative: any finding there is a false positive.
+- A malformed label fails the run; it is never skipped.
+
+Matching is by (file, line, rule id). `make check` requires zero false positives, zero misses and zero wrong parameters. `make bench` prints the report.
+
+Negative cases cover comments, strings, look-alike packages, dot and blank imports, shadowed imports, methods named like crypto functions, and vendored code.
+
+## Rules of the road
+
+- Label what a perfect detector would report, before looking at what vantage reports.
+- A real bug found here is fixed in the detector, with a unit test, not by relaxing the label.
+- A wrong parameter is worse than an unknown one (it is a guess); the report counts them separately.
+
+## Real-repository corpus (`bench/corpus.json`, `bench/labels/`)
+
+12 Go infrastructure and security repositories pinned to commit SHAs (8 `dev`, 4 `test`); code is
+fetched by `scripts/bench-fetch.sh` into the gitignored `bench/.cache/` and never committed.
+Rules are meant to be tuned on `dev` only. That was not fully kept: the ML-DSA gap was found by an API audit that covered all 12 repositories, `test` included, so the `test` split is **not** a clean held-out set for those rules. A fresh set of untouched repositories is needed before quoting generalisation numbers.
+
+- `make bench-corpus`: fetch, score against the labels, fail on any regression versus `bench/baseline.json`.
+- `make bench-results`: after an intentional change, rewrite `bench/RESULTS.md` and the baseline.
+- `cargo run --example accuracy -- --worksheet <repo>`: write a skeleton label file with every
+  finding `unreviewed`; scoring refuses it until each finding is read and marked `tp` or `fp`.
+
+A label file has `findings` (verdict tp or fp, plus the true parameters a careful reader can
+determine, `unknown` where they cannot), `missed` (real uses the detector did not report) and
+`accepted_skips` (files over the size limit that were checked by hand). A finding with no label is
+an error, never counted. A `missed` entry becomes a true positive once a rule exists.
+
+### Rubric
+
+A finding is a **true positive** when the identifier resolves to the real crypto package and the
+code uses or selects that algorithm (tests, fixtures, forked copies of the standard library and
+lookup tables that name algorithms all count; comments, strings and look-alikes do not).
+Parameters are the values a careful reader of that file plus its package constants can
+determine; a value reached only through a variable or argument is `unknown`.
+
+### Limits of this benchmark (read before quoting numbers)
+
+- Label files were seeded from the detector's own output (`--worksheet` pre-fills each finding and its reported parameters) and then reviewed by an AI agent. A reviewer who sees the answer first can miss a wrong one, so agreement here is weaker evidence than an independent labelling. I read every finding and, for unresolved parameters, the surrounding code, but did not independently re-derive the known ones.
+- Labels are written by an AI agent that read every finding; the `spot_check` field records
+  how much a human re-checked. **Until it is filled in, treat precision as unaudited.**
+- Recall is against the declared scope plus an API audit, so it is not an independent estimate.
+  `docs/COVERAGE.md` lists what is out of scope and how large it is.
+- The `test` split is small (72 findings) because three of its four repositories are crypto-light.
+- Precision of an identifier-based detector is high by construction; the informative numbers are
+  recall, parameter accuracy and the coverage table.

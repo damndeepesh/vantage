@@ -138,6 +138,105 @@ impl<'s> FileContext<'s> {
         self.imports.get(self.text(ident)).map(String::as_str)
     }
 
+    /// True when a local declaration visible at `ident` binds the same name,
+    /// hiding the import (`rsa := ring{}; rsa.GenerateKey()`).
+    ///
+    /// Walks the enclosing scopes outward and checks only what is in scope at
+    /// the use: parameters of enclosing functions, statements of an enclosing
+    /// block that come before it, and the header of an enclosing `if`, `for`
+    /// or `switch`. A sibling closure's parameter or a later declaration does
+    /// not hide the package.
+    fn is_shadowed(&self, ident: Node<'_>) -> bool {
+        let name = self.text(ident);
+        let mut current = ident.parent();
+        while let Some(scope) = current {
+            if self.scope_binds(scope, ident, name) {
+                return true;
+            }
+            current = scope.parent();
+        }
+        false
+    }
+
+    /// Whether `scope`, an ancestor of `ident`, introduces `name` before `ident`.
+    fn scope_binds(&self, scope: Node<'_>, ident: Node<'_>, name: &str) -> bool {
+        let before = |n: &Node<'_>| n.end_byte() <= ident.start_byte();
+        match scope.kind() {
+            "function_declaration" | "method_declaration" | "func_literal" => {
+                ["receiver", "parameters", "result"].iter().any(|field| {
+                    scope.child_by_field_name(field).is_some_and(|list| {
+                        let mut cursor = list.walk();
+                        list.named_children(&mut cursor)
+                            .any(|param| self.declares(param, name))
+                    })
+                })
+            }
+            "statement_list" => {
+                let mut cursor = scope.walk();
+                scope
+                    .named_children(&mut cursor)
+                    .filter(before)
+                    .any(|stmt| {
+                        self.declares(stmt, name) || {
+                            // `var a, b = ...` and `const c = ...` hold their names in specs.
+                            let mut inner = stmt.walk();
+                            matches!(stmt.kind(), "var_declaration" | "const_declaration")
+                                && stmt
+                                    .named_children(&mut inner)
+                                    .any(|spec| self.declares(spec, name))
+                        }
+                    })
+            }
+            "if_statement"
+            | "switch_statement"
+            | "expression_switch_statement"
+            | "type_switch_statement"
+            | "select_statement" => {
+                scope
+                    .child_by_field_name("initializer")
+                    .is_some_and(|init| self.declares(init, name))
+                    || self.declares(scope, name)
+            }
+            "for_statement" => {
+                let mut cursor = scope.walk();
+                scope.named_children(&mut cursor).any(|clause| {
+                    self.declares(clause, name)
+                        || clause
+                            .child_by_field_name("initializer")
+                            .is_some_and(|init| self.declares(init, name))
+                })
+            }
+            _ => false,
+        }
+    }
+
+    /// Whether `node` is a declaration that binds `name`.
+    fn declares(&self, node: Node<'_>, name: &str) -> bool {
+        let names_in = |list: Node<'_>| -> bool {
+            if list.kind() == "identifier" {
+                return self.text(list) == name;
+            }
+            let mut cursor = list.walk();
+            list.named_children(&mut cursor)
+                .any(|c| c.kind() == "identifier" && self.text(c) == name)
+        };
+        match node.kind() {
+            "short_var_declaration" | "range_clause" => {
+                node.child_by_field_name("left").is_some_and(names_in)
+            }
+            "type_switch_statement" => node.child_by_field_name("alias").is_some_and(names_in),
+            "var_spec"
+            | "const_spec"
+            | "parameter_declaration"
+            | "variadic_parameter_declaration" => {
+                let mut cursor = node.walk();
+                node.children_by_field_name("name", &mut cursor)
+                    .any(|c| self.text(c) == name)
+            }
+            _ => false,
+        }
+    }
+
     /// Resolve a `pkg.Function` selector to a rule and its package/function.
     fn resolve_selector(&self, selector: Node<'_>) -> Option<(&str, &str, &'static Rule)> {
         let operand = selector.child_by_field_name("operand")?;
@@ -145,6 +244,10 @@ impl<'s> FileContext<'s> {
         let package = self.package_of(operand)?;
         let function = self.text(field);
         let rule = go_rules::find(package, function)?;
+        // Only now, for a real crypto candidate: the scope scan walks a whole function.
+        if self.is_shadowed(operand) {
+            return None;
+        }
         Some((package, function, rule))
     }
 
@@ -200,6 +303,14 @@ impl<'s> FileContext<'s> {
                     params.curve = Param::Known(curve.to_string());
                 }
             }
+            ParamSource::MlDsaSetArg(i) => {
+                if let Some(set) = call
+                    .and_then(|c| argument(c, i))
+                    .and_then(|a| self.mldsa_parameter_set(a))
+                {
+                    params.parameter_set = Param::Known(set.to_string());
+                }
+            }
             ParamSource::DsaSizesArg(i) => {
                 if let Some(bits) = call
                     .and_then(|c| argument(c, i))
@@ -222,16 +333,27 @@ impl<'s> FileContext<'s> {
     }
 
     /// `elliptic.P256()` and friends, as a curve name.
-    fn elliptic_curve(&self, node: Node<'_>) -> Option<&'static str> {
-        let selector = match node.kind() {
-            "call_expression" => node.child_by_field_name("function")?,
-            _ => return None,
-        };
+    /// For a call `pkg.Func(...)` where `pkg` is the import of `package` (and
+    /// not shadowed), the text of `Func`.
+    fn package_call(&self, node: Node<'_>, package: &str) -> Option<&str> {
+        if node.kind() != "call_expression" {
+            return None;
+        }
+        let selector = node.child_by_field_name("function")?;
         let operand = selector.child_by_field_name("operand")?;
         let field = selector.child_by_field_name("field")?;
-        (self.package_of(operand)? == "crypto/elliptic")
-            .then(|| go_rules::elliptic_curve_name(self.text(field)))
-            .flatten()
+        (self.package_of(operand)? == package && !self.is_shadowed(operand))
+            .then(|| self.text(field))
+    }
+
+    /// `elliptic.P256()` as the curve `P-256`.
+    fn elliptic_curve(&self, node: Node<'_>) -> Option<&'static str> {
+        go_rules::elliptic_curve_name(self.package_call(node, "crypto/elliptic")?)
+    }
+
+    /// `mldsa.MLDSA65()` as the parameter set `ML-DSA-65`.
+    fn mldsa_parameter_set(&self, node: Node<'_>) -> Option<&'static str> {
+        go_rules::mldsa_parameter_set(self.package_call(node, "crypto/mldsa")?)
     }
 
     /// `dsa.L2048N256` as the modulus size 2048.
@@ -369,6 +491,87 @@ mod tests {
         let f = findings(src);
         assert_eq!(f.len(), 2);
         assert!(f.iter().all(|f| f.params.key_bits == Param::Unknown));
+    }
+
+    #[test]
+    fn a_local_variable_shadowing_the_import_is_not_a_finding() {
+        for src in [
+            "package p\nimport \"crypto/rsa\"\nfunc a() { rsa := ring{}; rsa.GenerateKey(1, 2) }\n",
+            "package p\nimport \"crypto/rsa\"\nfunc a(rsa ring) { rsa.GenerateKey(1, 2) }\n",
+            "package p\nimport \"crypto/rsa\"\nfunc a() { var rsa ring; rsa.GenerateKey(1, 2) }\n",
+            "package p\nimport \"crypto/rsa\"\nfunc a(xs []ring) { for _, rsa := range xs { rsa.GenerateKey(1, 2) } }\n",
+            "package p\nimport \"crypto/rsa\"\nfunc a(x any) { switch rsa := x.(type) { case ring: rsa.GenerateKey(1, 2) } }\n",
+            "package p\nimport \"crypto/rsa\"\nfunc a() { f := func(rsa ring) { rsa.GenerateKey(1, 2) }; f(ring{}) }\n",
+        ] {
+            assert!(findings(src).is_empty(), "{src}");
+        }
+    }
+
+    #[test]
+    fn shadowing_in_one_function_does_not_hide_the_import_in_another() {
+        let src = "package p\nimport \"crypto/rsa\"\nfunc a() { rsa := ring{}; rsa.GenerateKey(1, 2) }\nfunc b() { rsa.GenerateKey(r, 2048) }\n";
+        let f = findings(src);
+        assert_eq!(f.len(), 1);
+        assert_eq!(f[0].location.line, 4);
+    }
+
+    #[test]
+    fn mldsa_rules_read_the_parameter_set_from_the_constructor() {
+        let src = "package p\nimport \"crypto/mldsa\"\nfunc a(p mldsa.Parameters) {\n\tmldsa.GenerateKey(mldsa.MLDSA65())\n\tmldsa.NewPrivateKey(mldsa.MLDSA87(), seed)\n\tmldsa.GenerateKey(p)\n\tmldsa.Verify(pub, msg, sig, nil)\n}\n";
+        let f = findings(src);
+        assert_eq!(f.len(), 4, "{f:?}");
+        assert_eq!(f[0].rule_id, "go.mldsa.GenerateKey");
+        assert_eq!(f[0].algorithm, Algorithm::MlDsa);
+        assert_eq!(f[0].params.parameter_set, Param::Known("ML-DSA-65".into()));
+        assert_eq!(f[1].params.parameter_set, Param::Known("ML-DSA-87".into()));
+        assert_eq!(f[2].params.parameter_set, Param::Unknown);
+        assert_eq!(f[3].rule_id, "go.mldsa.Verify");
+    }
+
+    #[test]
+    fn ecdsa_key_parsing_and_elliptic_generate_key_read_the_curve() {
+        let src = "package p\nimport (\n\t\"crypto/ecdsa\"\n\t\"crypto/elliptic\"\n)\nfunc a() {\n\tecdsa.ParseUncompressedPublicKey(elliptic.P256(), b)\n\telliptic.GenerateKey(elliptic.P384(), r)\n}\n";
+        let f = findings(src);
+        assert_eq!(f.len(), 2, "{f:?}");
+        assert_eq!(f[0].params.curve, Param::Known("P-256".into()));
+        assert_eq!(f[1].algorithm, Algorithm::Ecdh);
+        assert_eq!(f[1].params.curve, Param::Known("P-384".into()));
+    }
+
+    #[test]
+    fn a_sibling_closure_parameter_does_not_hide_the_package() {
+        let src = "package p\nimport \"crypto/rsa\"\nfunc f() {\n\tg := func(rsa ring) { rsa.Noop() }\n\t_ = g\n\trsa.GenerateKey(r, 1024)\n}\n";
+        let f = findings(src);
+        assert_eq!(f.len(), 1, "{f:?}");
+        assert_eq!(f[0].params.key_bits, Param::Known(1024));
+    }
+
+    #[test]
+    fn a_declaration_after_the_use_does_not_hide_the_package() {
+        let src = "package p\nimport \"crypto/rsa\"\nfunc f() {\n\trsa.GenerateKey(r, 2048)\n\trsa := ring{}\n\t_ = rsa\n}\n";
+        assert_eq!(findings(src).len(), 1);
+    }
+
+    #[test]
+    fn a_binding_in_an_unrelated_if_branch_does_not_hide_the_package() {
+        let src = "package p\nimport \"crypto/rsa\"\nfunc f(c bool) {\n\tif c {\n\t\trsa := ring{}\n\t\t_ = rsa\n\t}\n\trsa.GenerateKey(r, 2048)\n}\n";
+        assert_eq!(findings(src).len(), 1);
+    }
+
+    #[test]
+    fn an_if_initializer_and_enclosing_block_binding_do_hide_it() {
+        for src in [
+            "package p\nimport \"crypto/rsa\"\nfunc f() {\n\tif rsa := mk(); rsa != nil { rsa.GenerateKey(r, 2048) }\n}\n",
+            "package p\nimport \"crypto/rsa\"\nfunc f() {\n\tvar rsa ring\n\tif true { rsa.GenerateKey(r, 2048) }\n}\n",
+        ] {
+            assert!(findings(src).is_empty(), "{src}");
+        }
+    }
+
+    #[test]
+    fn a_shadowed_parameter_set_helper_is_not_resolved() {
+        let src = "package p\nimport \"crypto/mldsa\"\nfunc f(mldsa cfg) {\n}\nfunc g() {\n\tmldsa := cfg{}\n\tmldsa.GenerateKey(mldsa.MLDSA65())\n}\n";
+        assert!(findings(src).is_empty());
     }
 
     #[test]

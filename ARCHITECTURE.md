@@ -15,6 +15,7 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
 | policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |
 | diff | baseline vs current findings | finding |
+| bench | accuracy harness: `// want:` labels, scoring, real-repo corpus, regression gate; library code, not used by `vantage scan` (data in `bench/`) | finding, detector, detectors, registry |
 | cli | clap commands, exit codes | all |
 
 ## Boundaries

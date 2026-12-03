@@ -1,0 +1,1724 @@
+{
+  "repo": "spire",
+  "commit": "c789ee7fccfaaf5310ad8c8b983aea7da514832a",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 1877,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 1877,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 1944,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 1945,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/x509/mint.go",
+      "line": 38,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/broker/endpoints_test.go",
+      "line": 57,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/broker/endpoints_test.go",
+      "line": 57,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/client/client_test.go",
+      "line": 490,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 152,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 179,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 182,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 160,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 164,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 166,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 338,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 385,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 410,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 460,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 484,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 511,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 571,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 666,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/endpoints/workload/handler_test.go",
+      "line": 1979,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/endpoints/workload/handler_test.go",
+      "line": 2004,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 346,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 350,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 354,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 358,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 58,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 60,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 62,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 64,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 174,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/plugin/svidstore/gcpsecretmanager/gcloud.go",
+      "line": 100,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/plugin/svidstore/gcpsecretmanager/gcloud_test.go",
+      "line": 82,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 50,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 52,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 54,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 58,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 64,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "pkg/common/plugin/sshpop/handshake_test.go",
+      "line": 34,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 266,
+      "rule_id": "go.rsa.SignPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 284,
+      "rule_id": "go.rsa.VerifyPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 313,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 336,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 343,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 148,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 148,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 204,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 558,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 604,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 112,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 112,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 113,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 113,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 117,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 118,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 134,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 135,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 136,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 234,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      },
+      "note": "name table mapping config strings to TLS groups"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 235,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 236,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 237,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 238,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 239,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 240,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 99,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 99,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 108,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 108,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 123,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 124,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 139,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 140,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 141,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 155,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 156,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 172,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 173,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 174,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 175,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 181,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 184,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 191,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 193,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 198,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 199,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 200,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 209,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 209,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 226,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 227,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 242,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 242,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 379,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 380,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 381,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 382,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 383,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 384,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 385,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 422,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 422,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 466,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 466,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 489,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 490,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 491,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/x509util/keyid.go",
+      "line": 79,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 1094,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 587,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "pkg/server/common/vault/testdata/generate.go",
+      "line": 56,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/credtemplate/builder_test.go",
+      "line": 1361,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/datastore/sqlcommon/mysql_test.go",
+      "line": 72,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/datastore/sqldriver/azurerds/azurerds_test.go",
+      "line": 480,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 143,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 613,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 619,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 380,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/server_test.go",
+      "line": 58,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/server_test.go",
+      "line": 58,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/client_fake.go",
+      "line": 340,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 346,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 350,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 354,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 358,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms.go",
+      "line": 241,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 80,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 82,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 84,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 86,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 539,
+      "rule_id": "go.ecdsa.VerifyASN1",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 541,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 569,
+      "rule_id": "go.rsa.VerifyPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1438,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1948,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1975,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1981,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid.go",
+      "line": 547,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 727,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 1252,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 167,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/devid.go",
+      "line": 470,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/selectors.go",
+      "line": 61,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_ext_test.go",
+      "line": 89,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_ext_test.go",
+      "line": 111,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 800,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 815,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 837,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 737,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/gcpcas/gcpcas_test.go",
+      "line": 190,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/gcpcas/gcpcas_test.go",
+      "line": 214,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/bundlepublisher_jwks_test.go",
+      "line": 37,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/bundlepublisher_jwks_test.go",
+      "line": 39,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/main_test.go",
+      "line": 30,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "support/oidc-discovery-provider/main_test.go",
+      "line": 30,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/fixture/nodeattestor/x509pop/generate.go",
+      "line": 105,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/svidstore/plugin/disk_test.go",
+      "line": 48,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/setup/tpmdevid/provision.go",
+      "line": 106,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/tpmdevid/provision.go",
+      "line": 185,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/x509pop/gencerts.go",
+      "line": 94,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 317,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 325,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 333,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 341,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "test/tpmsimulator/simulator.go",
+      "line": 417,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/util/cert_generation.go",
+      "line": 21,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/util/cert_generation.go",
+      "line": 78,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    }
+  ],
+  "missed": [
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 362,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 94,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 126,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 66,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 68,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 70,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/v1_test.go",
+      "line": 31,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 56,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 58,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 60,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/bundleutil/marshal_test.go",
+      "line": 321,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/bundleutil/marshal_test.go",
+      "line": 323,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 100,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/api/bundle/v1/service_test.go",
+      "line": 3405,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3200,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 689,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 724,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 754,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/credtemplate/builder_test.go",
+      "line": 1567,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/credvalidator/validator_test.go",
+      "line": 139,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 362,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 94,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 126,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 88,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 90,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 92,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/v1_test.go",
+      "line": 30,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "test/testkey/generator.go",
+      "line": 15,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    }
+  ]
+}

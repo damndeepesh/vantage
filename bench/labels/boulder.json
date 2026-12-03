@@ -1,0 +1,1711 @@
+{
+  "repo": "boulder",
+  "commit": "c1bfae76233d69a216ca9d434d324dd3a8969757",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "ca/ca_test.go",
+      "line": 948,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 959,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/testdata/testcsr.go",
+      "line": 16,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/admin/cert_test.go",
+      "line": 108,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/admin/key_test.go",
+      "line": 35,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/admin/key_test.go",
+      "line": 40,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/admin/key_test.go",
+      "line": 169,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 49,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 92,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 171,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 229,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 302,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/cert_test.go",
+      "line": 562,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/crl_test.go",
+      "line": 64,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/crl_test.go",
+      "line": 111,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/crl_test.go",
+      "line": 179,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/ecdsa_test.go",
+      "line": 43,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/ecdsa_test.go",
+      "line": 95,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/ceremony/key_test.go",
+      "line": 49,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "cmd/ceremony/key_test.go",
+      "line": 59,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/ceremony/key_test.go",
+      "line": 77,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/main_test.go",
+      "line": 29,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/main_test.go",
+      "line": 1409,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/main_test.go",
+      "line": 1431,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/mtca_test.go",
+      "line": 558,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/rsa_test.go",
+      "line": 47,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "cmd/ceremony/rsa_test.go",
+      "line": 89,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 150,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 186,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 279,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 413,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 419,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 616,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 850,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/cert-checker/main_test.go",
+      "line": 925,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/config_test.go",
+      "line": 70,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "cmd/config_test.go",
+      "line": 84,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "core/util_test.go",
+      "line": 130,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "core/util_test.go",
+      "line": 153,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "crl/storer/storer_test.go",
+      "line": 272,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 49,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 261,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 287,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 126,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 133,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 153,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 175,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 189,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 209,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 222,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 295,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 310,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 325,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "goodkey/sagoodkey/good_key_test.go",
+      "line": 27,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "goodkey/sagoodkey/good_key_test.go",
+      "line": 42,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "grpc/creds/creds_test.go",
+      "line": 83,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 346,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 353,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 413,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 459,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 503,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 550,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 596,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 669,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 737,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 768,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 818,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 888,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 919,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 968,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/cert_test.go",
+      "line": 1019,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/issuer_test.go",
+      "line": 55,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/issuer_test.go",
+      "line": 168,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "linter/config_test.go",
+      "line": 23,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "linter/linter.go",
+      "line": 205,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "linter/linter.go",
+      "line": 210,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "linter/linter_test.go",
+      "line": 51,
+      "rule_id": "go.ed25519.NewKeyFromSeed",
+      "verdict": "tp"
+    },
+    {
+      "file": "linter/linter_test.go",
+      "line": 57,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "linter/linter_test.go",
+      "line": 100,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "linter/linter_test.go",
+      "line": 123,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/helpers_test.go",
+      "line": 42,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/helpers_test.go",
+      "line": 771,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_cross_certified_subordinate_ca_certificate.go",
+      "line": 189,
+      "rule_id": "go.ecdh.P384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_cross_certified_subordinate_ca_certificate_test.go",
+      "line": 75,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_root_ca_certificate.go",
+      "line": 169,
+      "rule_id": "go.ecdh.P384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 265,
+      "rule_id": "go.ecdh.P256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 268,
+      "rule_id": "go.ecdh.P384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 271,
+      "rule_id": "go.ecdh.P521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_tls_subordinate_ca_certificate.go",
+      "line": 189,
+      "rule_id": "go.ecdh.P384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "mtca/mtca_test.go",
+      "line": 402,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "mtcb/mtcb_test.go",
+      "line": 205,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "observer/probers/aia/aia_test.go",
+      "line": 24,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkcs11helpers/helpers_test.go",
+      "line": 252,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkcs11helpers/helpers_test.go",
+      "line": 255,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkcs11helpers/helpers_test.go",
+      "line": 287,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "precert/corr_test.go",
+      "line": 105,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "precert/corr_test.go",
+      "line": 112,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "precert/corr_test.go",
+      "line": 117,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "privatekey/privatekey.go",
+      "line": 36,
+      "rule_id": "go.rsa.SignPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "privatekey/privatekey.go",
+      "line": 41,
+      "rule_id": "go.rsa.VerifyPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "privatekey/privatekey.go",
+      "line": 50,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "privatekey/privatekey.go",
+      "line": 55,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "privatekey/privatekey_test.go",
+      "line": 14,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "privatekey/privatekey_test.go",
+      "line": 20,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "privatekey/privatekey_test.go",
+      "line": 31,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "privatekey/privatekey_test.go",
+      "line": 37,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "publisher/publisher.go",
+      "line": 378,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "publisher/publisher_test.go",
+      "line": 153,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "publisher/publisher_test.go",
+      "line": 278,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "publisher/publisher_test.go",
+      "line": 285,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 2499,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 2808,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 2854,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 2969,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3033,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3103,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3245,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3430,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3535,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 3831,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "sa/model_test.go",
+      "line": 351,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "sa/sa_test.go",
+      "line": 127,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "sa/sa_test.go",
+      "line": 4645,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/certs.go",
+      "line": 40,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "test/integration/account_test.go",
+      "line": 57,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/account_test.go",
+      "line": 93,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/account_test.go",
+      "line": 152,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/ari_test.go",
+      "line": 23,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/ari_test.go",
+      "line": 71,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/ari_test.go",
+      "line": 97,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/ari_test.go",
+      "line": 121,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/cert_storage_failed_test.go",
+      "line": 121,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/common_test.go",
+      "line": 53,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/common_test.go",
+      "line": 165,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/email_exporter_test.go",
+      "line": 157,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/errors_test.go",
+      "line": 267,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 42,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 79,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 113,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 155,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 360,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 447,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/key_rollover_test.go",
+      "line": 29,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/key_rollover_test.go",
+      "line": 35,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/key_rollover_test.go",
+      "line": 42,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "test/integration/observer_test.go",
+      "line": 78,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 276,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 479,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 582,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 625,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 666,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 751,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/revocation_test.go",
+      "line": 753,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/subordinate_ca_chains_test.go",
+      "line": 23,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/validation_test.go",
+      "line": 329,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/load-generator/boulder-calls.go",
+      "line": 91,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/load-generator/state.go",
+      "line": 284,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/sunlight/genkeys/main.go",
+      "line": 187,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/cosignature/cosignature_test.go",
+      "line": 314,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "trees/cosigners/cosigners_test.go",
+      "line": 182,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/mtx509/verifymtc_test.go",
+      "line": 90,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/mtx509/verifymtc_test.go",
+      "line": 115,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/mtx509/verifymtc_test.go",
+      "line": 411,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/pubkey/pubkey_test.go",
+      "line": 20,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "trees/tiles/tiles_test.go",
+      "line": 93,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "va/tlsalpn_test.go",
+      "line": 68,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "va/tlsalpn_test.go",
+      "line": 335,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "va/tlsalpn_test.go",
+      "line": 670,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "va/tlsalpn_test.go",
+      "line": 683,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "va/tlsalpn_test.go",
+      "line": 743,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 2414,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 3131,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 3441,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 4098,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 4259,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 4325,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    }
+  ],
+  "missed": [
+    {
+      "file": "cmd/ceremony/mldsa.go",
+      "line": 69,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "cmd/ceremony/mtca.go",
+      "line": 112,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "cmd/ceremony/mtca_test.go",
+      "line": 67,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "cmd/ceremony/mtca_test.go",
+      "line": 562,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "linter/linter.go",
+      "line": 215,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtca/mtca_test.go",
+      "line": 674,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtpublisher/mtpublisher_test.go",
+      "line": 198,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtpublisher/mtpublisher_test.go",
+      "line": 285,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtpublisher/mtpublisher_test.go",
+      "line": 895,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtpublisher/mtpublisher_test.go",
+      "line": 916,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "mtpublisher/mtpublishertest/mtpublishertest_test.go",
+      "line": 28,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "privatekey/privatekey.go",
+      "line": 117,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "ra/ra_test.go",
+      "line": 498,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 204,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "test/integration/issuance_test.go",
+      "line": 232,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "test/sunlight/genkeys/main.go",
+      "line": 152,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosignature/cosignature.go",
+      "line": 257,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosignature/cosignature.go",
+      "line": 270,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosignature/cosignature_test.go",
+      "line": 52,
+      "rule_id": "go.mldsa.NewPrivateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosignature/cosignature_test.go",
+      "line": 129,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosignature/cosignature_test.go",
+      "line": 304,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/cosigners/cosigners_test.go",
+      "line": 31,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "trees/mtx509/mtx509.go",
+      "line": 156,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 1251,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    }
+  ]
+}

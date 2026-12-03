@@ -1,0 +1,51 @@
+{
+  "repo": "prometheus",
+  "commit": "156d82aa18e4bd18ef7d48fa55b0d25e16722350",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "discovery/moby/mock_test.go",
+      "line": 99,
+      "rule_id": "go.sha1.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "discovery/stackit/server_test.go",
+      "line": 60,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "model/relabel/relabel.go",
+      "line": 417,
+      "rule_id": "go.md5.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "notifier/alertmanagerset.go",
+      "line": 130,
+      "rule_id": "go.md5.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "storage/remote/storage.go",
+      "line": 241,
+      "rule_id": "go.md5.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "web/web_test.go",
+      "line": 848,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    }
+  ],
+  "missed": []
+}

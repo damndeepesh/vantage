@@ -1,10 +1,14 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/go-detector
-task: "Go accuracy harness + labelled corpus: plan written, awaiting owner go + labelling decision (agent-labelled + 10% owner spot-check vs owner labels test split); CBOM/SARIF merged (10e66f9)"
-status: awaiting_owner_approval
-plan: .agent/plans/accuracy-harness.md
+task: "Accuracy harness merged into feature/go-detector. Next: owner spot-check of bench/labels, crypto/x509 coverage, independent recall sample, security-review before release"
+status: in_progress
+plan: null
 done:
+  - code-review (high) of accuracy branch: 4 important fixed (unlabelled findings now scored as FP, baseline/gate refuse a partial corpus, label param names validated, RESULTS banner UNAUDITED), shadowing made scope-aware (found 4 hidden real findings), shared package_call helper, `want:` ignored inside strings, uncovered.py regex; README/DESIGN_DECISIONS state test split is not fully held out
+  - accuracy harness steps 3-7: 12 pinned repos (8 dev/4 test), 12 label files (919 findings, 81 predicted misses), `make bench-corpus` gate + baseline + RESULTS.md, docs/COVERAGE.md; fixed shadowing FP, added ML-DSA/ParseUncompressedPublicKey/elliptic.GenerateKey rules, perf regression in shadow check (D-011, D-012)
+  - accuracy harness step 2: bench/synthetic/go (44 labels, traps, vendored, tests), src/bench/{run,report}, examples/accuracy.rs, tests/accuracy.rs, make bench; harness found+fixed shadowed-import FP (D-011)
+  - accuracy harness step 1: src/bench/{want,score}.rs, label syntax `// want: rule key=value`, P/R + param correct/unknown/wrong + confidence calibration
   - code-review (high) on cbom branch: 9 findings fixed (RSA key-exchange pke, raw mode grouping, jsonschema default-features off, names, pinned bom-ref, exposure in key, skipped files in metadata, synthetic schema test)
   - CBOM 1.6 writer (--format cbom, D-010) + official-schema validation tests for CBOM and SARIF (D-009), make check green
   - SARIF 2.1.0 writer (--format sarif, 5,000-result cap, notifications for skipped files; validated against official schema)
@@ -14,6 +18,10 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
+  - owner: spot-check ~10% of bench/labels (fill `spot_check`); labels were seeded from detector output so treat precision as unaudited
+  - a fresh untouched repo set for generalisation numbers (test split is not clean)
+  - coverage work, highest value first: crypto/x509 (7.6k refs), TLS cipher suites, x/crypto/ssh, elliptic curve refs; independent recall sample (random files that import crypto, hand-label every use)
+  - tree-sitter-go 0.25 cannot parse Go 1.26 new(expr): 199/9824 corpus files, scan exits 3; watch for a newer grammar
   - "enterprise-grade order: 1 Go accuracy harness + labelled corpus; 2 baseline/suppressions/PR diff; 3 TLS/SSH probe; 4 policy pack v1; 5 real-world hardening (10+ OSS repos, fuzz, perf); 6 GitHub Action + real SARIF upload; 7 supply-chain/release (signing, audit, SECURITY); 8 second language"
   - security-review pass on the writers before release; squash old wip commit 132a240 before PR
   - start Phase 0 buyer interviews in parallel

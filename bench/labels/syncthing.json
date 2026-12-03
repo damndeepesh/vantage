@@ -1,0 +1,54 @@
+{
+  "repo": "syncthing",
+  "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "cmd/dev/stvanity/main.go",
+      "line": 90,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "lib/signature/signature.go",
+      "line": 30,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "lib/signature/signature.go",
+      "line": 78,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "lib/signature/signature.go",
+      "line": 125,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
+      "line": 119,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "lib/tlsutil/tlsutil.go",
+      "line": 127,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    }
+  ],
+  "missed": []
+}

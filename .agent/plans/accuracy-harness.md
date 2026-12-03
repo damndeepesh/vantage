@@ -13,13 +13,13 @@ Measure the Go detector: per-rule and overall precision/recall, parameter accura
 - **Labelling process:** run vantage, review every finding in context (tp/fp); recall audit by grepping for crypto imports and calls (`crypto/*`, `x/crypto`, circl, TLS configs) and recording misses. Agent-labelled, owner spot-checks ~10% (recorded in the label file). Disagreements recorded, not hidden.
 
 ## Steps
-- [ ] 1. Label syntax + parser: `want:` comment parsing, matching, metrics structs, unit tests (pure logic, no repos)
-- [ ] 2. Synthetic corpus: ~40 cases covering every current Go rule (positive), plus negative/trap classes; harness `--synthetic` exact-match; fix real detector bugs it exposes (one commit per bug class)
-- [ ] 3. Corpus manifest + `bench-fetch.sh` (pinned SHAs, licence check, shallow clone); pick 12 repos: Go infra/cloud tools, mix of crypto-heavy and light, sizes small to large, 8 dev / 4 test
-- [ ] 4. Label dev repos (first pass), `--corpus` mode, per-rule P/R + params report
-- [ ] 5. Label test repos; baseline.json; `bench/RESULTS.md` generator; `make bench` gate
-- [ ] 6. Iterate rules on dev only until default pack precision >= 0.9; re-measure on test; list sub-0.9 rules as opt-in (needs a rule `tier` field if any)
-- [ ] 7. Docs: bench/README (method, limits, how to add repos), ARCHITECTURE, CHANGELOG, DESIGN_DECISIONS (matching rule, split, gate)
+- [x] 1. Label syntax + parser: `want:` comment parsing, matching, metrics structs, unit tests (pure logic, no repos)
+- [x] 2. Synthetic corpus: ~40 cases covering every current Go rule (positive), plus negative/trap classes; harness `--synthetic` exact-match; fix real detector bugs it exposes (one commit per bug class)
+- [x] 3. Corpus manifest + `bench-fetch.sh` (pinned SHAs, licence check, shallow clone); pick 12 repos: Go infra/cloud tools, mix of crypto-heavy and light, sizes small to large, 8 dev / 4 test
+- [x] 4. Label dev repos (first pass), `--corpus` mode, per-rule P/R + params report
+- [x] 5. Label test repos; baseline.json; `bench/RESULTS.md` generator; `make bench` gate
+- [x] 6. Iterate rules on dev only until default pack precision >= 0.9; re-measure on test; list sub-0.9 rules as opt-in (needs a rule `tier` field if any)
+- [x] 7. Docs: bench/README (method, limits, how to add repos), ARCHITECTURE, CHANGELOG, DESIGN_DECISIONS (matching rule, split, gate)
 
 ## Files touched
 `bench/**` (new), `examples/accuracy.rs` (new), `scripts/bench-fetch.sh`, `Makefile` (bench target), `.gitignore` (bench/.cache), docs; `src/detectors/go*.rs` only for bug fixes the harness finds.

@@ -1,0 +1,38 @@
+# What the Go detector does not see (yet)
+
+Measured 2026-12-04 on the 12 pinned repositories in `bench/corpus.json`
+(`python3 bench/tools/uncovered.py <repo>...`). Counts are **references** to crypto packages
+whose (package, identifier) has no rule in `src/detectors/go_rules.rs`. They include types and
+constants, so read them as "API surface we do not look at", not as missed findings.
+
+| References | Package | What it hides |
+|---:|---|---|
+| 7,594 | `crypto/x509` | Certificate and CSR creation and parsing: signature algorithm and key type of every certificate (`x509.SHA256WithRSA`, `CreateCertificate`, `ParsePKCS1PrivateKey`). The largest single gap. |
+| 2,425 | `crypto/tls` | Cipher-suite constants (`TLS_ECDHE_RSA_WITH_...`), versions, `Config` choices. Only key-exchange groups are covered. |
+| 1,186 | `golang.org/x/crypto/ssh` | SSH host and user key types, signers. |
+| 589 | `crypto/elliptic` | Curve references outside the covered calls (`elliptic.P256()` passed through variables or config). |
+| 355 | `crypto/sha256` and friends | Hash choices; not quantum-vulnerable, but part of an inventory. |
+| 65 | `crypto/cipher`, `crypto/aes`, `crypto/hmac` | Symmetric and MAC primitives. |
+| n/a | third-party libraries | JOSE/JWT, `certmagic`, TPM and cloud KMS SDKs. |
+| n/a | method calls | `key.Sign(...)`, `priv.Decrypt(...)` on values: needs type information, which single-file tree-sitter analysis does not have. |
+
+The headline number is the first row: **the detector sees key generation and signing calls, not
+the algorithms inside certificates**. Closing `crypto/x509` is the highest-value next detector
+work, ahead of a second language.
+
+## Found by the benchmark and fixed
+
+- `crypto/mldsa` (ML-DSA, FIPS 204) had no rules although 104 files in 5 of 12 repositories
+  already import it. Rules for `GenerateKey`, `NewPrivateKey`, `NewPublicKey` and `Verify` were
+  added, reading the parameter set from `mldsa.MLDSA44()/65()/87()`.
+- `ecdsa.ParseUncompressedPublicKey` and `elliptic.GenerateKey` were missing.
+- A locally shadowed import (`rsa := ring{}; rsa.GenerateKey()`) produced a false positive.
+
+## Known limitations
+
+- **Go 1.26 `new(expr)`** (for example `new(10)`) is not parsed by tree-sitter-go 0.25, the
+  newest release. 199 of 9,824 files in this corpus are affected. The detector recovers around
+  the error (a regex cross-check found all 16 covered uses in those files reported), but the scan
+  is reported as partial (exit code 3). Revisit when a newer grammar ships.
+- `crypto/hpke` constants (`hpke.KEM_X25519_HKDF_SHA256`) are not covered.
+- Files over 1 MiB are skipped and reported.

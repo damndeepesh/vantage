@@ -72,3 +72,14 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Output has no `serialNumber` or `metadata.timestamp`, to keep it deterministic (SPEC invariant).
 - Omitted rather than guessed: unknown parameters, and `cryptoFunctions` when the usage does not say sign vs verify or encrypt vs decrypt.
 - CycloneDX has no key-size or exposure field: key bits go in `parameterSetIdentifier`, exposure and policy years in `vantage:*` properties.
+
+## D-011 Accuracy harness matching and shadowing (2026-12-04)
+- Decision: a finding matches a label on (path, line, rule id), as a multiset. Parameters are scored correct/unknown/wrong separately; `wrong` fails the gate, `unknown` does not (spec: never guess).
+- Labels are inline `// want:` comments next to the code; a malformed label is an error, never skipped. The harness lives in the library (`src/bench`) so its logic is unit-tested by default; the shipped CLI does not use it.
+- Go shadowing is scope-aware: a binding hides the import only if it is a parameter of an enclosing function, an earlier statement of an enclosing block, or an enclosing `if`/`for`/`switch` header. A first, function-wide version hid real uses (`sha1 := sha1.New()`, a later `md5 :=` elsewhere in the function): found when a code review predicted it and four hidden findings appeared in the corpus.
+
+## D-012 Real-repo benchmark: split, gate and honesty rules (2026-12-04)
+- Decision: 12 pinned repos, 8 `dev` / 4 `test` chosen and split before any output was seen; rules are meant to be tuned on `dev` only (not fully kept: the ML-DSA audit read all 12, so `test` is not a clean held-out set). Labels are JSON next to the harness; no third-party code is committed.
+- Gate: no new false positive, lost true positive or wrong parameter versus `bench/baseline.json`; precision >= 90% always. An unlabelled finding, an `unreviewed` label or an unaccepted skipped file fails the run instead of being scored.
+- Recall is reported against declared scope only; `docs/COVERAGE.md` publishes what is out of scope. 100% recall on this corpus is not a coverage claim: the `missed` labels came from an API audit of the same repos.
+- Go parse errors (grammar lag) are counted per repo, not failed on: a cross-check showed no covered use lost in affected files.
