@@ -14,11 +14,10 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - security-review pass on the writers before release
-  - real-world check: scan 5-10 OSS Go repos, read every finding by hand
-  - known gaps: no precision/recall numbers, CBOM lacks certs/protocols, RSA keygen primitive unknown, no real GitHub SARIF upload or cyclonedx-cli test, no fuzz/perf runs
-  - Go accuracy harness + labelled corpus; remaining Go rules after identifier checks
+  - "enterprise-grade order: 1 Go accuracy harness + labelled corpus; 2 baseline/suppressions/PR diff; 3 TLS/SSH probe; 4 policy pack v1; 5 real-world hardening (10+ OSS repos, fuzz, perf); 6 GitHub Action + real SARIF upload; 7 supply-chain/release (signing, audit, SECURITY); 8 second language"
+  - security-review pass on the writers before release; squash old wip commit 132a240 before PR
   - start Phase 0 buyer interviews in parallel
+  - known gaps: no precision/recall numbers, CBOM lacks certs/protocols, RSA keygen primitive unknown, no real GitHub SARIF upload or cyclonedx-cli test, no fuzz/perf runs
 blockers:
   - CNSA 2.0 dates unreadable (nsa.gov refuses automated fetch); excluded from default policy pack
 notes:
