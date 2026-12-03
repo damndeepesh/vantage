@@ -17,7 +17,8 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 
 ## Boundaries
 - Only `finding` is shared; detectors and writers don't know each other
-- Detectors resolve parameters or emit `unknown`
+- Detectors resolve parameters or emit `unknown`; replacement advice and exposure derivation live in policy data, keyed by `rule_id`
+- Finding identity is `Finding::fingerprint()` (no path/line); duplicates across files are disambiguated by ordinal in diff
 - Network access only in `detectors/tls`, only to user-listed hosts, rate-limited
 
 ## Data flow

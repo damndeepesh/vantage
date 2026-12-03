@@ -25,3 +25,9 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Decision: product Vantage, crate `vantage-crypto`, binary `vantage`, domain vantagecrypto.dev (unregistered per DNS, confirm at a registrar).
 - Why: clear, no "quantum-safe" claim. Trademark search not done.
 - Rejected: ciphermap, meridian (user choice).
+
+## D-004 Finding model and fingerprint (2026-12-04)
+- Context: detectors, writers and policy build against one contract; baselines and SARIF need a stable identity.
+- Decision: `Param<T>` (Known/Unknown, no Default); no source snippet stored, only `evidence_hash`; fingerprint = SHA-256(rule_id, algorithm, symbol, evidence_hash), length-prefixed, first 16 bytes hex, excluding path and line; advice and exposure live in policy, not on the finding. New dependency `sha2` (RustCrypto, MIT/Apache) for a stable hash across Rust versions.
+- Why: enforces "never guess a parameter" in the type; survives renames and line churn; keeps source off the finding.
+- Rejected: `std` DefaultHasher (not stable across releases), including the path (breaks on rename), storing snippets (leaks source).

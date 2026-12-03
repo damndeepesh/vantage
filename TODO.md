@@ -2,6 +2,8 @@
 
 ## MVP
 - [ ] Finding model: parameters (key size, curve, mode), confidence, replacement advice
+- [ ] Suppressions (reason + expiry) and test-path classification
+- [ ] Partial-scan semantics: per-file parse errors, distinct exit code, size/timeout limits
 - [ ] Walker with .gitignore support
 - [ ] JSON writer
 - [ ] CBOM 1.6 writer, validated against the official schema in tests

@@ -1,16 +1,17 @@
 updated: 2026-12-04
 milestone: MVP
-branch: main
-task: "Phase plan + PQC research validated (fact-check ok, independent review applied)"
+branch: feature/finding-model
+task: "Finding model: parameters, confidence, location"
 status: review
 plan: .agent/plans/finding-model.md
 done:
+  - finding model + fingerprint + 10 tests, make check green (D-004)
   - scaffold committed (97e97e5), name Vantage, crate vantage-crypto
   - docs/PQC-KNOWLEDGE.md (7 research lanes + primary NIST PDFs read)
   - docs/PLAN.md (phases 0-8)
 next:
   - close research backlog items 1, 3, 5 before seeding the registry
-  - user approves finding-model plan, branch feature/finding-model
+  - merge feature/finding-model to main (local), then next TODO: algorithm registry (needs research backlog items 1,3,5)
   - start Phase 0 buyer interviews in parallel
 blockers:
   - CNSA 2.0 dates unreadable (nsa.gov 403 to automated fetch); policy pack excludes them until read from primary text
