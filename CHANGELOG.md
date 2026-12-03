@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `--format cbom` (CycloneDX 1.6 cryptographic-asset components with occurrences); CBOM and SARIF output are validated against the official schemas in tests
+- `--format sarif` (SARIF 2.1.0, 5,000-result cap, skipped files as notifications)
 - Initial project scaffold
 - Go detector: RSA, ECDSA, ECDH/X25519, Ed25519, DSA, ML-KEM, TLS hybrid groups, DES/3DES/RC4, MD5, SHA-1, with key size, curve and parameter set where statically known
 - `vantage scan <path>` with JSON output (schema v1), `.gitignore`-aware file walker, `Detector` interface and scan engine; exit codes 0 complete, 1 failure, 3 partial scan

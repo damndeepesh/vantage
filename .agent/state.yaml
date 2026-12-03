@@ -1,18 +1,22 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/go-detector
-task: "Go-first scanner: registry, writers, walker, Go detector"
+branch: feature/cbom-writer
+task: "CBOM 1.6 writer + schema validation tests (done; code-review fixes applied, squash + merge into feature/go-detector)"
 status: in_progress
-plan: null
+plan: .agent/plans/cbom-writer.md
 done:
-  - SARIF 2.1.0 writer (--format sarif, 5,000-result cap, notifications for skipped files; schema validation still open)
+  - code-review (high) on cbom branch: 9 findings fixed (RSA key-exchange pke, raw mode grouping, jsonschema default-features off, names, pinned bom-ref, exposure in key, skipped files in metadata, synthetic schema test)
+  - CBOM 1.6 writer (--format cbom, D-010) + official-schema validation tests for CBOM and SARIF (D-009), make check green
+  - SARIF 2.1.0 writer (--format sarif, 5,000-result cap, notifications for skipped files; validated against official schema)
   - Go detector core rules via tree-sitter, e2e fixture (71 unit + 5 e2e tests, D-008)
   - walker, Detector trait, scan engine, JSON writer, `vantage scan` (48 unit + 3 e2e tests, D-007)
   - algorithm registry + policy (30 tests, D-005, D-006)
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - CBOM 1.6 writer; validate SARIF and CBOM against official schemas in tests
+  - security-review pass on the writers before release
+  - real-world check: scan 5-10 OSS Go repos, read every finding by hand
+  - known gaps: no precision/recall numbers, CBOM lacks certs/protocols, RSA keygen primitive unknown, no real GitHub SARIF upload or cyclonedx-cli test, no fuzz/perf runs
   - Go accuracy harness + labelled corpus; remaining Go rules after identifier checks
   - start Phase 0 buyer interviews in parallel
 blockers:

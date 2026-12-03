@@ -11,7 +11,7 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | detector | `Detector` trait + scan engine (reads files, applies policy, collects issues) | finding, registry, policy, walk |
 | detectors/source | tree-sitter queries per language/library API (Go first) | finding |
 | detectors/tls | raw ClientHello probe, reads ServerHello group | finding |
-| output | writers: JSON and SARIF 2.1.0 now; CBOM 1.6 next | finding, registry, policy |
+| output | writers: JSON, SARIF 2.1.0, CBOM 1.6 | finding, registry, policy |
 | registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
 | policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |
 | diff | baseline vs current findings | finding |

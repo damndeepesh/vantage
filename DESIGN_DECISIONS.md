@@ -60,3 +60,15 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Added families `des`, `3des`, `rc4` (evidence `derived`/`unverified`, classically weak only).
 - Dependencies: `tree-sitter`, `tree-sitter-go` (MIT).
 - Not yet: constant propagation through local variables, `sha256`/`sha512`/`sha3`/`hmac`/`x509`/`x/crypto` rules (identifiers still [U]), accuracy corpus.
+
+## D-009 jsonschema as a dev-dependency; schemas vendored for tests (2026-12-04)
+- Context: SPEC requires CBOM and SARIF output to validate against the official schemas, and tests must run offline.
+- Decision: dev-dependency `jsonschema`; CycloneDX 1.6 and SARIF 2.1.0 schemas vendored in `tests/schemas/` (source and date in its README); a retriever resolves CycloneDX sibling `$ref`s from disk.
+- Why: validation in CI without network or a Java/Node tool (cyclonedx-cli). Not shipped in the binary.
+- `default-features = false`: the HTTP resolver stack is not needed (offline retriever); it cut Cargo.lock from 236 to 124 packages (75 before the dev-dependency).
+
+## D-010 CBOM component model (2026-12-04)
+- Decision: one `cryptographic-asset` component per distinct (algorithm, primitive, function, parameter set or key bits, curve, mode, NIST level); each finding is an `evidence.occurrences` entry. `bom-ref` is a hash of that key.
+- Output has no `serialNumber` or `metadata.timestamp`, to keep it deterministic (SPEC invariant).
+- Omitted rather than guessed: unknown parameters, and `cryptoFunctions` when the usage does not say sign vs verify or encrypt vs decrypt.
+- CycloneDX has no key-size or exposure field: key bits go in `parameterSetIdentifier`, exposure and policy years in `vantage:*` properties.

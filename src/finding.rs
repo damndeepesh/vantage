@@ -137,7 +137,7 @@ impl Params {
 /// Symmetric primitives with at least 128 bits of classical strength are
 /// `Resistant` per NIST IR 8547; classically broken primitives are flagged
 /// separately by policy, not here.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum QuantumExposure {
     /// Broken by Shor's algorithm (RSA, ECDSA, ECDH, DH, DSA).

@@ -6,8 +6,8 @@
 - [ ] Partial-scan semantics: per-file timeout (size limit, skipped-file issues and exit code 3 done)
 - [x] Walker with .gitignore support
 - [x] JSON writer
-- [ ] CBOM 1.6 writer, validated against the official schema in tests
-- [x] SARIF 2.1.0 writer (official-schema validation test still open)
+- [x] CBOM 1.6 writer, validated against the official schema in tests
+- [x] SARIF 2.1.0 writer (validated against official schema)
 - [ ] First-language detector (tree-sitter) + fixtures
 - [ ] Labelled corpus + precision/recall harness
 - [ ] TLS/SSH probe with PQ group detection (confirm codepoints in RFC 10024)
