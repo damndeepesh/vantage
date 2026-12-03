@@ -1,0 +1,24 @@
+# Vantage
+
+Find the cryptography a quantum computer could break, in your code and on your servers, and track the fix.
+
+## Why
+- Mandates are dated (US EO 14412: 2030/2031) but most teams have no inventory
+- Existing open scanners miss post-quantum algorithms and publish no accuracy
+- Vantage reports only what it can resolve and publishes its precision/recall
+
+## Quickstart
+Early scaffold: no scanners yet. Build and run:
+```bash
+make build && ./target/release/vantage --help
+```
+
+## Features (planned, see ROADMAP.md)
+- Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs
+
+## Docs
+- Architecture: ARCHITECTURE.md
+- Contributing: CONTRIBUTING.md
+
+## License
+Apache-2.0 © 2026 Deepesh Gupta

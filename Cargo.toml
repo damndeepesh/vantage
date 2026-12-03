@@ -1,0 +1,29 @@
+[package]
+name = "vantage-crypto"
+version = "0.1.0"
+edition = "2024"
+description = "Inventory quantum-vulnerable cryptography in code and endpoints; emit CycloneDX CBOM and SARIF"
+license = "Apache-2.0"
+repository = "https://github.com/damndeepesh/vantage"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "vantage"
+
+[[bin]]
+name = "vantage"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[dev-dependencies]
+serde_json = "1"

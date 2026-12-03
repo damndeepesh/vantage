@@ -1,0 +1,11 @@
+updated: 2026-12-04
+milestone: MVP
+branch: main
+task: "Scaffold project"
+status: in_progress
+plan: null
+done: []
+next:
+  - Finding model: parameters, confidence, advice
+blockers: []
+notes: []

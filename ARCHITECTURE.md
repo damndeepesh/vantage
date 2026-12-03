@@ -1,0 +1,30 @@
+# Architecture
+
+## Overview
+Pipeline: walk targets → detectors → normalized findings → writers (CBOM/SARIF/JSON) → policy/diff. Detectors never write output; writers never parse source.
+
+## Components
+| Component | Responsibility | Depends on |
+|---|---|---|
+| finding | Finding model + QuantumExposure | none |
+| walker | file discovery, respects .gitignore | none |
+| detectors/source | tree-sitter queries per language/library API | finding |
+| detectors/tls | raw ClientHello probe, reads ServerHello group | finding |
+| writers | CBOM 1.6, SARIF 2.1.0, JSON | finding |
+| policy | milestone mapping (versioned data), exposure rules | finding |
+| diff | baseline vs current findings | finding |
+| cli | clap commands, exit codes | all |
+
+## Boundaries
+- Only `finding` is shared; detectors and writers don't know each other
+- Detectors resolve parameters or emit `unknown`
+- Network access only in `detectors/tls`, only to user-listed hosts, rate-limited
+
+## Data flow
+1. CLI resolves targets (paths, hosts)
+2. Detectors emit findings
+3. Policy annotates exposure and milestone
+4. Writers serialize; diff compares to baseline
+
+## Cross-cutting
+- Errors: `Result` everywhere, no silent catches, exit codes documented · Logging: stderr, levels via flag · Config: file + flags, validated at startup · Auth: none (local tool)
