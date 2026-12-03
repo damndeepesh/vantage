@@ -1,5 +1,9 @@
-//! Vantage core: finding model, algorithm registry and policy.
+//! Vantage core: finding model, registry, policy, scan pipeline and output.
 
+pub mod cli;
+pub mod detector;
 pub mod finding;
+pub mod output;
 pub mod policy;
 pub mod registry;
+pub mod walk;

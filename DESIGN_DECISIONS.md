@@ -45,3 +45,11 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Why: IR 8547 is the primary source; avoids noisy AES-128/SHA-256 flags.
 - Rejected: hardcoding rules in Rust; flagging AES-128 as weakened.
 - Known limits: DSA has no transition date (not in IR 8547); X25519 is derived; MD5 has no captured primary source; SLH-DSA OIDs beyond SHA2-128s are not yet verified and stay null.
+
+## D-007 Scan pipeline, exit codes, dependencies (2026-12-04)
+- Context: a runnable `vantage scan` is needed before any detector exists.
+- Decision: `walk` (ignore crate: .gitignore honoured without a git repo, `.git` skipped, symlinks not followed, sorted, 1 MiB per-file limit) feeds a `Detector` trait; the scan engine applies policy, sorts findings, and records every file it could not scan as an issue. Exit codes: 0 complete, 1 failure, 3 partial (some wanted files skipped), 2 is clap's usage error. JSON output carries `schema_version`, `complete`, `files_scanned`, `issues`, and per finding a fingerprint, NIST level, `classically_weak` and transition years.
+- Why: partial scans must never look complete; detectors stay independent of output and of each other.
+- Dependencies: `ignore` (gitignore semantics; hand-rolling them is error-prone), `serde_json` (output and registry), dev-only `tempfile`. All MIT/Apache.
+- Rejected: walkdir plus a hand-written ignore parser; panicking on unreadable files; exit 0 on partial scans.
+- Not yet: per-file detector timeouts, binary-file sniffing, `--fail-on`.

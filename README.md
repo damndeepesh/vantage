@@ -8,10 +8,11 @@ Find the cryptography a quantum computer could break, in your code and on your s
 - Vantage reports only what it can resolve and publishes its precision/recall
 
 ## Quickstart
-Early scaffold: no scanners yet. Build and run:
+Early build: the scan pipeline and JSON output work; language detectors land next (Go first). Build and run:
 ```bash
-make build && ./target/release/vantage --help
+make build && ./target/release/vantage scan .
 ```
+Exit codes: 0 complete, 1 failure, 3 partial scan (some files skipped; see `issues`).
 
 ## Features (planned, see ROADMAP.md)
 - Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs

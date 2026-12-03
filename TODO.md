@@ -3,9 +3,9 @@
 ## MVP
 - [ ] Finding model: parameters (key size, curve, mode), confidence, replacement advice
 - [ ] Suppressions (reason + expiry) and test-path classification
-- [ ] Partial-scan semantics: per-file parse errors, distinct exit code, size/timeout limits
-- [ ] Walker with .gitignore support
-- [ ] JSON writer
+- [ ] Partial-scan semantics: per-file timeout (size limit, skipped-file issues and exit code 3 done)
+- [x] Walker with .gitignore support
+- [x] JSON writer
 - [ ] CBOM 1.6 writer, validated against the official schema in tests
 - [ ] SARIF 2.1.0 writer
 - [ ] First-language detector (tree-sitter) + fixtures

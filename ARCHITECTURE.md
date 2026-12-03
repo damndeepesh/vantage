@@ -7,10 +7,11 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | Component | Responsibility | Depends on |
 |---|---|---|
 | finding | Finding model + QuantumExposure | none |
-| walker | file discovery, respects .gitignore | none |
-| detectors/source | tree-sitter queries per language/library API | finding |
+| walk | file discovery: .gitignore, skips .git, no symlinks, sorted, size limit | none |
+| detector | `Detector` trait + scan engine (reads files, applies policy, collects issues) | finding, registry, policy, walk |
+| detectors/source | tree-sitter queries per language/library API (Go first) | finding |
 | detectors/tls | raw ClientHello probe, reads ServerHello group | finding |
-| writers | CBOM 1.6, SARIF 2.1.0, JSON | finding |
+| output | writers: JSON now; CBOM 1.6 and SARIF 2.1.0 next | finding, registry, policy |
 | registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
 | policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |
 | diff | baseline vs current findings | finding |

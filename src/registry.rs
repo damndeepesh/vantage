@@ -7,7 +7,7 @@
 use std::fmt;
 use std::sync::OnceLock;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::finding::QuantumExposure;
 
@@ -37,7 +37,7 @@ pub struct Basis {
 }
 
 /// Deprecation and disallowance years from NIST IR 8547.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Transition {
     pub deprecated_after: u16,
     pub disallowed_after: u16,

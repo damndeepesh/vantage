@@ -1,15 +1,15 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/algorithm-registry
+branch: feature/scan-pipeline
 task: "Go-first scanner: registry, writers, walker, Go detector"
 status: in_progress
 plan: null
 done:
+  - walker, Detector trait, scan engine, JSON writer, `vantage scan` (48 unit + 3 e2e tests, D-007)
   - algorithm registry + policy (30 tests, D-005, D-006)
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - walker + JSON writer + `vantage scan` end to end
   - CBOM 1.6 and SARIF 2.1.0 writers with schema validation
   - Go detector (tree-sitter-go) + fixtures + accuracy harness
   - start Phase 0 buyer interviews in parallel
