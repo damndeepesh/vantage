@@ -1,9 +1,9 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/cbom-writer
-task: "CBOM 1.6 writer + schema validation tests (done; code-review fixes applied, squash + merge into feature/go-detector)"
+branch: feature/go-detector
+task: "Go accuracy harness + labelled corpus (plan to write, show before coding); CBOM/SARIF writers merged (10e66f9)"
 status: in_progress
-plan: .agent/plans/cbom-writer.md
+plan: null
 done:
   - code-review (high) on cbom branch: 9 findings fixed (RSA key-exchange pke, raw mode grouping, jsonschema default-features off, names, pinned bom-ref, exposure in key, skipped files in metadata, synthetic schema test)
   - CBOM 1.6 writer (--format cbom, D-010) + official-schema validation tests for CBOM and SARIF (D-009), make check green
