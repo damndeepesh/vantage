@@ -5,13 +5,14 @@ task: "Go-first scanner: registry, writers, walker, Go detector"
 status: in_progress
 plan: null
 done:
+  - SARIF 2.1.0 writer (--format sarif, 5,000-result cap, notifications for skipped files; schema validation still open)
   - Go detector core rules via tree-sitter, e2e fixture (71 unit + 5 e2e tests, D-008)
   - walker, Detector trait, scan engine, JSON writer, `vantage scan` (48 unit + 3 e2e tests, D-007)
   - algorithm registry + policy (30 tests, D-005, D-006)
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - CBOM 1.6 and SARIF 2.1.0 writers with schema validation
+  - CBOM 1.6 writer; validate SARIF and CBOM against official schemas in tests
   - Go accuracy harness + labelled corpus; remaining Go rules after identifier checks
   - start Phase 0 buyer interviews in parallel
 blockers:

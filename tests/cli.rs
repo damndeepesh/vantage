@@ -88,3 +88,19 @@ fn repeated_scans_are_byte_identical() {
         vantage(&["scan", dir]).stdout
     );
 }
+
+#[test]
+fn scan_emits_sarif_results_for_the_go_fixture() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/go");
+    let out = vantage(&["scan", dir, "--format", "sarif"]);
+    assert_eq!(out.status.code(), Some(0));
+    let doc: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(doc["version"], "2.1.0");
+    let results = doc["runs"][0]["results"].as_array().unwrap();
+    assert!(!results.is_empty());
+    assert!(
+        results
+            .iter()
+            .all(|r| r["partialFingerprints"]["vantage/v1"].is_string())
+    );
+}

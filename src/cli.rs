@@ -7,7 +7,7 @@ use clap::{Parser, Subcommand, ValueEnum};
 
 use crate::detector;
 use crate::detectors;
-use crate::output::json;
+use crate::output::{json, sarif};
 use crate::registry::Registry;
 use crate::walk::WalkOptions;
 
@@ -41,6 +41,7 @@ pub enum Command {
 #[derive(Clone, Copy, ValueEnum)]
 pub enum Format {
     Json,
+    Sarif,
 }
 
 /// Run the CLI and return the process exit status.
@@ -58,6 +59,7 @@ pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
                 };
             let text = match format {
                 Format::Json => json::render(&report, registry),
+                Format::Sarif => sarif::render(&report, registry),
             };
             if let Err(e) = out.write_all(text.as_bytes()) {
                 let _ = writeln!(err, "vantage: cannot write output: {e}");
