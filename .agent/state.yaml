@@ -1,6 +1,6 @@
 updated: 2026-12-04
 milestone: MVP
-branch: main
+branch: docs/detection-catalog
 task: "Phase plan + PQC research validated (fact-check ok, independent review applied)"
 status: review
 plan: .agent/plans/finding-model.md
@@ -9,7 +9,8 @@ done:
   - docs/PQC-KNOWLEDGE.md (7 research lanes + primary NIST PDFs read)
   - docs/PLAN.md (phases 0-8)
 next:
-  - close research backlog items 1, 3, 5 before seeding the registry
+  - merge docs/detection-catalog; algorithm registry is unblocked (IR 8547 rows + Grover statement closed from primary PDF)
+  - close per-language [U] gaps in docs/DETECTION-CATALOG.md before each detector
   - user approves finding-model plan, branch feature/finding-model
   - start Phase 0 buyer interviews in parallel
 blockers:
