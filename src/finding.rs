@@ -5,7 +5,7 @@
 
 use std::cmp::Ordering;
 
-use serde::{Serialize, Serializer};
+use serde::{Deserialize, Serialize, Serializer};
 use sha2::{Digest, Sha256};
 
 /// A parameter that is either resolved or explicitly unknown.
@@ -107,6 +107,8 @@ pub struct Params {
     pub key_bits: Param<u32>,
     pub curve: Param<String>,
     pub mode: Param<String>,
+    /// Named parameter set, e.g. `ML-KEM-768`.
+    pub parameter_set: Param<String>,
 }
 
 impl Params {
@@ -116,6 +118,7 @@ impl Params {
             key_bits: Param::Unknown,
             curve: Param::Unknown,
             mode: Param::Unknown,
+            parameter_set: Param::Unknown,
         }
     }
 }
@@ -124,16 +127,19 @@ impl Params {
 ///
 /// CycloneDX has no "quantum-vulnerable" flag; exposure is derived from the
 /// algorithm and recorded with `nistQuantumSecurityLevel` in the CBOM.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+/// Symmetric primitives with at least 128 bits of classical strength are
+/// `Resistant` per NIST IR 8547; classically broken primitives are flagged
+/// separately by policy, not here.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum QuantumExposure {
     /// Broken by Shor's algorithm (RSA, ECDSA, ECDH, DH, DSA).
     Vulnerable,
-    /// Weakened by Grover's algorithm; size matters.
-    Weakened,
-    /// Post-quantum or hybrid algorithm.
+    /// Post-quantum, hybrid with a post-quantum part, or symmetric with
+    /// at least 128 bits of classical strength.
     Resistant,
-    /// Not yet classified; detectors emit this and policy fills it in.
+    /// Not classified, or outside the registry; detectors emit this and
+    /// policy fills it in.
     Unknown,
 }
 

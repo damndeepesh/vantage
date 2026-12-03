@@ -11,7 +11,8 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | detectors/source | tree-sitter queries per language/library API | finding |
 | detectors/tls | raw ClientHello probe, reads ServerHello group | finding |
 | writers | CBOM 1.6, SARIF 2.1.0, JSON | finding |
-| policy | milestone mapping (versioned data), exposure rules | finding |
+| registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
+| policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |
 | diff | baseline vs current findings | finding |
 | cli | clap commands, exit codes | all |
 

@@ -1,0 +1,215 @@
+//! Policy: derive quantum exposure and transition dates from the registry.
+//!
+//! Detectors emit findings with unknown exposure; policy fills it in. Rules
+//! are data in the registry, so updating them is a data release.
+
+use crate::finding::{Algorithm, Finding, Param, QuantumExposure};
+use crate::registry::{Basis, Family, Registry, Transition};
+
+/// What the registry says about one algorithm.
+#[derive(Debug, Clone, Copy)]
+pub struct Classification<'a> {
+    pub exposure: QuantumExposure,
+    pub classically_weak: bool,
+    pub transition: Option<Transition>,
+    pub basis: Option<&'a Basis>,
+}
+
+impl Classification<'_> {
+    /// Outside the registry: nothing is claimed.
+    const UNKNOWN: Classification<'static> = Classification {
+        exposure: QuantumExposure::Unknown,
+        classically_weak: false,
+        transition: None,
+        basis: None,
+    };
+}
+
+/// Registry family id for an algorithm, if it has one.
+fn family_id(algorithm: &Algorithm) -> Option<String> {
+    let name = algorithm.name();
+    if name.starts_with("other:") {
+        None
+    } else if name.starts_with("hybrid:") {
+        Some("hybrid".to_string())
+    } else {
+        Some(name)
+    }
+}
+
+/// True when a hybrid's name includes a post-quantum component.
+fn has_post_quantum_component(algorithm: &Algorithm) -> bool {
+    match algorithm {
+        Algorithm::Hybrid(name) => {
+            let n = name.to_ascii_lowercase();
+            ["mlkem", "ml-kem", "kyber"].iter().any(|k| n.contains(k))
+        }
+        _ => false,
+    }
+}
+
+/// Classify an algorithm using the registry.
+pub fn classify<'a>(registry: &'a Registry, algorithm: &Algorithm) -> Classification<'a> {
+    let Some(family) = family_id(algorithm).and_then(|id| registry.family(&id)) else {
+        return Classification::UNKNOWN;
+    };
+    let exposure = match algorithm {
+        // A hybrid is only as good as its parts: resistant needs a PQ part.
+        Algorithm::Hybrid(_) if has_post_quantum_component(algorithm) => QuantumExposure::Resistant,
+        Algorithm::Hybrid(_) => QuantumExposure::Unknown,
+        _ => family.exposure,
+    };
+    from_family(family, exposure)
+}
+
+fn from_family(family: &Family, exposure: QuantumExposure) -> Classification<'_> {
+    Classification {
+        exposure,
+        classically_weak: family.classically_weak,
+        transition: family.transition,
+        basis: Some(&family.basis),
+    }
+}
+
+/// CycloneDX `nistQuantumSecurityLevel` for a finding: the parameter set's
+/// category when it is named and known, else the family's level.
+pub fn nist_quantum_level(registry: &Registry, finding: &Finding) -> Option<u8> {
+    if let Param::Known(name) = &finding.params.parameter_set {
+        if let Some(set) = registry.parameter_set(name) {
+            return Some(set.nist_category);
+        }
+    }
+    family_id(&finding.algorithm)
+        .and_then(|id| registry.family(&id))
+        .and_then(|f| f.nist_quantum_level)
+}
+
+/// Set the finding's exposure from the registry.
+pub fn apply(registry: &Registry, finding: &mut Finding) {
+    finding.exposure = classify(registry, &finding.algorithm).exposure;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::finding::{Confidence, Location, Params, Usage};
+
+    fn reg() -> &'static Registry {
+        Registry::embedded()
+    }
+
+    fn finding(algorithm: Algorithm) -> Finding {
+        Finding::new(
+            "test.rule",
+            algorithm,
+            Usage::Other,
+            Params::unknown(),
+            Confidence::High,
+            Location::new("a.go", 1, None),
+        )
+    }
+
+    #[test]
+    fn shor_vulnerable_families_are_vulnerable_with_transition() {
+        for alg in [
+            Algorithm::Rsa,
+            Algorithm::Ecdsa,
+            Algorithm::Ecdh,
+            Algorithm::Dh,
+            Algorithm::Ed25519,
+            Algorithm::X25519,
+            Algorithm::Dsa,
+        ] {
+            let c = classify(reg(), &alg);
+            assert_eq!(c.exposure, QuantumExposure::Vulnerable, "{alg:?}");
+            assert!(!c.classically_weak);
+        }
+        let rsa = classify(reg(), &Algorithm::Rsa);
+        assert_eq!(rsa.transition.unwrap().disallowed_after, 2035);
+    }
+
+    #[test]
+    fn dsa_has_no_transition_date_from_ir_8547() {
+        assert!(classify(reg(), &Algorithm::Dsa).transition.is_none());
+    }
+
+    #[test]
+    fn symmetric_and_hashes_with_128_bits_are_not_flagged() {
+        for alg in [
+            Algorithm::Aes,
+            Algorithm::ChaCha20,
+            Algorithm::Sha2,
+            Algorithm::Sha3,
+            Algorithm::Hmac,
+        ] {
+            assert_eq!(
+                classify(reg(), &alg).exposure,
+                QuantumExposure::Resistant,
+                "{alg:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn md5_and_sha1_are_classically_weak_not_quantum_flagged() {
+        for alg in [Algorithm::Md5, Algorithm::Sha1] {
+            let c = classify(reg(), &alg);
+            assert!(c.classically_weak, "{alg:?}");
+            assert_eq!(c.exposure, QuantumExposure::Unknown);
+        }
+    }
+
+    #[test]
+    fn post_quantum_algorithms_are_resistant() {
+        for alg in [Algorithm::MlKem, Algorithm::MlDsa, Algorithm::SlhDsa] {
+            assert_eq!(classify(reg(), &alg).exposure, QuantumExposure::Resistant);
+        }
+    }
+
+    #[test]
+    fn hybrid_is_resistant_only_with_a_post_quantum_component() {
+        let pq = classify(reg(), &Algorithm::Hybrid("X25519MLKEM768".into()));
+        assert_eq!(pq.exposure, QuantumExposure::Resistant);
+        let classical = classify(reg(), &Algorithm::Hybrid("x25519-p256".into()));
+        assert_eq!(classical.exposure, QuantumExposure::Unknown);
+    }
+
+    #[test]
+    fn unmodelled_algorithms_claim_nothing() {
+        let c = classify(reg(), &Algorithm::Other("Blowfish".into()));
+        assert_eq!(c.exposure, QuantumExposure::Unknown);
+        assert!(c.basis.is_none());
+        assert!(!c.classically_weak);
+    }
+
+    #[test]
+    fn classification_cites_its_basis() {
+        let c = classify(reg(), &Algorithm::Rsa);
+        assert!(c.basis.unwrap().source.contains("IR 8547"));
+    }
+
+    #[test]
+    fn apply_sets_exposure_on_the_finding() {
+        let mut f = finding(Algorithm::Ecdsa);
+        assert_eq!(f.exposure, QuantumExposure::Unknown);
+        apply(reg(), &mut f);
+        assert_eq!(f.exposure, QuantumExposure::Vulnerable);
+    }
+
+    #[test]
+    fn nist_level_is_zero_for_vulnerable_and_parameter_set_for_pq() {
+        assert_eq!(nist_quantum_level(reg(), &finding(Algorithm::Rsa)), Some(0));
+
+        let mut kem = finding(Algorithm::MlKem);
+        assert_eq!(nist_quantum_level(reg(), &kem), None);
+        kem.params.parameter_set = Param::Known("ML-KEM-1024".into());
+        assert_eq!(nist_quantum_level(reg(), &kem), Some(5));
+    }
+
+    #[test]
+    fn unknown_parameter_set_name_falls_back_to_family() {
+        let mut kem = finding(Algorithm::MlKem);
+        kem.params.parameter_set = Param::Known("ML-KEM-9999".into());
+        assert_eq!(nist_quantum_level(reg(), &kem), None);
+    }
+}

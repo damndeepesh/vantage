@@ -31,3 +31,17 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Decision: `Param<T>` (Known/Unknown, no Default); no source snippet stored, only `evidence_hash`; fingerprint = SHA-256(rule_id, algorithm, symbol, evidence_hash), length-prefixed, first 16 bytes hex, excluding path and line; advice and exposure live in policy, not on the finding. New dependency `sha2` (RustCrypto, MIT/Apache) for a stable hash across Rust versions.
 - Why: enforces "never guess a parameter" in the type; survives renames and line churn; keeps source off the finding.
 - Rejected: `std` DefaultHasher (not stable across releases), including the path (breaks on rename), storing snippets (leaks source).
+
+## D-005 Go is the first scanned language (2026-12-04)
+- Context: need one language to reach measured accuracy before breadth. Implementation language stays Rust (D-001).
+- Decision: first detector targets Go source via tree-sitter-go.
+- Why: small stdlib-centred crypto surface so parameters mostly resolve; sonar-cryptography misses unbound Go calls; tree-sitter-go is current (0.25.0) while the Java grammar is stale; catalogue coverage is best for Go; infrastructure and cloud tooling is Go-heavy.
+- Rejected: Python (large surface, more gaps), Java (stale grammar, BouncyCastle and JEP gaps). Revisit if early buyers are mostly Java shops; the model, writers and harness are language-independent.
+
+## D-006 Registry as data; exposure rules (2026-12-04)
+- Context: classification must be auditable and updatable without code changes.
+- Decision: `data/algorithms.json` (schema_version 1) embedded in the binary; each family carries exposure, classical weakness, NIST quantum level, optional IR 8547 transition years and a basis with an evidence tag (primary, lane, derived, unverified). Policy derives exposure from it.
+- Rules: Shor-vulnerable families (RSA, ECDSA, EdDSA, ECDH, X25519, DH, DSA) are `vulnerable`; symmetric and hash primitives with >=128-bit classical strength (AES, ChaCha20, SHA-2, SHA-3, HMAC) are `resistant`, per IR 8547 section 4.1.3; MD5 and SHA-1 are `classically_weak` with unknown quantum exposure; ML-KEM, ML-DSA, SLH-DSA are `resistant`; a hybrid is `resistant` only if a post-quantum component is named; unmodelled algorithms claim nothing. The `weakened` exposure was removed: no primary source supports a Grover-based rule.
+- Why: IR 8547 is the primary source; avoids noisy AES-128/SHA-256 flags.
+- Rejected: hardcoding rules in Rust; flagging AES-128 as weakened.
+- Known limits: DSA has no transition date (not in IR 8547); X25519 is derived; MD5 has no captured primary source; SLH-DSA OIDs beyond SHA2-128s are not yet verified and stay null.
