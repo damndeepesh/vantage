@@ -29,12 +29,14 @@ pub struct Repo {
     pub split: Split,
 }
 
-/// Rules are tuned on `dev` only; `test` numbers are the ones published.
+/// Rules are tuned on `dev` only. `holdout` repos were chosen after the rules were frozen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Split {
     Dev,
     Test,
+    /// Added after the rules were frozen; scored only by blind labels.
+    Holdout,
 }
 
 #[derive(Debug, Deserialize)]

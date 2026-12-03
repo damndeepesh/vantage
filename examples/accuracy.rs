@@ -3,6 +3,8 @@
 //!   cargo run --example accuracy -- bench/synthetic/go        labelled directory (inline `want:`)
 //!   cargo run --example accuracy -- --corpus [dev|test] [--gate] [--write-baseline] [--write-results]
 //!   cargo run --example accuracy -- --worksheet <repo>        write a skeleton bench/labels/<repo>.json
+//!   cargo run --example accuracy -- --sample <seed> <n> <repo>...  reproducible sample of crypto-importing files
+//!   cargo run --example accuracy -- --blind [repo...]         score independent labels in bench/blind/
 //!
 //! Exit 0 clean, 1 on false positives/negatives/wrong parameters, 2 on usage or
 //! data errors, 3 when a scan was incomplete or findings are unlabelled.
@@ -10,6 +12,7 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use vantage::bench::blind;
 use vantage::bench::corpus::{self, Labels, Manifest, Repo, Split};
 use vantage::bench::gate::{self, Baseline, SplitBaseline};
 use vantage::bench::run::BenchError;
@@ -28,6 +31,8 @@ fn main() -> ExitCode {
     {
         ["--corpus", rest @ ..] => parse_corpus(rest).and_then(|o| corpus_run(&o)),
         ["--worksheet", name] => worksheet(name),
+        ["--sample", seed, per_repo, names @ ..] => sample(seed, per_repo, names),
+        ["--blind", names @ ..] => blind_run(names),
         [dir] if !dir.starts_with('-') => synthetic(Path::new(dir)),
         _ => Err(BenchError(
             "usage: accuracy <dir> | --corpus [dev|test|all] | --worksheet <repo>".into(),
@@ -143,7 +148,8 @@ fn corpus_run(opts: &Options) -> Result<u8, BenchError> {
     for r in manifest.repos.iter().filter(|r| match opts.split {
         "dev" => r.split == Split::Dev,
         "test" => r.split == Split::Test,
-        _ => true,
+        // The seeded-label corpus never includes the holdout repositories.
+        _ => r.split != Split::Holdout,
     }) {
         let labels_path = Path::new(BENCH)
             .join("labels")
@@ -251,5 +257,100 @@ fn corpus_run(opts: &Options) -> Result<u8, BenchError> {
             code = code.max(1);
         }
     }
+    Ok(code)
+}
+
+/// Print a reproducible sample of crypto-importing files: `--sample <seed> <per-repo> <repo>...`.
+fn sample(seed: &str, per_repo: &str, names: &[&str]) -> Result<u8, BenchError> {
+    let seed: u64 = seed
+        .parse()
+        .map_err(|_| BenchError("seed must be a number".into()))?;
+    let n: usize = per_repo
+        .parse()
+        .map_err(|_| BenchError("per-repo must be a number".into()))?;
+    let manifest = Manifest::load(&Path::new(BENCH).join("corpus.json"))?;
+    let mut out = Vec::new();
+    for name in names {
+        let r = repo(&manifest, name)?;
+        let frame = blind::frame(&checkout(name)?)?;
+        let files = blind::sample(
+            &frame,
+            n,
+            seed ^ name
+                .bytes()
+                .fold(0u64, |a, b| a.wrapping_mul(131).wrapping_add(u64::from(b))),
+        );
+        out.push(serde_json::json!({ "repo": r.name, "commit": r.commit, "frame_size": frame.len(), "files": files }));
+    }
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&out).expect("sample serializes")
+    );
+    Ok(0)
+}
+
+/// Compare blind labels (`bench/blind/<repo>.json`) with the detector.
+fn blind_run(names: &[&str]) -> Result<u8, BenchError> {
+    let manifest = Manifest::load(&Path::new(BENCH).join("corpus.json"))?;
+    let mut total = vantage::bench::score::Counts::default();
+    let mut code = 0u8;
+    let selected: Vec<&Repo> = if names.is_empty() {
+        manifest.repos.iter().collect()
+    } else {
+        names
+            .iter()
+            .map(|n| repo(&manifest, n))
+            .collect::<Result<_, _>>()?
+    };
+    for r in selected {
+        let path = Path::new(BENCH)
+            .join("blind")
+            .join(format!("{}.json", r.name));
+        if !path.exists() {
+            continue;
+        }
+        let labels = blind::BlindLabels::load(&path)?;
+        if labels.commit != r.commit {
+            return Err(BenchError(format!(
+                "{}: blind labels are for {}, manifest pins {}",
+                r.name, labels.commit, r.commit
+            )));
+        }
+        let e = blind::evaluate(&checkout(&r.name)?, &labels)?;
+        let c = e.counts;
+        println!(
+            "{}: files {} TP {} FP {} FN {}  precision {:?} recall {:?}",
+            r.name,
+            e.files,
+            c.tp,
+            c.fp,
+            c.fn_,
+            c.precision().map(|p| (p * 1000.0).round() / 10.0),
+            c.recall().map(|p| (p * 1000.0).round() / 10.0)
+        );
+        for d in &e.unadjudicated {
+            println!(
+                "  UNRULED {:?} {}:{} {}",
+                d.side, d.file, d.line, d.algorithm
+            );
+        }
+        for a in &e.stale {
+            println!("  STALE ruling {}:{} {}", a.file, a.line, a.algorithm);
+        }
+        total.tp += c.tp;
+        total.fp += c.fp;
+        total.fn_ += c.fn_;
+        if !e.unadjudicated.is_empty() || !e.stale.is_empty() {
+            code = code.max(3);
+        }
+    }
+    println!(
+        "TOTAL TP {} FP {} FN {}  precision {:?} recall {:?}",
+        total.tp,
+        total.fp,
+        total.fn_,
+        total.precision().map(|p| (p * 1000.0).round() / 10.0),
+        total.recall().map(|p| (p * 1000.0).round() / 10.0)
+    );
     Ok(code)
 }
