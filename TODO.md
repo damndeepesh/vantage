@@ -16,7 +16,7 @@
 - [ ] GitHub composite Action
 
 ## Research backlog (gates Phase 4 policy pack)
-- [ ] IR 8547 RSA key-transport and DSA rows
+- [x] IR 8547 RSA key-transport and DSA rows
 - [ ] CNSA 2.0 per-category dates from the NSA document
-- [ ] Confirm OIDs (CSOR) and TLS hex codepoints (IANA CSV)
-- [ ] Rust, rest of Go/Python, Node RSA/WebCrypto, OpenSSL legacy identifiers
+- [x] Confirm OIDs (CSOR) and TLS codepoints (IANA CSV): verified 2026-12-04; pre-hash ML-DSA/HashSLH-DSA OIDs still to capture
+- [x] Rust, Go/Python, Node RSA/WebCrypto, OpenSSL legacy identifiers (docs/DETECTION-CATALOG.md; per-language [U] gaps remain)
