@@ -1,0 +1,20 @@
+{
+  "repo": "etcd",
+  "commit": "d53e2e0eace8344730ebcbb71efebb744880f33c",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "client/v3/yaml/config.go",
+      "uses": []
+    },
+    {
+      "file": "server/etcdserver/api/v3rpc/grpc.go",
+      "uses": []
+    },
+    {
+      "file": "server/etcdserver/apply/uber_applier_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

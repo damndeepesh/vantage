@@ -5,7 +5,12 @@ edition = "2024"
 description = "Inventory quantum-vulnerable cryptography in code and endpoints; emit CycloneDX CBOM and SARIF"
 license = "Apache-2.0"
 repository = "https://github.com/damndeepesh/vantage"
-rust-version = "1.85"
+rust-version = "1.88"
+readme = "README.md"
+keywords = ["cryptography", "post-quantum", "cbom", "sarif", "security"]
+categories = ["command-line-utilities", "cryptography", "development-tools"]
+# Benchmark corpora, labels and repo-local agent files are large or irrelevant to users.
+exclude = [".agent/", ".claude/", ".github/", "site/", "bench/.cache/", "bench/blind/", "bench/labels/", "bench/python/", "bench/tools/", "scripts/bench-fetch.sh"]
 publish = false
 
 [lib]
@@ -17,7 +22,16 @@ path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
+ignore = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+toml = { version = "1.2.3", default-features = false, features = ["parse", "serde"] }
+tree-sitter = "0.26.13"
+tree-sitter-go = "0.25.0"
+tree-sitter-python = "0.25.0"
+x509-parser = "0.18"
 
 [lints.rust]
 unsafe_code = "forbid"
@@ -26,4 +40,7 @@ unsafe_code = "forbid"
 all = { level = "deny", priority = -1 }
 
 [dev-dependencies]
-serde_json = "1"
+jsonschema = { version = "0.64.1", default-features = false }
+rcgen = { version = "0.14.7", default-features = false, features = ["ring", "pem"] }
+rustls-pki-types = "1.16.0"
+tempfile = "3"

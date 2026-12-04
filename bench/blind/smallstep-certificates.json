@@ -1,0 +1,189 @@
+{
+  "repo": "smallstep-certificates",
+  "commit": "0626075584ac8cd560bcbe542fa46135ccc18b7e",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "acme/api/revoke.go",
+      "uses": []
+    },
+    {
+      "file": "api/ssh.go",
+      "uses": []
+    },
+    {
+      "file": "authority/tls_test.go",
+      "uses": [
+        {
+          "line": 86,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 86,
+          "algorithm": "ecdh",
+          "note": "[call] elliptic.P256 curve (unsure)"
+        },
+        {
+          "line": 114,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 114,
+          "algorithm": "ecdh",
+          "note": "[call] elliptic.P256 curve (unsure)"
+        },
+        {
+          "line": 132,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 132,
+          "algorithm": "ecdh",
+          "note": "[call] elliptic.P256 curve (unsure)"
+        },
+        {
+          "line": 224,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Sum"
+        },
+        {
+          "line": 968,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA256"
+        },
+        {
+          "line": 969,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA"
+        },
+        {
+          "line": 1186,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA256"
+        },
+        {
+          "line": 1187,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA"
+        },
+        {
+          "line": 1390,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA256"
+        },
+        {
+          "line": 1391,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA"
+        },
+        {
+          "line": 1482,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_..."
+        },
+        {
+          "line": 1482,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_..."
+        },
+        {
+          "line": 1483,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_..."
+        },
+        {
+          "line": 1483,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_..."
+        },
+        {
+          "line": 1514,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES256"
+        },
+        {
+          "line": 1935,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES256"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "authority/tls_test.go",
+      "line": 86,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 114,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 132,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1482,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1482,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1483,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1483,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1514,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1935,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    }
+  ]
+}

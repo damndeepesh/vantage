@@ -1,0 +1,36 @@
+{
+  "repo": "traefik",
+  "commit": "ab1ac8cf1eee7d328b04bf7cf4efaa2a399874ea",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "pkg/middlewares/ingressnginx/interpolation_test.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/provider/kubernetes/crd/name_builder.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/tls/generate/generate.go",
+      "uses": [
+        {
+          "line": 46,
+          "algorithm": "rsa",
+          "note": "[call] rsa.GenerateKey 2048"
+        },
+        {
+          "line": 50,
+          "algorithm": "rsa",
+          "note": "[string] \"RSA PRIVATE KEY\" PEM type"
+        },
+        {
+          "line": 50,
+          "algorithm": "rsa",
+          "note": "[call] x509.MarshalPKCS1PrivateKey"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}

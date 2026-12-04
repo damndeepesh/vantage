@@ -1,0 +1,213 @@
+{
+  "repo": "nats-server",
+  "commit": "6fd14f6d0dba7311024da98dcaf50787f46cdd67",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "server/certidp/certidp.go",
+      "uses": []
+    },
+    {
+      "file": "server/client.go",
+      "uses": []
+    },
+    {
+      "file": "server/core_benchmarks_test.go",
+      "uses": [
+        {
+          "line": 109,
+          "algorithm": "ed25519",
+          "note": "[string] key type case \"ed25519\""
+        },
+        {
+          "line": 110,
+          "algorithm": "rsa",
+          "note": "[string] key type case \"rsa-1024\""
+        },
+        {
+          "line": 111,
+          "algorithm": "rsa",
+          "note": "[string] key type case \"rsa-2048\""
+        },
+        {
+          "line": 112,
+          "algorithm": "rsa",
+          "note": "[string] key type case \"rsa-4096\""
+        }
+      ]
+    },
+    {
+      "file": "server/events.go",
+      "uses": []
+    },
+    {
+      "file": "server/jetstream_test.go",
+      "uses": []
+    },
+    {
+      "file": "server/leafnode.go",
+      "uses": []
+    },
+    {
+      "file": "server/opts_test.go",
+      "uses": [
+        {
+          "line": 209,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 209,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 210,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 210,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 211,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 211,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 212,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 212,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 213,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 213,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 214,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 214,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 233,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 3106,
+          "algorithm": "ed25519",
+          "note": "[call] nkeys.CreateOperator, ed25519 keypair (unsure)"
+        },
+        {
+          "line": 3130,
+          "algorithm": "ed25519",
+          "note": "[call] nkeys.CreateOperator, ed25519 keypair (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "server/raft.go",
+      "uses": []
+    },
+    {
+      "file": "server/reload.go",
+      "uses": []
+    },
+    {
+      "file": "server/server_fuzz_test.go",
+      "uses": []
+    },
+    {
+      "file": "test/test.go",
+      "uses": []
+    },
+    {
+      "file": "test/tls_test.go",
+      "uses": [
+        {
+          "line": 498,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519.GenerateKey"
+        },
+        {
+          "line": 1185,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "server/core_benchmarks_test.go",
+      "line": 109,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "server/core_benchmarks_test.go",
+      "line": 110,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "server/core_benchmarks_test.go",
+      "line": 111,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "server/core_benchmarks_test.go",
+      "line": 112,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "server/jetstream_test.go",
+      "line": 13116,
+      "algorithm": "ed25519",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants or literals of one algorithm on one line; the labeller listed the line once"
+    },
+    {
+      "file": "server/jetstream_test.go",
+      "line": 13120,
+      "algorithm": "ed25519",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants or literals of one algorithm on one line; the labeller listed the line once"
+    }
+  ]
+}

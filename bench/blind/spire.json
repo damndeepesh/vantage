@@ -1,0 +1,20 @@
+{
+  "repo": "spire",
+  "commit": "c789ee7fccfaaf5310ad8c8b983aea7da514832a",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "pkg/agent/svid/store/service.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/common/diskcertmanager/cert_manager.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/common/plugin/tpmdevid/devid.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

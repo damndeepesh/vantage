@@ -1,0 +1,6492 @@
+{
+ "labelled_by": "blind AI labellers (Claude Sonnet subagents): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+ "excluded": [
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_hpke.py",
+   "reason": "the labeller generated 234 labels with a regex script instead of reading each use; not an independent label"
+  }
+ ],
+ "repos": [
+  {
+   "repo": "certbot",
+   "commit": "20544631bbcb6c1b76fc2673877a5bc3efa11809",
+   "files": [
+    {
+     "file": "acme/src/acme/_internal/tests/client_test.py",
+     "uses": [
+      {
+       "line": 29,
+       "algorithm": "rsa",
+       "note": "[call] jose.JWKRSA.load rsa512_key.pem"
+      },
+      {
+       "line": 688,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP256R1"
+      },
+      {
+       "line": 729,
+       "algorithm": "rsa",
+       "note": "[constant] jose.RS256 alg"
+      }
+     ]
+    },
+    {
+     "file": "acme/src/acme/client.py",
+     "uses": [
+      {
+       "line": 614,
+       "algorithm": "rsa",
+       "note": "[constant] jose.RS256 default alg"
+      }
+     ]
+    },
+    {
+     "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+     "uses": [
+      {
+       "line": 33,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_private_key of EC key (unsure)"
+      },
+      {
+       "line": 48,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_private_key of RSA key (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+     "uses": [
+      {
+       "line": 112,
+       "algorithm": "ecdsa",
+       "note": "[string] key_type ecdsa"
+      },
+      {
+       "line": 447,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa 4096"
+      },
+      {
+       "line": 450,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 4096"
+      },
+      {
+       "line": 457,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 4096"
+      },
+      {
+       "line": 459,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa 2048"
+      },
+      {
+       "line": 462,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 2048"
+      },
+      {
+       "line": 472,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa 4096"
+      },
+      {
+       "line": 476,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 4096"
+      },
+      {
+       "line": 478,
+       "algorithm": "rsa",
+       "note": "[string] key_type rsa"
+      },
+      {
+       "line": 485,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 2048"
+      },
+      {
+       "line": 705,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve secp384r1"
+      },
+      {
+       "line": 713,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP384R1"
+      },
+      {
+       "line": 720,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP256R1"
+      },
+      {
+       "line": 723,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa 4096"
+      },
+      {
+       "line": 728,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 4096"
+      },
+      {
+       "line": 732,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa 2048"
+      },
+      {
+       "line": 739,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 2048"
+      },
+      {
+       "line": 758,
+       "algorithm": "ecdsa",
+       "note": "[constant] misc.ECDSA_KEY_TYPE"
+      },
+      {
+       "line": 780,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP256R1"
+      },
+      {
+       "line": 787,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa"
+      },
+      {
+       "line": 790,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 2048"
+      },
+      {
+       "line": 795,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP256R1"
+      },
+      {
+       "line": 796,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP384R1"
+      },
+      {
+       "line": 797,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP521R1"
+      },
+      {
+       "line": 805,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve"
+      },
+      {
+       "line": 809,
+       "algorithm": "ecdsa",
+       "note": "[call] assert_elliptic_key"
+      },
+      {
+       "line": 819,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve secp256r1"
+      },
+      {
+       "line": 824,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP256R1"
+      },
+      {
+       "line": 826,
+       "algorithm": "ecdsa",
+       "note": "[string] key_type ecdsa"
+      },
+      {
+       "line": 829,
+       "algorithm": "ecdsa",
+       "note": "[string] --elliptic-curve secp384r1"
+      },
+      {
+       "line": 833,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP384R1"
+      },
+      {
+       "line": 841,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP256R1"
+      },
+      {
+       "line": 847,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa"
+      },
+      {
+       "line": 851,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa"
+      },
+      {
+       "line": 853,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key"
+      },
+      {
+       "line": 857,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve"
+      },
+      {
+       "line": 860,
+       "algorithm": "ecdsa",
+       "note": "[constant] assert_elliptic_key SECP256R1"
+      },
+      {
+       "line": 938,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP256R1"
+      },
+      {
+       "line": 939,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP384R1"
+      },
+      {
+       "line": 940,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP521R1"
+      },
+      {
+       "line": 948,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve"
+      },
+      {
+       "line": 953,
+       "algorithm": "ecdsa",
+       "note": "[call] assert_elliptic_key"
+      },
+      {
+       "line": 963,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP256R1"
+      },
+      {
+       "line": 964,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP384R1"
+      },
+      {
+       "line": 965,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP521R1"
+      },
+      {
+       "line": 973,
+       "algorithm": "ecdsa",
+       "note": "[string] key-type ecdsa/curve"
+      },
+      {
+       "line": 978,
+       "algorithm": "ecdsa",
+       "note": "[call] assert_elliptic_key"
+      },
+      {
+       "line": 1159,
+       "algorithm": "rsa",
+       "note": "[string] --key-type/--rsa-key-size rsa"
+      },
+      {
+       "line": 1160,
+       "algorithm": "rsa",
+       "note": "[string] key_type rsa"
+      },
+      {
+       "line": 1175,
+       "algorithm": "rsa",
+       "note": "[call] assert_rsa_key 2048"
+      }
+     ]
+    },
+    {
+     "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+     "uses": [
+      {
+       "line": 43,
+       "algorithm": "rsa",
+       "note": "[string] RSA_KEY_TYPE = 'rsa'"
+      },
+      {
+       "line": 44,
+       "algorithm": "ecdsa",
+       "note": "[string] ECDSA_KEY_TYPE = 'ecdsa'"
+      },
+      {
+       "line": 218,
+       "algorithm": "rsa",
+       "note": "[call] rsa.generate_private_key 2048"
+      },
+      {
+       "line": 220,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP384R1"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/main.py",
+     "uses": []
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/main_test.py",
+     "uses": [
+      {
+       "line": 44,
+       "algorithm": "rsa",
+       "note": "[call] jose.JWKRSA.load rsa512 key"
+      },
+      {
+       "line": 104,
+       "algorithm": "rsa",
+       "note": "[string] config.key_type = \"rsa\""
+      },
+      {
+       "line": 105,
+       "algorithm": "rsa",
+       "note": "[string] cert.private_key_type = \"rsa\""
+      },
+      {
+       "line": 111,
+       "algorithm": "ecdsa",
+       "note": "[string] private_key_type = \"ecdsa\""
+      },
+      {
+       "line": 131,
+       "algorithm": "rsa",
+       "note": "[string] config.key_type = \"rsa\""
+      },
+      {
+       "line": 580,
+       "algorithm": "rsa",
+       "note": "[string] renewal config key_type = rsa"
+      },
+      {
+       "line": 747,
+       "algorithm": "ecdsa",
+       "note": "[string] renewal config key_type = ecdsa"
+      },
+      {
+       "line": 1101,
+       "algorithm": "rsa",
+       "note": "[constant] alg=jose.RS256"
+      },
+      {
+       "line": 1433,
+       "algorithm": "ecdsa",
+       "note": "[string] private_key_type = 'ecdsa'"
+      },
+      {
+       "line": 1434,
+       "algorithm": "ecdsa",
+       "note": "[string] elliptic_curve = 'secp256r1' (unsure)"
+      },
+      {
+       "line": 1808,
+       "algorithm": "rsa",
+       "note": "[call] jose.JWK.load of rsa2048 key (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/ocsp_test.py",
+     "uses": [
+      {
+       "line": 230,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 241,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 244,
+       "algorithm": "rsa",
+       "note": "[constant] RSA_WITH_SHA1"
+      },
+      {
+       "line": 244,
+       "algorithm": "sha1",
+       "note": "[constant] RSA_WITH_SHA1"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+     "uses": [
+      {
+       "line": 28,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key"
+      },
+      {
+       "line": 28,
+       "algorithm": "ecdsa",
+       "note": "[constant] ec.SECP256R1"
+      },
+      {
+       "line": 113,
+       "algorithm": "ecdsa",
+       "note": "[string] key_type ecdsa"
+      },
+      {
+       "line": 169,
+       "algorithm": "rsa",
+       "note": "[string] key_type rsa"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/san_test.py",
+     "uses": [
+      {
+       "line": 70,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP256R1 (signs CSR/cert)"
+      },
+      {
+       "line": 89,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP256R1 (signs CSR/cert)"
+      },
+      {
+       "line": 113,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP256R1 (signs CSR/cert)"
+      },
+      {
+       "line": 134,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key SECP256R1 (signs CSR/cert)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/crypto_util.py",
+     "uses": [
+      {
+       "line": 59,
+       "algorithm": "rsa",
+       "note": "[string] key_type default \"rsa\""
+      },
+      {
+       "line": 60,
+       "algorithm": "ecdsa",
+       "note": "[string] elliptic_curve default \"secp256r1\" (unsure)"
+      },
+      {
+       "line": 85,
+       "algorithm": "ecdsa",
+       "note": "[string] \"secp256r1\" curve fallback (unsure)"
+      },
+      {
+       "line": 100,
+       "algorithm": "rsa",
+       "note": "[string] key_type == 'rsa'"
+      },
+      {
+       "line": 246,
+       "algorithm": "rsa",
+       "note": "[string] key_type default \"rsa\""
+      },
+      {
+       "line": 260,
+       "algorithm": "rsa",
+       "note": "[string] key_type == 'rsa'"
+      },
+      {
+       "line": 264,
+       "algorithm": "rsa",
+       "note": "[call] rsa.generate_private_key 65537 bits param"
+      },
+      {
+       "line": 265,
+       "algorithm": "ecdsa",
+       "note": "[string] key_type == 'ecdsa'"
+      },
+      {
+       "line": 270,
+       "algorithm": "ecdsa",
+       "note": "[string] SECP256R1/384R1/521R1 curve names"
+      },
+      {
+       "line": 271,
+       "algorithm": "ecdsa",
+       "note": "[call] getattr(ec, curve name)"
+      },
+      {
+       "line": 274,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key"
+      },
+      {
+       "line": 305,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_private_key in valid RSA privkey check (unsure)"
+      },
+      {
+       "line": 372,
+       "algorithm": "rsa",
+       "note": "[call] public_key.verify PKCS1v15"
+      },
+      {
+       "line": 376,
+       "algorithm": "ecdsa",
+       "note": "[call] public_key.verify ECDSA"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/tests/util.py",
+     "uses": [
+      {
+       "line": 119,
+       "algorithm": "rsa",
+       "note": "[call] jose.ComparableRSAKey"
+      },
+      {
+       "line": 126,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_private_key of RSA key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "repo": "cryptography",
+   "commit": "89718e693fe2674e23aa1a60adda4094dc5ead37",
+   "files": [
+    {
+     "file": "src/cryptography/hazmat/primitives/asymmetric/types.py",
+     "uses": []
+    },
+    {
+     "file": "src/cryptography/hazmat/primitives/ciphers/aead.py",
+     "uses": []
+    },
+    {
+     "file": "src/cryptography/hazmat/primitives/kdf/concatkdf.py",
+     "uses": []
+    },
+    {
+     "file": "src/cryptography/x509/oid.py",
+     "uses": []
+    },
+    {
+     "file": "tests/hazmat/primitives/decrepit/test_rc2.py",
+     "uses": []
+    },
+    {
+     "file": "tests/hazmat/primitives/fixtures_rsa.py",
+     "uses": [
+      {
+       "line": 11,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 42,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 77,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 120,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 163,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 208,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 253,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 298,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 343,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 388,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 433,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 478,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 523,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 577,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      },
+      {
+       "line": 640,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers key fixture (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "tests/hazmat/primitives/test_dsa.py",
+     "uses": [
+      {
+       "line": 41,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 74,
+       "algorithm": "dsa",
+       "note": "[call] dsa.generate_parameters 2048"
+      },
+      {
+       "line": 79,
+       "algorithm": "dsa",
+       "note": "[call] dsa.generate_parameters 1"
+      },
+      {
+       "line": 89,
+       "algorithm": "dsa",
+       "note": "[call] DSAParameterNumbers.parameters"
+      },
+      {
+       "line": 92,
+       "algorithm": "dsa",
+       "note": "[call] generate_private_key"
+      },
+      {
+       "line": 113,
+       "algorithm": "dsa",
+       "note": "[call] dsa.generate_private_key 2048"
+      },
+      {
+       "line": 178,
+       "algorithm": "dsa",
+       "note": "[call] DSAParameterNumbers.parameters"
+      },
+      {
+       "line": 292,
+       "algorithm": "dsa",
+       "note": "[call] DSAPrivateNumbers.private_key"
+      },
+      {
+       "line": 367,
+       "algorithm": "dsa",
+       "note": "[call] DSAPublicNumbers.public_key"
+      },
+      {
+       "line": 374,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa_4096"
+      },
+      {
+       "line": 384,
+       "algorithm": "dsa",
+       "note": "[call] DSAPrivateNumbers.private_key"
+      },
+      {
+       "line": 401,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 403,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_2048.private_key()"
+      },
+      {
+       "line": 415,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 425,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 437,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 445,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 455,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 466,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 489,
+       "algorithm": "dsa",
+       "note": "[call] DSAPublicNumbers.public_key"
+      },
+      {
+       "line": 499,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 501,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 504,
+       "algorithm": "dsa",
+       "note": "[call] DSA public_key()"
+      },
+      {
+       "line": 506,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 506,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 510,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 511,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 512,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 514,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 517,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 519,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 522,
+       "algorithm": "sha1",
+       "note": "[call] Prehashed(SHA1)"
+      },
+      {
+       "line": 523,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 523,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 525,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 528,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 531,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 536,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 558,
+       "algorithm": "dsa",
+       "note": "[call] DSAPrivateNumbers.private_key"
+      },
+      {
+       "line": 567,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 570,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 575,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 577,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 578,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 580,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 583,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 585,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 586,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 588,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 591,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 593,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 596,
+       "algorithm": "sha1",
+       "note": "[call] Prehashed(SHA1)"
+      },
+      {
+       "line": 597,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 599,
+       "algorithm": "dsa",
+       "note": "[call] DSA verify"
+      },
+      {
+       "line": 599,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 602,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 604,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 609,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 616,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key nilpotent dsa"
+      },
+      {
+       "line": 635,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key nilpotent dsa"
+      },
+      {
+       "line": 643,
+       "algorithm": "dsa",
+       "note": "[call] DSA sign"
+      },
+      {
+       "line": 808,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 834,
+       "algorithm": "dsa",
+       "note": "[call] load_der_private_key dsa params"
+      },
+      {
+       "line": 850,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 868,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 875,
+       "algorithm": "dsa",
+       "note": "[call] load_der_private_key dsa"
+      },
+      {
+       "line": 907,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 946,
+       "algorithm": "dsa",
+       "note": "[call] load key dsa.1024"
+      },
+      {
+       "line": 955,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_1024.private_key()"
+      },
+      {
+       "line": 965,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 979,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 993,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 1007,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_private_key dsa"
+      },
+      {
+       "line": 1048,
+       "algorithm": "dsa",
+       "note": "[call] load public key dsa"
+      },
+      {
+       "line": 1061,
+       "algorithm": "dsa",
+       "note": "[call] load_pem_public_key dsa"
+      },
+      {
+       "line": 1082,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_2048.private_key()"
+      },
+      {
+       "line": 1090,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_2048.private_key()"
+      },
+      {
+       "line": 1098,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_2048.private_key()"
+      },
+      {
+       "line": 1128,
+       "algorithm": "dsa",
+       "note": "[call] DSA_KEY_2048.private_key()"
+      }
+     ]
+    },
+    {
+     "file": "tests/hazmat/primitives/test_kbkdf.py",
+     "uses": [
+      {
+       "line": 180,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 208,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 236,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      },
+      {
+       "line": 250,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      }
+     ]
+    },
+    {
+     "file": "tests/hazmat/primitives/test_mldsa.py",
+     "uses": [
+      {
+       "line": 54,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA44PrivateKey class"
+      },
+      {
+       "line": 55,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA44PublicKey class"
+      },
+      {
+       "line": 66,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA65PrivateKey class"
+      },
+      {
+       "line": 67,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA65PublicKey class"
+      },
+      {
+       "line": 77,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA87PrivateKey class"
+      },
+      {
+       "line": 78,
+       "algorithm": "ml-dsa",
+       "note": "[constant] MLDSA87PublicKey class"
+      },
+      {
+       "line": 95,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA44PublicKey.from_public_bytes"
+      },
+      {
+       "line": 100,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA44PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 105,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA44PrivateKey.generate"
+      },
+      {
+       "line": 110,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PublicKey.from_public_bytes"
+      },
+      {
+       "line": 115,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 120,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PrivateKey.generate"
+      },
+      {
+       "line": 125,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA87PublicKey.from_public_bytes"
+      },
+      {
+       "line": 130,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA87PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 135,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA87PrivateKey.generate"
+      },
+      {
+       "line": 145,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 151,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 164,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 170,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 188,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 204,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 216,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 228,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 252,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA44PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 256,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA44PublicKey.from_public_bytes"
+      },
+      {
+       "line": 273,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 277,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PublicKey.from_public_bytes"
+      },
+      {
+       "line": 294,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA87PrivateKey.from_seed_bytes"
+      },
+      {
+       "line": 298,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA87PublicKey.from_public_bytes"
+      },
+      {
+       "line": 323,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant public key from_public_bytes"
+      },
+      {
+       "line": 341,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 347,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 354,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 386,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant public key from_public_bytes"
+      },
+      {
+       "line": 387,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 402,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 403,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 405,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 410,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 412,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher with private key"
+      },
+      {
+       "line": 416,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher invalid key type test"
+      },
+      {
+       "line": 417,
+       "algorithm": "ed25519",
+       "note": "[call] ed25519.Ed25519PrivateKey.generate"
+      },
+      {
+       "line": 420,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher invalid input"
+      },
+      {
+       "line": 430,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 431,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 449,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 450,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 461,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 474,
+       "algorithm": "ml-dsa",
+       "note": "[call] MLDSA65PrivateKey.generate"
+      },
+      {
+       "line": 476,
+       "algorithm": "ml-dsa",
+       "note": "[call] mldsa.MLDSAMuHasher"
+      },
+      {
+       "line": 478,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 483,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_seed_bytes"
+      },
+      {
+       "line": 494,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_public_bytes"
+      },
+      {
+       "line": 534,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 561,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 570,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 579,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 586,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 596,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_public_bytes"
+      },
+      {
+       "line": 601,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_seed_bytes"
+      },
+      {
+       "line": 606,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_public_bytes"
+      },
+      {
+       "line": 611,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant from_seed_bytes"
+      },
+      {
+       "line": 615,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 645,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 665,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 669,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 678,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 685,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 692,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 698,
+       "algorithm": "ml-dsa",
+       "note": "[call] variant key generate"
+      },
+      {
+       "line": 715,
+       "algorithm": "ml-dsa",
+       "note": "[call] serialization.load_der_private_key of ML-DSA-65 key without seed"
+      }
+     ]
+    },
+    {
+     "file": "tests/wycheproof/test_cobblestone.py",
+     "uses": []
+    },
+    {
+     "file": "tests/wycheproof/test_hmac.py",
+     "uses": [
+      {
+       "line": 15,
+       "algorithm": "sha1",
+       "note": "[call] hashes.SHA1()"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "repo": "paramiko",
+   "commit": "0e9ccb91e0f9a68f2587233d523ad7fe46e730fe",
+   "files": [
+    {
+     "file": "paramiko/channel.py",
+     "uses": []
+    },
+    {
+     "file": "paramiko/config.py",
+     "uses": [
+      {
+       "line": 449,
+       "algorithm": "sha1",
+       "note": "[call] sha1(tohash) for %C token"
+      }
+     ]
+    },
+    {
+     "file": "paramiko/ecdsakey.py",
+     "uses": [
+      {
+       "line": 55,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ecdsa-sha2-\" key format id"
+      },
+      {
+       "line": 105,
+       "algorithm": "ecdsa",
+       "note": "[constant] ec.SECP256R1"
+      },
+      {
+       "line": 106,
+       "algorithm": "ecdsa",
+       "note": "[constant] ec.SECP384R1"
+      },
+      {
+       "line": 107,
+       "algorithm": "ecdsa",
+       "note": "[constant] ec.SECP521R1"
+      },
+      {
+       "line": 167,
+       "algorithm": "ecdsa",
+       "note": "[call] EllipticCurvePublicKey.from_encoded_point"
+      },
+      {
+       "line": 224,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.ECDSA sign"
+      },
+      {
+       "line": 242,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.ECDSA verify"
+      },
+      {
+       "line": 254,
+       "algorithm": "ecdsa",
+       "note": "[constant] default curve ec.SECP256R1()"
+      },
+      {
+       "line": 268,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.generate_private_key"
+      },
+      {
+       "line": 285,
+       "algorithm": "ecdsa",
+       "note": "[call] load_der_private_key EC key (unsure)"
+      },
+      {
+       "line": 301,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ecdsa-sha2-\" key format id"
+      },
+      {
+       "line": 305,
+       "algorithm": "ecdsa",
+       "note": "[call] ec.derive_private_key"
+      }
+     ]
+    },
+    {
+     "file": "paramiko/kex_curve25519.py",
+     "uses": [
+      {
+       "line": 30,
+       "algorithm": "x25519",
+       "note": "[call] X25519PrivateKey.generate availability probe"
+      },
+      {
+       "line": 45,
+       "algorithm": "x25519",
+       "note": "[call] X25519PrivateKey.generate"
+      },
+      {
+       "line": 71,
+       "algorithm": "x25519",
+       "note": "[call] X25519PublicKey.from_public_bytes"
+      },
+      {
+       "line": 109,
+       "algorithm": "x25519",
+       "note": "[call] X25519PublicKey.from_public_bytes"
+      }
+     ]
+    },
+    {
+     "file": "paramiko/kex_mlkem.py",
+     "uses": [
+      {
+       "line": 54,
+       "algorithm": "hybrid",
+       "note": "[string] mlkem768x25519-sha256"
+      },
+      {
+       "line": 75,
+       "algorithm": "ml-kem",
+       "note": "[call] MLKEM768PrivateKey.generate"
+      },
+      {
+       "line": 76,
+       "algorithm": "x25519",
+       "note": "[call] X25519PrivateKey.generate"
+      },
+      {
+       "line": 84,
+       "algorithm": "x25519",
+       "note": "[call] X25519PrivateKey.generate"
+      },
+      {
+       "line": 88,
+       "algorithm": "ml-kem",
+       "note": "[call] MLKEM768PrivateKey.generate"
+      },
+      {
+       "line": 111,
+       "algorithm": "x25519",
+       "note": "[call] X25519PublicKey.from_public_bytes"
+      },
+      {
+       "line": 112,
+       "algorithm": "x25519",
+       "note": "[call] x25519 exchange"
+      },
+      {
+       "line": 135,
+       "algorithm": "ml-kem",
+       "note": "[call] MLKEM768PublicKey.from_public_bytes"
+      },
+      {
+       "line": 136,
+       "algorithm": "ml-kem",
+       "note": "[call] encapsulate"
+      },
+      {
+       "line": 192,
+       "algorithm": "ml-kem",
+       "note": "[call] decapsulate"
+      }
+     ]
+    },
+    {
+     "file": "paramiko/server.py",
+     "uses": []
+    },
+    {
+     "file": "paramiko/sftp.py",
+     "uses": [
+      {
+       "line": 161,
+       "algorithm": "md5",
+       "note": "[string] check-file extension hash list \"md5,sha1\" (unsure)"
+      },
+      {
+       "line": 161,
+       "algorithm": "sha1",
+       "note": "[string] check-file extension hash list \"md5,sha1\" (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "paramiko/sftp_handle.py",
+     "uses": []
+    },
+    {
+     "file": "tests/auth.py",
+     "uses": [
+      {
+       "line": 83,
+       "algorithm": "ed25519",
+       "note": "[ssh] Ed25519Key.from_private_key_file"
+      },
+      {
+       "line": 154,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey.from_private_key_file"
+      },
+      {
+       "line": 160,
+       "algorithm": "rsa",
+       "note": "[string] rsa-sha2-256/512 disabled_algorithms"
+      },
+      {
+       "line": 169,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey.from_private_key_file"
+      },
+      {
+       "line": 178,
+       "algorithm": "rsa",
+       "note": "[string] rsa-sha2-256/512 disabled_algorithms"
+      },
+      {
+       "line": 187,
+       "algorithm": "rsa",
+       "note": "[string] rsa-sha2-512 disabled_algorithms"
+      },
+      {
+       "line": 199,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey.from_private_key_file"
+      },
+      {
+       "line": 203,
+       "algorithm": "rsa",
+       "note": "[string] rsa-sha2-256 disabled_algorithms"
+      },
+      {
+       "line": 209,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey.from_private_key_file"
+      },
+      {
+       "line": 213,
+       "algorithm": "rsa",
+       "note": "[string] rsa-sha2-512 disabled_algorithms"
+      }
+     ]
+    },
+    {
+     "file": "tests/conftest.py",
+     "uses": [
+      {
+       "line": 86,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey.from_private_key_file"
+      },
+      {
+       "line": 124,
+       "algorithm": "rsa",
+       "note": "[string] \"rsa\" short type"
+      },
+      {
+       "line": 125,
+       "algorithm": "rsa",
+       "note": "[ssh] \"ssh-rsa\""
+      },
+      {
+       "line": 126,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey class"
+      },
+      {
+       "line": 131,
+       "algorithm": "rsa",
+       "note": "[string] \"rsa\" short type"
+      },
+      {
+       "line": 132,
+       "algorithm": "rsa",
+       "note": "[ssh] \"rsa-sha2-512\""
+      },
+      {
+       "line": 133,
+       "algorithm": "rsa",
+       "note": "[ssh] RSAKey class"
+      },
+      {
+       "line": 138,
+       "algorithm": "ed25519",
+       "note": "[string] \"ed25519\" short type"
+      },
+      {
+       "line": 139,
+       "algorithm": "ed25519",
+       "note": "[ssh] \"ssh-ed25519\""
+      },
+      {
+       "line": 140,
+       "algorithm": "ed25519",
+       "note": "[ssh] Ed25519Key class"
+      },
+      {
+       "line": 145,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ecdsa-256\" short type"
+      },
+      {
+       "line": 146,
+       "algorithm": "ecdsa",
+       "note": "[ssh] \"ecdsa-sha2-nistp256\""
+      },
+      {
+       "line": 147,
+       "algorithm": "ecdsa",
+       "note": "[ssh] ECDSAKey class"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_config.py",
+     "uses": []
+    },
+    {
+     "file": "tests/test_sftp_big.py",
+     "uses": []
+    }
+   ]
+  },
+  {
+   "repo": "pyjwt",
+   "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+   "files": [
+    {
+     "file": "jwt/algorithms.py",
+     "uses": [
+      {
+       "line": 127,
+       "algorithm": "rsa",
+       "note": "[string] \"RS256\""
+      },
+      {
+       "line": 128,
+       "algorithm": "rsa",
+       "note": "[string] \"RS384\""
+      },
+      {
+       "line": 129,
+       "algorithm": "rsa",
+       "note": "[string] \"RS512\""
+      },
+      {
+       "line": 130,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ES256\""
+      },
+      {
+       "line": 131,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ES256K\""
+      },
+      {
+       "line": 132,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ES384\""
+      },
+      {
+       "line": 133,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ES521\""
+      },
+      {
+       "line": 134,
+       "algorithm": "ecdsa",
+       "note": "[string] \"ES512\""
+      },
+      {
+       "line": 135,
+       "algorithm": "rsa",
+       "note": "[string] \"PS256\" RSA-PSS"
+      },
+      {
+       "line": 136,
+       "algorithm": "rsa",
+       "note": "[string] \"PS384\" RSA-PSS"
+      },
+      {
+       "line": 137,
+       "algorithm": "rsa",
+       "note": "[string] \"PS512\" RSA-PSS"
+      },
+      {
+       "line": 138,
+       "algorithm": "ed25519",
+       "note": "[string] \"EdDSA\" (unsure, could be Ed448)"
+      },
+      {
+       "line": 156,
+       "algorithm": "rsa",
+       "note": "[call] \"RS256\": RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 157,
+       "algorithm": "rsa",
+       "note": "[call] \"RS384\": RSAAlgorithm(SHA384)"
+      },
+      {
+       "line": 158,
+       "algorithm": "rsa",
+       "note": "[call] \"RS512\": RSAAlgorithm(SHA512)"
+      },
+      {
+       "line": 159,
+       "algorithm": "ecdsa",
+       "note": "[call] \"ES256\": ECAlgorithm SECP256R1"
+      },
+      {
+       "line": 160,
+       "algorithm": "ecdsa",
+       "note": "[call] \"ES256K\": ECAlgorithm SECP256K1"
+      },
+      {
+       "line": 161,
+       "algorithm": "ecdsa",
+       "note": "[call] \"ES384\": ECAlgorithm SECP384R1"
+      },
+      {
+       "line": 162,
+       "algorithm": "ecdsa",
+       "note": "[call] \"ES521\": ECAlgorithm SECP521R1"
+      },
+      {
+       "line": 163,
+       "algorithm": "ecdsa",
+       "note": "[call] \"ES512\": ECAlgorithm SECP521R1"
+      },
+      {
+       "line": 166,
+       "algorithm": "rsa",
+       "note": "[call] \"PS256\": RSAPSSAlgorithm"
+      },
+      {
+       "line": 167,
+       "algorithm": "rsa",
+       "note": "[call] \"PS384\": RSAPSSAlgorithm"
+      },
+      {
+       "line": 168,
+       "algorithm": "rsa",
+       "note": "[call] \"PS512\": RSAPSSAlgorithm"
+      },
+      {
+       "line": 169,
+       "algorithm": "ed25519",
+       "note": "[call] \"EdDSA\": OKPAlgorithm (unsure, Ed25519/Ed448)"
+      },
+      {
+       "line": 543,
+       "algorithm": "rsa",
+       "note": "[ssh] startswith b\"ssh-rsa\""
+      },
+      {
+       "line": 544,
+       "algorithm": "rsa",
+       "note": "[call] load_ssh_public_key for ssh-rsa"
+      },
+      {
+       "line": 548,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_private_key of RSA key"
+      },
+      {
+       "line": 555,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_public_key of RSA key"
+      },
+      {
+       "line": 580,
+       "algorithm": "rsa",
+       "note": "[string] kty \"RSA\" private JWK"
+      },
+      {
+       "line": 597,
+       "algorithm": "rsa",
+       "note": "[string] kty \"RSA\" public JWK"
+      },
+      {
+       "line": 622,
+       "algorithm": "rsa",
+       "note": "[string] kty != \"RSA\" check"
+      },
+      {
+       "line": 641,
+       "algorithm": "rsa",
+       "note": "[call] RSAPublicNumbers"
+      },
+      {
+       "line": 647,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers"
+      },
+      {
+       "line": 658,
+       "algorithm": "rsa",
+       "note": "[call] rsa_recover_prime_factors"
+      },
+      {
+       "line": 662,
+       "algorithm": "rsa",
+       "note": "[call] RSAPrivateNumbers"
+      },
+      {
+       "line": 666,
+       "algorithm": "rsa",
+       "note": "[call] rsa_crt_dmp1"
+      },
+      {
+       "line": 667,
+       "algorithm": "rsa",
+       "note": "[call] rsa_crt_dmq1"
+      },
+      {
+       "line": 668,
+       "algorithm": "rsa",
+       "note": "[call] rsa_crt_iqmp"
+      },
+      {
+       "line": 675,
+       "algorithm": "rsa",
+       "note": "[call] RSAPublicNumbers(...).public_key()"
+      },
+      {
+       "line": 683,
+       "algorithm": "rsa",
+       "note": "[call] key.sign PKCS1v15"
+      },
+      {
+       "line": 688,
+       "algorithm": "rsa",
+       "note": "[call] key.verify PKCS1v15"
+      },
+      {
+       "line": 743,
+       "algorithm": "ecdsa",
+       "note": "[ssh] startswith b\"ecdsa-sha2-\""
+      },
+      {
+       "line": 744,
+       "algorithm": "ecdsa",
+       "note": "[call] load_ssh_public_key for ecdsa key"
+      },
+      {
+       "line": 746,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_public_key EC key"
+      },
+      {
+       "line": 757,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_private_key EC key"
+      },
+      {
+       "line": 766,
+       "algorithm": "ecdsa",
+       "note": "[call] key.sign ECDSA(hash)"
+      },
+      {
+       "line": 782,
+       "algorithm": "ecdsa",
+       "note": "[call] public_key.verify ECDSA(hash)"
+      },
+      {
+       "line": 816,
+       "algorithm": "ecdsa",
+       "note": "[string] kty \"EC\" JWK"
+      },
+      {
+       "line": 851,
+       "algorithm": "ecdsa",
+       "note": "[string] kty != \"EC\" check"
+      },
+      {
+       "line": 865,
+       "algorithm": "ecdsa",
+       "note": "[call] SECP256R1()"
+      },
+      {
+       "line": 872,
+       "algorithm": "ecdsa",
+       "note": "[call] SECP384R1()"
+      },
+      {
+       "line": 879,
+       "algorithm": "ecdsa",
+       "note": "[call] SECP521R1()"
+      },
+      {
+       "line": 886,
+       "algorithm": "ecdsa",
+       "note": "[call] SECP256K1()"
+      },
+      {
+       "line": 894,
+       "algorithm": "ecdsa",
+       "note": "[call] EllipticCurvePublicNumbers"
+      },
+      {
+       "line": 909,
+       "algorithm": "ecdsa",
+       "note": "[call] EllipticCurvePrivateNumbers(...).private_key()"
+      },
+      {
+       "line": 919,
+       "algorithm": "rsa",
+       "note": "[call] key.sign padding.PSS"
+      },
+      {
+       "line": 931,
+       "algorithm": "rsa",
+       "note": "[call] key.verify padding.PSS"
+      },
+      {
+       "line": 976,
+       "algorithm": "ed25519",
+       "note": "[call] load_pem_public_key OKP key (unsure, Ed25519/Ed448)"
+      },
+      {
+       "line": 978,
+       "algorithm": "ed25519",
+       "note": "[call] load_pem_private_key OKP key (unsure)"
+      },
+      {
+       "line": 980,
+       "algorithm": "ed25519",
+       "note": "[call] load_ssh_public_key OKP key (unsure)"
+      },
+      {
+       "line": 999,
+       "algorithm": "ed25519",
+       "note": "[call] key.sign EdDSA (unsure, Ed25519/Ed448)"
+      },
+      {
+       "line": 1023,
+       "algorithm": "ed25519",
+       "note": "[call] public_key.verify EdDSA (unsure)"
+      },
+      {
+       "line": 1043,
+       "algorithm": "ed25519",
+       "note": "[string] crv \"Ed25519\""
+      },
+      {
+       "line": 1068,
+       "algorithm": "ed25519",
+       "note": "[string] crv \"Ed25519\""
+      },
+      {
+       "line": 1099,
+       "algorithm": "ed25519",
+       "note": "[string] crv != \"Ed25519\" check"
+      },
+      {
+       "line": 1109,
+       "algorithm": "ed25519",
+       "note": "[call] Ed25519PublicKey.from_public_bytes"
+      },
+      {
+       "line": 1114,
+       "algorithm": "ed25519",
+       "note": "[call] Ed25519PrivateKey.from_private_bytes"
+      }
+     ]
+    },
+    {
+     "file": "jwt/help.py",
+     "uses": []
+    },
+    {
+     "file": "jwt/jwks_client.py",
+     "uses": []
+    },
+    {
+     "file": "jwt/utils.py",
+     "uses": [
+      {
+       "line": 78,
+       "algorithm": "ecdsa",
+       "note": "[call] decode_dss_signature (unsure)"
+      },
+      {
+       "line": 93,
+       "algorithm": "ecdsa",
+       "note": "[call] encode_dss_signature (unsure)"
+      },
+      {
+       "line": 104,
+       "algorithm": "dsa",
+       "note": "[string] DSA PRIVATE KEY PEM label (unsure)"
+      },
+      {
+       "line": 105,
+       "algorithm": "rsa",
+       "note": "[string] RSA PRIVATE KEY PEM label (unsure)"
+      },
+      {
+       "line": 106,
+       "algorithm": "rsa",
+       "note": "[string] RSA PUBLIC KEY PEM label (unsure)"
+      },
+      {
+       "line": 107,
+       "algorithm": "ecdsa",
+       "note": "[string] EC PRIVATE KEY PEM label (unsure)"
+      },
+      {
+       "line": 108,
+       "algorithm": "dh",
+       "note": "[string] DH PARAMETERS PEM label (unsure)"
+      },
+      {
+       "line": 136,
+       "algorithm": "ed25519",
+       "note": "[ssh] ssh-ed25519"
+      },
+      {
+       "line": 137,
+       "algorithm": "rsa",
+       "note": "[ssh] ssh-rsa"
+      },
+      {
+       "line": 138,
+       "algorithm": "dsa",
+       "note": "[ssh] ssh-dss"
+      },
+      {
+       "line": 139,
+       "algorithm": "ecdsa",
+       "note": "[ssh] ecdsa-sha2-nistp256"
+      },
+      {
+       "line": 140,
+       "algorithm": "ecdsa",
+       "note": "[ssh] ecdsa-sha2-nistp384"
+      },
+      {
+       "line": 141,
+       "algorithm": "ecdsa",
+       "note": "[ssh] ecdsa-sha2-nistp521"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_advisory.py",
+     "uses": [
+      {
+       "line": 57,
+       "algorithm": "ed25519",
+       "note": "[call] jwt.decode with ssh-ed25519 key (unsure)"
+      },
+      {
+       "line": 108,
+       "algorithm": "ecdsa",
+       "note": "[call] jwt.decode with ecdsa-sha2-nistp256 key (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_api_jwk.py",
+     "uses": [
+      {
+       "line": 23,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 32,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 44,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 53,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 80,
+       "algorithm": "rsa",
+       "note": "[string] from_dict algorithm=RS256"
+      },
+      {
+       "line": 217,
+       "algorithm": "rsa",
+       "note": "[string] PyJWK algorithm=RS256"
+      },
+      {
+       "line": 223,
+       "algorithm": "rsa",
+       "note": "[string] PyJWK algorithm=RS256"
+      },
+      {
+       "line": 246,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 255,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 268,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 277,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 290,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 299,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 313,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 329,
+       "algorithm": "rsa",
+       "note": "[call] RSAAlgorithm(SHA256)"
+      },
+      {
+       "line": 334,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 351,
+       "algorithm": "rsa",
+       "note": "[string] kty RSA in JWKS (unsure)"
+      },
+      {
+       "line": 356,
+       "algorithm": "rsa",
+       "note": "[string] alg RS256"
+      },
+      {
+       "line": 391,
+       "algorithm": "rsa",
+       "note": "[string] kty RSA in JWKS (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_api_jws.py",
+     "uses": [
+      {
+       "line": 221,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_private_key EC (unsure)"
+      },
+      {
+       "line": 223,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_public_key EC (unsure)"
+      },
+      {
+       "line": 228,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 229,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 236,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_private_key EC (unsure)"
+      },
+      {
+       "line": 238,
+       "algorithm": "ecdsa",
+       "note": "[call] load_pem_public_key EC (unsure)"
+      },
+      {
+       "line": 243,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 244,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 442,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 468,
+       "algorithm": "rsa",
+       "note": "[string] RS384"
+      },
+      {
+       "line": 569,
+       "algorithm": "rsa",
+       "note": "[string] RS256"
+      },
+      {
+       "line": 787,
+       "algorithm": "rsa",
+       "note": "[string] RS256"
+      },
+      {
+       "line": 788,
+       "algorithm": "rsa",
+       "note": "[string] RS384"
+      },
+      {
+       "line": 789,
+       "algorithm": "rsa",
+       "note": "[string] RS512"
+      },
+      {
+       "line": 798,
+       "algorithm": "rsa",
+       "note": "[call] load_pem_private_key RSA"
+      },
+      {
+       "line": 805,
+       "algorithm": "rsa",
+       "note": "[call] load_ssh_public_key RSA"
+      },
+      {
+       "line": 825,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 826,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 827,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 828,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 829,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 830,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 833,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 834,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 835,
+       "algorithm": "rsa",
+       "note": "[string] RSnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 836,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 837,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 838,
+       "algorithm": "rsa",
+       "note": "[string] PSnnn (RSA-PSS) algorithm name check (unsure)"
+      },
+      {
+       "line": 843,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn param"
+      },
+      {
+       "line": 844,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn param"
+      },
+      {
+       "line": 845,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn param"
+      },
+      {
+       "line": 846,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn param"
+      },
+      {
+       "line": 862,
+       "algorithm": "ecdsa",
+       "note": "[call] ECAlgorithm.from_jwk"
+      },
+      {
+       "line": 869,
+       "algorithm": "ecdsa",
+       "note": "[call] ECAlgorithm.from_jwk"
+      },
+      {
+       "line": 880,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 881,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 882,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 883,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 885,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 886,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 887,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      },
+      {
+       "line": 888,
+       "algorithm": "ecdsa",
+       "note": "[string] ESnnn algorithm name check (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_api_jwt.py",
+     "uses": [
+      {
+       "line": 441,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 451,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256 header"
+      },
+      {
+       "line": 464,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256 default alg"
+      },
+      {
+       "line": 472,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 486,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 492,
+       "algorithm": "ecdsa",
+       "note": "[string] ES256"
+      },
+      {
+       "line": 516,
+       "algorithm": "rsa",
+       "note": "[string] RS384"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_exceptions.py",
+     "uses": []
+    },
+    {
+     "file": "tests/test_jwks_client.py",
+     "uses": [
+      {
+       "line": 314,
+       "algorithm": "rsa",
+       "note": "[string] jwt.decode algorithms RS256"
+      }
+     ]
+    },
+    {
+     "file": "tests/test_jwt.py",
+     "uses": []
+    },
+    {
+     "file": "tests/utils.py",
+     "uses": [
+      {
+       "line": 36,
+       "algorithm": "ecdsa",
+       "note": "[constant] SECP192R1()"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "adjudications": [
+  {
+   "repo": "certbot",
+   "file": "acme/src/acme/_internal/tests/client_test.py",
+   "line": 29,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "third-party library (josepy), outside the rule table"
+  },
+  {
+   "repo": "certbot",
+   "file": "acme/src/acme/_internal/tests/client_test.py",
+   "line": 729,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "third-party library (josepy), outside the rule table"
+  },
+  {
+   "repo": "certbot",
+   "file": "acme/src/acme/client.py",
+   "line": 614,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "third-party library (josepy), outside the rule table"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+   "line": 33,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+   "line": 48,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 112,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 447,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 450,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 457,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 459,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 462,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 472,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 476,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 478,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 485,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 705,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 713,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 720,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 723,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 728,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 732,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 739,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 758,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 780,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 787,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 790,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 805,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 809,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 819,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 824,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 826,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 829,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 833,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 841,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 847,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 851,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 853,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 857,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 860,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 948,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 953,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 973,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 978,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 1159,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 1160,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 1175,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 43,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+   "line": 44,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 44,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "third-party library (josepy), outside the rule table"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 104,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 105,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 111,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 131,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 580,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 747,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 1101,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "third-party library (josepy), outside the rule table"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 1433,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 1434,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/main_test.py",
+   "line": 1808,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+   "line": 113,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/renewal_test.py",
+   "line": 169,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 59,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 60,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 85,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 100,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 246,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 260,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 265,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 270,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 305,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/tests/util.py",
+   "line": 119,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/tests/util.py",
+   "line": 126,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 11,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 42,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 77,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 120,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 163,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 208,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 253,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 298,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 343,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 388,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 433,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 478,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 523,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 577,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/fixtures_rsa.py",
+   "line": 640,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 374,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 401,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 415,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 425,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 437,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 445,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 455,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 466,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 616,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 635,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 808,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 834,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 868,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 875,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 965,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 979,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 993,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1007,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1061,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 416,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "labeller_wrong",
+   "reason": "a project helper function or option name, not a use of the algorithm itself"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 715,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 55,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 285,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 301,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 54,
+   "algorithm": "hybrid",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/sftp.py",
+   "line": 161,
+   "algorithm": "md5",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/sftp.py",
+   "line": 161,
+   "algorithm": "sha1",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 83,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 154,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 160,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 169,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 178,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 187,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 199,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 203,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 209,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/auth.py",
+   "line": 213,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 86,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 124,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 126,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 131,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 133,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 138,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 140,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 145,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 147,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "paramiko key class used to load or create a key: in scope, no rule"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 127,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 128,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 129,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 130,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 131,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 132,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 133,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 134,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 135,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 136,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 137,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 138,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 544,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 548,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 555,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 580,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 597,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 622,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 744,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 746,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 757,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 816,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 851,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 976,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 978,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 980,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1023,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1043,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1068,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1099,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 78,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 93,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 104,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 105,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 106,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 107,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 108,
+   "algorithm": "dh",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_advisory.py",
+   "line": 57,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_advisory.py",
+   "line": 108,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 32,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 53,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 80,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 217,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 223,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 255,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 277,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 299,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 334,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 351,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 356,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 391,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 221,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 223,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 228,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 229,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 236,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 238,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 243,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 244,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 442,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 468,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 569,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 787,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 788,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 789,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 798,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 805,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "key loaded from serialized data: the algorithm is only known at runtime"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 825,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 826,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 827,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 828,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 829,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 830,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 833,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 834,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 835,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 836,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 837,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 838,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 843,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 844,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 845,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 846,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 880,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 881,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 882,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 883,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 885,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 886,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 887,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 888,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "out_of_scope",
+   "reason": "the labeller marked it unsure; not a clear use of an in-scope algorithm"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 441,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 451,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 464,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 472,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 486,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 492,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwt.py",
+   "line": 516,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_jwks_client.py",
+   "line": 314,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "algorithm named by a string literal (configuration value): not covered"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 795,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 796,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 797,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 938,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 939,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 940,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 963,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 964,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+   "line": 965,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/ocsp_test.py",
+   "line": 244,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/ocsp_test.py",
+   "line": 244,
+   "algorithm": "sha1",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 271,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/crypto_util.py",
+   "line": 372,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 74,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 79,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 89,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 92,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 178,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 292,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 367,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 384,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 403,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 489,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 499,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 501,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 504,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 506,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 511,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 512,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 514,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 517,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 523,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 525,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 528,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 536,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 558,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 567,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 570,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 575,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 578,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 580,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 583,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 586,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 588,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 591,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 597,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 599,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 602,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 609,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 643,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 850,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 907,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 946,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 955,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1048,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1082,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1090,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1098,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_dsa.py",
+   "line": 1128,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 54,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 55,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 66,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 67,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 77,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 78,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 95,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 100,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 105,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 110,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 115,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 120,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 125,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 130,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 135,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 145,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 151,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 164,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 170,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 188,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 204,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 216,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 228,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 252,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 256,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 273,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 277,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 294,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 298,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 323,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 341,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 347,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 354,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 386,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 387,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 402,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 403,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 405,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 410,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 412,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 420,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 430,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 431,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 449,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 450,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 461,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 474,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 476,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 478,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 483,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 494,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 534,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 561,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 570,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 579,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 586,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 596,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 601,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 606,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 611,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 615,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 645,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 665,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 669,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 678,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 685,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 692,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "cryptography",
+   "file": "tests/hazmat/primitives/test_mldsa.py",
+   "line": 698,
+   "algorithm": "ml-dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 105,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 106,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 107,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 167,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 254,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/ecdsakey.py",
+   "line": 305,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_curve25519.py",
+   "line": 71,
+   "algorithm": "x25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_curve25519.py",
+   "line": 109,
+   "algorithm": "x25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 75,
+   "algorithm": "ml-kem",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 88,
+   "algorithm": "ml-kem",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 111,
+   "algorithm": "x25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 112,
+   "algorithm": "x25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 135,
+   "algorithm": "ml-kem",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 136,
+   "algorithm": "ml-kem",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "paramiko/kex_mlkem.py",
+   "line": 192,
+   "algorithm": "ml-kem",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 125,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 132,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 139,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "paramiko",
+   "file": "tests/conftest.py",
+   "line": 146,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 156,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 157,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 158,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 159,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 160,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 161,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 162,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 163,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 166,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 167,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 168,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 169,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 543,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 641,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 647,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 658,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 662,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 666,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 667,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 668,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 675,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 683,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 688,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 743,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 865,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 872,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 879,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 886,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 894,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 909,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 919,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 931,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 999,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1109,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/algorithms.py",
+   "line": 1114,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 136,
+   "algorithm": "ed25519",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 137,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 138,
+   "algorithm": "dsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 139,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 140,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "jwt/utils.py",
+   "line": 141,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 23,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 44,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 246,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 268,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 290,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 313,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jwk.py",
+   "line": 329,
+   "algorithm": "rsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 862,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_api_jws.py",
+   "line": 869,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/utils.py",
+   "line": 36,
+   "algorithm": "ecdsa",
+   "side": "labeller_only",
+   "ruling": "detector_wrong",
+   "reason": "in-scope use the experimental Python detector does not find (no rule for this call, constant or class)"
+  },
+  {
+   "repo": "pyjwt",
+   "file": "tests/test_jwks_client.py",
+   "line": 311,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "jwt.decode(algorithms=[\"RS256\"]) is a real use the labeller missed"
+  }
+ ]
+}

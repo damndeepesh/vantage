@@ -1,0 +1,461 @@
+{
+  "repo": "step-cli",
+  "commit": "84b44730f53914a29d0fa3c79544eaef6ed5c7f6",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "command/ca/sign.go",
+      "uses": []
+    },
+    {
+      "file": "command/certificate/fingerprint.go",
+      "uses": [
+        {
+          "line": 171,
+          "algorithm": "sha1",
+          "note": "[constant] crypto.SHA1"
+        }
+      ]
+    },
+    {
+      "file": "command/certificate/format.go",
+      "uses": []
+    },
+    {
+      "file": "command/certificate/install.go",
+      "uses": []
+    },
+    {
+      "file": "command/crypto/key/format.go",
+      "uses": [
+        {
+          "line": 292,
+          "algorithm": "rsa",
+          "note": "[ssh] ssh.KeyAlgoRSA"
+        },
+        {
+          "line": 293,
+          "algorithm": "dsa",
+          "note": "[ssh] ssh.InsecureKeyAlgoDSA"
+        },
+        {
+          "line": 294,
+          "algorithm": "ecdsa",
+          "note": "[ssh] ssh.KeyAlgoECDSA256"
+        },
+        {
+          "line": 295,
+          "algorithm": "ecdsa",
+          "note": "[ssh] ssh.KeyAlgoECDSA384"
+        },
+        {
+          "line": 296,
+          "algorithm": "ecdsa",
+          "note": "[ssh] ssh.KeyAlgoECDSA521"
+        },
+        {
+          "line": 297,
+          "algorithm": "ed25519",
+          "note": "[ssh] ssh.KeyAlgoED25519"
+        },
+        {
+          "line": 377,
+          "algorithm": "rsa",
+          "note": "[call] x509.MarshalPKCS1PrivateKey"
+        },
+        {
+          "line": 383,
+          "algorithm": "ecdsa",
+          "note": "[call] x509.MarshalECPrivateKey"
+        }
+      ]
+    },
+    {
+      "file": "command/fileserver/fileserver.go",
+      "uses": []
+    },
+    {
+      "file": "command/ssh/logout.go",
+      "uses": []
+    },
+    {
+      "file": "internal/crlutil/signature_algorithms.go",
+      "uses": [
+        {
+          "line": 47,
+          "algorithm": "rsa",
+          "note": "[constant] x509.MD2WithRSA"
+        },
+        {
+          "line": 48,
+          "algorithm": "rsa",
+          "note": "[constant] x509.MD5WithRSA"
+        },
+        {
+          "line": 48,
+          "algorithm": "md5",
+          "note": "[constant] crypto.MD5"
+        },
+        {
+          "line": 49,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA1WithRSA"
+        },
+        {
+          "line": 49,
+          "algorithm": "sha1",
+          "note": "[constant] crypto.SHA1"
+        },
+        {
+          "line": 50,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA256WithRSA"
+        },
+        {
+          "line": 51,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA384WithRSA"
+        },
+        {
+          "line": 52,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA512WithRSA"
+        },
+        {
+          "line": 53,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA256WithRSAPSS"
+        },
+        {
+          "line": 54,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA384WithRSAPSS"
+        },
+        {
+          "line": 55,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA512WithRSAPSS"
+        },
+        {
+          "line": 56,
+          "algorithm": "dsa",
+          "note": "[constant] x509.DSAWithSHA1"
+        },
+        {
+          "line": 56,
+          "algorithm": "sha1",
+          "note": "[constant] crypto.SHA1"
+        },
+        {
+          "line": 57,
+          "algorithm": "dsa",
+          "note": "[constant] x509.DSAWithSHA256"
+        },
+        {
+          "line": 58,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA1"
+        },
+        {
+          "line": 58,
+          "algorithm": "sha1",
+          "note": "[constant] crypto.SHA1"
+        },
+        {
+          "line": 59,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA256"
+        },
+        {
+          "line": 60,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA384"
+        },
+        {
+          "line": 61,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA512"
+        },
+        {
+          "line": 62,
+          "algorithm": "ed25519",
+          "note": "[constant] x509.PureEd25519"
+        }
+      ]
+    },
+    {
+      "file": "internal/sshutil/inspect.go",
+      "uses": []
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "uses": [
+        {
+          "line": 17,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-256"
+        },
+        {
+          "line": 23,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp256"
+        },
+        {
+          "line": 25,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        },
+        {
+          "line": 33,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-384"
+        },
+        {
+          "line": 39,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp384"
+        },
+        {
+          "line": 41,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        },
+        {
+          "line": 49,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-521"
+        },
+        {
+          "line": 55,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp521"
+        },
+        {
+          "line": 57,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        },
+        {
+          "line": 65,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-256"
+        },
+        {
+          "line": 71,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp256"
+        },
+        {
+          "line": 76,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        },
+        {
+          "line": 83,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-256"
+        },
+        {
+          "line": 89,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp256"
+        },
+        {
+          "line": 94,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        },
+        {
+          "line": 101,
+          "algorithm": "ecdsa",
+          "note": "[call] keyutil.GenerateKey EC P-256"
+        },
+        {
+          "line": 107,
+          "algorithm": "ecdsa",
+          "note": "[string] ecdsa-sha2-nistp256"
+        },
+        {
+          "line": 114,
+          "algorithm": "ecdsa",
+          "note": "[call] parseECDSA"
+        }
+      ]
+    },
+    {
+      "file": "utils/cautils/acmeutils.go",
+      "uses": [
+        {
+          "line": 430,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P256 curve check on ecdsa key (unsure)"
+        },
+        {
+          "line": 449,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA44()"
+        },
+        {
+          "line": 451,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA65()"
+        },
+        {
+          "line": 453,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA87()"
+        }
+      ]
+    },
+    {
+      "file": "utils/cautils/offline.go",
+      "uses": []
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 17,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 23,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 25,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 33,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 39,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 41,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 49,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 55,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 57,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 65,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 76,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 83,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 94,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 101,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "internal/sshutil/sshutil_test.go",
+      "line": 114,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "utils/cautils/acmeutils.go",
+      "line": 449,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "utils/cautils/acmeutils.go",
+      "line": 451,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "utils/cautils/acmeutils.go",
+      "line": 453,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
+    }
+  ]
+}

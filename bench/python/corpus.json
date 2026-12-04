@@ -1,0 +1,29 @@
+{
+  "note": "Python repositories for the experimental detector; fetched to bench/.cache/py-<name>, never committed",
+  "repos": [
+    {
+      "name": "paramiko",
+      "url": "https://github.com/paramiko/paramiko",
+      "commit": "0e9ccb91e0f9a68f2587233d523ad7fe46e730fe",
+      "license": "LGPL-2.1"
+    },
+    {
+      "name": "pyjwt",
+      "url": "https://github.com/jpadilla/pyjwt",
+      "commit": "0d231bfe088fc9af9a102ad04533daa50cbb2ac5",
+      "license": "MIT"
+    },
+    {
+      "name": "certbot",
+      "url": "https://github.com/certbot/certbot",
+      "commit": "20544631bbcb6c1b76fc2673877a5bc3efa11809",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cryptography",
+      "url": "https://github.com/pyca/cryptography",
+      "commit": "89718e693fe2674e23aa1a60adda4094dc5ead37",
+      "license": "Apache-2.0 OR BSD-3-Clause"
+    }
+  ]
+}

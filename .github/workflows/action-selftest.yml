@@ -1,0 +1,43 @@
+name: action-selftest
+on:
+  pull_request:
+    paths: [action.yml, scripts/action-run.sh, .github/workflows/action-selftest.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - run: cargo build --release --locked
+      - name: Run the action script against this repository (no upload)
+        env:
+          VANTAGE_BIN: target/release/vantage
+          INPUT_PATH: tests/fixtures/go
+          INPUT_FAIL_ON: ""
+          INPUT_BASELINE: ""
+          INPUT_SARIF: ${{ runner.temp }}/vantage.sarif
+        run: scripts/action-run.sh
+      - run: test -s "${{ runner.temp }}/vantage.sarif"
+      - name: The gate fails on new findings (exit 4)
+        env:
+          VANTAGE_BIN: target/release/vantage
+          INPUT_PATH: tests/fixtures/go
+          INPUT_FAIL_ON: vulnerable
+          INPUT_BASELINE: ${{ runner.temp }}/empty-baseline.json
+          INPUT_SARIF: ${{ runner.temp }}/gate.sarif
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/empty"
+          target/release/vantage scan "$RUNNER_TEMP/empty" --baseline-write "$INPUT_BASELINE" > /dev/null
+          set +e
+          scripts/action-run.sh
+          code=$?
+          test "$code" = 4

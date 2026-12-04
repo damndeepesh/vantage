@@ -1,0 +1,3970 @@
+{
+  "repo": "spire",
+  "commit": "c789ee7fccfaaf5310ad8c8b983aea7da514832a",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 1877,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 1877,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-agent/cli/run/run_test.go",
+      "line": 2277,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/spire-server/cli/jwt/mint_test.go",
+      "line": 75,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/jwt/mint_test.go",
+      "line": 460,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 1944,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 1945,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/run/run_test.go",
+      "line": 2019,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 63,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 209,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 211,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 213,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 215,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 217,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 219,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 228,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 233,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 74,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 418,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 424,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 460,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 466,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 528,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/x509/mint.go",
+      "line": 38,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/broker/endpoints_test.go",
+      "line": 57,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/broker/endpoints_test.go",
+      "line": 57,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/client/client_test.go",
+      "line": 490,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/client/client_test.go",
+      "line": 1118,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 152,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 179,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/fulcio_certs_test.go",
+      "line": 182,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 160,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 164,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 166,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 338,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 385,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 410,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 460,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 484,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 511,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 571,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/common/sigstore/sigstore_test.go",
+      "line": 666,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/endpoints/workload/handler_test.go",
+      "line": 1979,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/endpoints/workload/handler_test.go",
+      "line": 2004,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 320,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 322,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 332,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 334,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 336,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 346,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 350,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 354,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 358,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 121,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 122,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 123,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 58,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 60,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 62,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 64,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 54,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 55,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 59,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 61,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 126,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 127,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 128,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 129,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 130,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 131,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 135,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 136,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 137,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 151,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 152,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 153,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 174,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/gcpiit/iit_test.go",
+      "line": 180,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 160,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/agent/plugin/svidstore/gcpsecretmanager/gcloud.go",
+      "line": 100,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/plugin/svidstore/gcpsecretmanager/gcloud_test.go",
+      "line": 82,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 50,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 52,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 54,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 71,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 73,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 75,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 77,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 78,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 79,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 47,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 52,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 54,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 62,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 64,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 25,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 29,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 33,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 39,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 40,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 41,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 58,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 64,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "pkg/common/diskcertmanager/cert_manager_test.go",
+      "line": 289,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 6,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 7,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 8,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 9,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 10,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 11,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 12,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 13,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 14,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 110,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 128,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 148,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 161,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/pemutil/block.go",
+      "line": 85,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/block.go",
+      "line": 87,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/keys.go",
+      "line": 79,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/pemutil/keys.go",
+      "line": 108,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/plugin/k8s/utils_test.go",
+      "line": 19,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/plugin/sshpop/handshake_test.go",
+      "line": 34,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 266,
+      "rule_id": "go.rsa.SignPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 284,
+      "rule_id": "go.rsa.VerifyPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 313,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 336,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/plugin/x509pop/x509pop.go",
+      "line": 343,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 148,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 148,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 204,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 558,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/telemetry/prometheus_test.go",
+      "line": 604,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 27,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 27,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 28,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 28,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 43,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 43,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 60,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 60,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 112,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 112,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 113,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 113,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 117,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 118,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 134,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 135,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 136,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 234,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      },
+      "note": "name table mapping config strings to TLS groups"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 235,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 236,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 237,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 238,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 239,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 240,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy.go",
+      "line": 297,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 20,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 20,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 21,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 21,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 99,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 99,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 108,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 108,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 122,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 123,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 124,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 139,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 140,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 141,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 155,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 156,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 172,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 173,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 174,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 175,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 181,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 184,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 191,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 193,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 198,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 199,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 200,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 209,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 209,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 226,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 227,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 242,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 242,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 379,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 380,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 381,
+      "rule_id": "go.tls.CurveP521",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 382,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 383,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 384,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 385,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 392,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 422,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 422,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 430,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 466,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 466,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 489,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 490,
+      "rule_id": "go.tls.SecP256r1MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 491,
+      "rule_id": "go.tls.SecP384r1MLKEM1024",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/util/csr.go",
+      "line": 28,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/common_test.go",
+      "line": 86,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/upstreamca_test.go",
+      "line": 117,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509svid/upstreamca_test.go",
+      "line": 163,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/x509util/keyid.go",
+      "line": 79,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 774,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 775,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 778,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 779,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 782,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 783,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 1091,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 1094,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 2768,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3152,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3152,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3158,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3158,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3164,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3170,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3176,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3182,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 587,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 677,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 696,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 836,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/common/vault/testdata/generate.go",
+      "line": 56,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/credtemplate/builder_test.go",
+      "line": 1361,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/credvalidator/validator_test.go",
+      "line": 507,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/datastore/sqlcommon/mysql_test.go",
+      "line": 72,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/datastore/sqldriver/azurerds/azurerds_test.go",
+      "line": 480,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 73,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 74,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 76,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 77,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 78,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 79,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 80,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 81,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 143,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 613,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 619,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 747,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 747,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 380,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 388,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 388,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 389,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 389,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 390,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 390,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 391,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 391,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 392,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 392,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 393,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 393,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/server_test.go",
+      "line": 58,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/server_test.go",
+      "line": 58,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 118,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 118,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 119,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/awskms/awskms_test.go",
+      "line": 119,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 87,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 87,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 88,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/azure_key_vault_test.go",
+      "line": 88,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/azurekeyvault/client_fake.go",
+      "line": 340,
+      "rule_id": "go.ecdsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 320,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 322,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 332,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 334,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 336,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 346,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 350,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 354,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 358,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 121,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 122,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 123,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms.go",
+      "line": 241,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1478,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1478,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1479,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1479,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1480,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/gcpkms/gcpkms_test.go",
+      "line": 1481,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 80,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 82,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 84,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 86,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip.go",
+      "line": 638,
+      "rule_id": "go.x509.ParsePKCS1PublicKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 539,
+      "rule_id": "go.ecdsa.VerifyASN1",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 541,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 569,
+      "rule_id": "go.rsa.VerifyPSS",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1438,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1948,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1975,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1977,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1979,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1981,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 48,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 49,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 59,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 61,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 126,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 127,
+      "rule_id": "go.x509.SHA384WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 128,
+      "rule_id": "go.x509.SHA512WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 129,
+      "rule_id": "go.x509.SHA256WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 130,
+      "rule_id": "go.x509.SHA384WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 131,
+      "rule_id": "go.x509.SHA512WithRSAPSS",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 135,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 136,
+      "rule_id": "go.x509.ECDSAWithSHA384",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 137,
+      "rule_id": "go.x509.ECDSAWithSHA512",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 151,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 152,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 153,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid.go",
+      "line": 547,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 727,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/awsiid/iid_test.go",
+      "line": 1252,
+      "rule_id": "go.rsa.SignPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 33,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 34,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 35,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 36,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 38,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 39,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 40,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 41,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 57,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 58,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 59,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 60,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 61,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 62,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 63,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 64,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 65,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi_test.go",
+      "line": 154,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi_test.go",
+      "line": 656,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/gcpiit/iit.go",
+      "line": 38,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/gcpiit/iit_test.go",
+      "line": 454,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 69,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 76,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 83,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 167,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
+      "line": 181,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/challenge.go",
+      "line": 29,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/challenge.go",
+      "line": 31,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/devid.go",
+      "line": 470,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/tpmdevid/selectors.go",
+      "line": 61,
+      "rule_id": "go.sha1.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop.go",
+      "line": 556,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_ext_test.go",
+      "line": 89,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_ext_test.go",
+      "line": 111,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 800,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 815,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/x509pop/x509pop_test.go",
+      "line": 837,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 72,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 737,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/ejbca/ejbca_test.go",
+      "line": 778,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/gcpcas/gcpcas_test.go",
+      "line": 190,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/upstreamauthority/gcpcas/gcpcas_test.go",
+      "line": 214,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/bundlepublisher_jwks_test.go",
+      "line": 37,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/bundlepublisher_jwks_test.go",
+      "line": 39,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/config_test.go",
+      "line": 178,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 88,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 123,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 260,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 438,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 559,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 1153,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 46,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 62,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 78,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 94,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 117,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/main_test.go",
+      "line": 30,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/main_test.go",
+      "line": 30,
+      "rule_id": "go.tls.X25519MLKEM768",
+      "verdict": "tp"
+    },
+    {
+      "file": "test/fixture/nodeattestor/x509pop/generate.go",
+      "line": 105,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/svidstore/plugin/disk_test.go",
+      "line": 48,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/integration/setup/tpmdevid/provision.go",
+      "line": 106,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/tpmdevid/provision.go",
+      "line": 185,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/integration/setup/x509pop/gencerts.go",
+      "line": 94,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testca/ca.go",
+      "line": 98,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 30,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 53,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 76,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 99,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 122,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 146,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 170,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 194,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 317,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 325,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 333,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testkey/keys.go",
+      "line": 341,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "test/tpmsimulator/simulator.go",
+      "line": 417,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "test/util/cert_fixtures.go",
+      "line": 72,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/util/cert_generation.go",
+      "line": 21,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/util/cert_generation.go",
+      "line": 78,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    }
+  ],
+  "missed": [
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 362,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 94,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 126,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 66,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 68,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/keymanager.go",
+      "line": 70,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/v1_test.go",
+      "line": 31,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 56,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 58,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 60,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/bundleutil/marshal_test.go",
+      "line": 321,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/bundleutil/marshal_test.go",
+      "line": 323,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 100,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/api/bundle/v1/service_test.go",
+      "line": 3405,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3200,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 689,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 724,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 754,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/credtemplate/builder_test.go",
+      "line": 1567,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/credvalidator/validator_test.go",
+      "line": 139,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 362,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 94,
+      "rule_id": "go.mldsa.Verify",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 126,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 88,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 90,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/keymanager.go",
+      "line": 92,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/v1_test.go",
+      "line": 30,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "test/testkey/generator.go",
+      "line": 15,
+      "rule_id": "go.mldsa.GenerateKey",
+      "note": "no rule yet for this API"
+    }
+  ]
+}

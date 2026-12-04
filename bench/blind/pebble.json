@@ -1,0 +1,278 @@
+{
+  "repo": "pebble",
+  "commit": "e06fce8a9af1e101bbad86ee22601bdac30377e5",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "ca/ca.go",
+      "uses": [
+        {
+          "line": 114,
+          "algorithm": "rsa",
+          "note": "[string] case \"rsa\" key alg"
+        },
+        {
+          "line": 115,
+          "algorithm": "rsa",
+          "note": "[call] rsa.GenerateKey 2048"
+        },
+        {
+          "line": 116,
+          "algorithm": "ecdsa",
+          "note": "[string] case \"ecdsa\" key alg"
+        },
+        {
+          "line": 117,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 118,
+          "algorithm": "ml-dsa",
+          "note": "[string] case \"mldsa\" key alg"
+        },
+        {
+          "line": 119,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaGenerateKey()"
+        }
+      ]
+    },
+    {
+      "file": "ca/ca_mldsa.go",
+      "uses": [
+        {
+          "line": 11,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.GenerateKey MLDSA65"
+        }
+      ]
+    },
+    {
+      "file": "ca/ca_test.go",
+      "uses": [
+        {
+          "line": 32,
+          "algorithm": "ecdsa",
+          "note": "[string] ca key type \"ecdsa\""
+        },
+        {
+          "line": 44,
+          "algorithm": "ecdh",
+          "note": "[call] ecdh.P256().NewPublicKey"
+        },
+        {
+          "line": 63,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        }
+      ]
+    },
+    {
+      "file": "core/types.go",
+      "uses": []
+    },
+    {
+      "file": "db/memorystore.go",
+      "uses": []
+    },
+    {
+      "file": "va/va.go",
+      "uses": []
+    },
+    {
+      "file": "wfe/jose.go",
+      "uses": [
+        {
+          "line": 19,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS256"
+        },
+        {
+          "line": 19,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES256"
+        },
+        {
+          "line": 19,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES384"
+        },
+        {
+          "line": 19,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES512"
+        },
+        {
+          "line": 19,
+          "algorithm": "ml-dsa",
+          "note": "[constant] jose.MLDSA44"
+        },
+        {
+          "line": 19,
+          "algorithm": "ml-dsa",
+          "note": "[constant] jose.MLDSA65"
+        },
+        {
+          "line": 19,
+          "algorithm": "ml-dsa",
+          "note": "[constant] jose.MLDSA87"
+        },
+        {
+          "line": 25,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS256 for RSA key"
+        },
+        {
+          "line": 29,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES256 for P-256"
+        },
+        {
+          "line": 31,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES384 for P-384"
+        },
+        {
+          "line": 33,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES512 for P-521"
+        }
+      ]
+    },
+    {
+      "file": "wfe/nonces.go",
+      "uses": []
+    },
+    {
+      "file": "wfe/token.go",
+      "uses": []
+    },
+    {
+      "file": "wfe/wfe.go",
+      "uses": [
+        {
+          "line": 128,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA256WithRSA"
+        },
+        {
+          "line": 129,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA384WithRSA"
+        },
+        {
+          "line": 130,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA512WithRSA"
+        },
+        {
+          "line": 131,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA256"
+        },
+        {
+          "line": 132,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA384"
+        },
+        {
+          "line": 133,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA512"
+        },
+        {
+          "line": 460,
+          "algorithm": "rsa",
+          "note": "[call] x509.MarshalPKCS1PrivateKey"
+        }
+      ]
+    },
+    {
+      "file": "wfe/wfe_mldsa.go",
+      "uses": [
+        {
+          "line": 13,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA44"
+        },
+        {
+          "line": 14,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA65"
+        },
+        {
+          "line": 15,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA87"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "ca/ca.go",
+      "line": 115,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "duplicate: the same use was listed twice (string plus call) and the detector reported it once"
+    },
+    {
+      "file": "ca/ca.go",
+      "line": 117,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "duplicate: the same use was listed twice (string plus call) and the detector reported it once"
+    },
+    {
+      "file": "ca/ca.go",
+      "line": 118,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "ca/ca.go",
+      "line": 119,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "ca/ca_test.go",
+      "line": 32,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "wfe/jose.go",
+      "line": 19,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "wfe/jose.go",
+      "line": 19,
+      "algorithm": "ecdsa",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line; the labeller listed the line once and the detector reports each constant"
+    },
+    {
+      "file": "wfe/jose.go",
+      "line": 19,
+      "algorithm": "ecdsa",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line; the labeller listed the line once and the detector reports each constant"
+    }
+  ]
+}

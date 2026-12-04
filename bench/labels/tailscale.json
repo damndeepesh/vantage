@@ -1,0 +1,1834 @@
+{
+  "repo": "tailscale",
+  "commit": "bf353f9754167bb7ab2e59d2ea056baf90e493fd",
+  "labelled_by": "agent (claude); every finding read in context",
+  "spot_check": "",
+  "findings": [
+    {
+      "file": "clientupdate/distsign/distsign.go",
+      "line": 84,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "clientupdate/distsign/distsign.go",
+      "line": 113,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "clientupdate/distsign/distsign.go",
+      "line": 123,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "clientupdate/distsign/distsign.go",
+      "line": 153,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "clientupdate/distsign/distsign_test.go",
+      "line": 76,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "clientupdate/distsign/distsign_test.go",
+      "line": 183,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/derper/cert.go",
+      "line": 194,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/derper/cert.go",
+      "line": 230,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/derper/cert_test.go",
+      "line": 38,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 118,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 122,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 126,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 406,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/derper/ipcert.go",
+      "line": 428,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/derper/ipcert_test.go",
+      "line": 53,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/k8s-operator/e2e/ssh.go",
+      "line": 151,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
+      "line": 178,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
+      "line": 183,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
+      "line": 184,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
+      "line": 190,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/tailscale/cli/debug.go",
+      "line": 1257,
+      "rule_id": "go.tls.CurveP256",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/tailscale/cli/debug.go",
+      "line": 1257,
+      "rule_id": "go.tls.CurveP384",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/tailscale/cli/debug.go",
+      "line": 1257,
+      "rule_id": "go.tls.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "cmd/tailscale/cli/ssh_test.go",
+      "line": 27,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1027,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1084,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1151,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1390,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "unknown"
+      }
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1422,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1444,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "cmd/tsidp/tsidp_test.go",
+      "line": 101,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp_test.go",
+      "line": 124,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cmd/tsidp/tsidp_test.go",
+      "line": 682,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tta/wgserver_linux.go",
+      "line": 96,
+      "rule_id": "go.curve25519.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "control/controlbase/handshake.go",
+      "line": 371,
+      "rule_id": "go.curve25519.X25519",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "control/controlbase/noiseexplorer_test.go",
+      "line": 145,
+      "rule_id": "go.curve25519.ScalarMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "control/controlbase/noiseexplorer_test.go",
+      "line": 153,
+      "rule_id": "go.curve25519.ScalarBaseMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "control/controlclient/sign_supported.go",
+      "line": 43,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "control/controlclient/sign_supported_test.go",
+      "line": 34,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "control/controlclient/sign_supported_test.go",
+      "line": 40,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "derp/derphttp/derphttp_ipcert_test.go",
+      "line": 157,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "derp/derphttp/derphttp_ipcert_test.go",
+      "line": 185,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "derp/derpserver/derpserver.go",
+      "line": 885,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "feature/acme/c2n_test.go",
+      "line": 240,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/acme/cert.go",
+      "line": 598,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/acme/cert_test.go",
+      "line": 62,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/acme/cert_test.go",
+      "line": 569,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 330,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 347,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 360,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "feature/acme/certstore.go",
+      "line": 383,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/acme/issue_test.go",
+      "line": 36,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "feature/tpm/attestation_test.go",
+      "line": 38,
+      "rule_id": "go.ecdsa.VerifyASN1",
+      "verdict": "tp"
+    },
+    {
+      "file": "feature/tpm/attestation_test.go",
+      "line": 90,
+      "rule_id": "go.ecdsa.VerifyASN1",
+      "verdict": "tp"
+    },
+    {
+      "file": "feature/tpm/attestation_test.go",
+      "line": 161,
+      "rule_id": "go.ecdsa.VerifyASN1",
+      "verdict": "tp"
+    },
+    {
+      "file": "ipn/ipnlocal/tailnet-lock.go",
+      "line": 1241,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "net/dnscache/dnscache_test.go",
+      "line": 444,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "packages/deb/deb.go",
+      "line": 55,
+      "rule_id": "go.md5.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "packages/deb/deb.go",
+      "line": 55,
+      "rule_id": "go.sha1.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "packages/deb/deb_test.go",
+      "line": 124,
+      "rule_id": "go.md5.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "packages/deb/deb_test.go",
+      "line": 125,
+      "rule_id": "go.sha1.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 32,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 33,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 47,
+      "rule_id": "go.x509.SHA256WithRSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 48,
+      "rule_id": "go.x509.RSA",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 59,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 66,
+      "rule_id": "go.x509.MarshalPKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 188,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 211,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 224,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "prober/tls_test.go",
+      "line": 275,
+      "rule_id": "go.x509.ECDSAWithSHA256",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys.go",
+      "line": 156,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys.go",
+      "line": 161,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys.go",
+      "line": 162,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "ssh/tailssh/hostkeys.go",
+      "line": 168,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 41,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 42,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 43,
+      "rule_id": "go.string.ssh.ssh-ed25519",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/policy_recheck_test.go",
+      "line": 491,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_fwd_test.go",
+      "line": 612,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 720,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 721,
+      "rule_id": "go.ssh.KeyAlgoECDSA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 722,
+      "rule_id": "go.ssh.KeyAlgoED25519",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_test.go",
+      "line": 1046,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "ssh/tailssh/tailssh_test.go",
+      "line": 1313,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/acme/acme.go",
+      "line": 831,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/acme_test.go",
+      "line": 860,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 234,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 238,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 240,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 242,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 134,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 143,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 231,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 271,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 282,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 283,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 284,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 398,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 399,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 535,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.ssh-rsa-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 24,
+      "rule_id": "go.string.ssh.ssh-dss-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 25,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 26,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 27,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 28,
+      "rule_id": "go.string.ssh.sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 29,
+      "rule_id": "go.string.ssh.ssh-ed25519-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 30,
+      "rule_id": "go.string.ssh.sk-ssh-ed25519-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 35,
+      "rule_id": "go.string.ssh.rsa-sha2-256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.rsa-sha2-512-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs_test.go",
+      "line": 302,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 55,
+      "rule_id": "go.rc4.NewCipher",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 107,
+      "rule_id": "go.string.ssh.arcfour128",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 108,
+      "rule_id": "go.string.ssh.arcfour256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 114,
+      "rule_id": "go.string.ssh.arcfour",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 461,
+      "rule_id": "go.des.NewTripleDESCipher",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 46,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 79,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 206,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour128",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 97,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 100,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 180,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 180,
+      "rule_id": "go.ssh.KeyAlgoRSASHA512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 369,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "3072"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 377,
+      "rule_id": "go.rsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "key_bits": "3072"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 385,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.diffie-hellman-group1-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 24,
+      "rule_id": "go.string.ssh.diffie-hellman-group14-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 25,
+      "rule_id": "go.string.ssh.diffie-hellman-group14-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 26,
+      "rule_id": "go.string.ssh.diffie-hellman-group16-sha512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 27,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 28,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 29,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp521",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 30,
+      "rule_id": "go.string.ssh.curve25519-sha256@libssh.org",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 31,
+      "rule_id": "go.string.ssh.curve25519-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.diffie-hellman-group-exchange-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 37,
+      "rule_id": "go.string.ssh.diffie-hellman-group-exchange-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 227,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 338,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "unknown"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 412,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 427,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 445,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 446,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 447,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 450,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 467,
+      "rule_id": "go.curve25519.ScalarBaseMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 500,
+      "rule_id": "go.curve25519.ScalarMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 546,
+      "rule_id": "go.curve25519.ScalarMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 35,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.ssh-dss",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 37,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 38,
+      "rule_id": "go.string.ssh.sk-ecdsa-sha2-nistp256@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 39,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 40,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp521",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 41,
+      "rule_id": "go.string.ssh.ssh-ed25519",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 42,
+      "rule_id": "go.string.ssh.sk-ssh-ed25519@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 47,
+      "rule_id": "go.string.ssh.rsa-sha2-256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 48,
+      "rule_id": "go.string.ssh.rsa-sha2-512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 428,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 523,
+      "rule_id": "go.rsa.VerifyPKCS1v15",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 533,
+      "rule_id": "go.string.ssh.ssh-dss",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 608,
+      "rule_id": "go.dsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 642,
+      "rule_id": "go.dsa.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 720,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 751,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 753,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 755,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 807,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 861,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 933,
+      "rule_id": "go.ecdsa.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1032,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1223,
+      "rule_id": "go.x509.ParsePKCS1PrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1228,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1429,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1431,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1433,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1609,
+      "rule_id": "go.md5.Sum",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys_test.go",
+      "line": 61,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-224"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys_test.go",
+      "line": 371,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys_test.go",
+      "line": 402,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/mac.go",
+      "line": 63,
+      "rule_id": "go.sha1.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/mac.go",
+      "line": 66,
+      "rule_id": "go.sha1.New",
+      "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/transport.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.3des-cbc",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tka/aum.go",
+      "line": 311,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/builder_test.go",
+      "line": 23,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/chaintest_test.go",
+      "line": 269,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/chaintest_test.go",
+      "line": 278,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/fuzz_test.go",
+      "line": 34,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/key_test.go",
+      "line": 28,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/key_test.go",
+      "line": 52,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/key_test.go",
+      "line": 86,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig.go",
+      "line": 273,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig.go",
+      "line": 458,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 31,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 75,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 91,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 123,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 148,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 166,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 216,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 226,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 273,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 294,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 334,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 349,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 357,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 379,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 387,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 411,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 419,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 427,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 446,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 491,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 496,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 497,
+      "rule_id": "go.ed25519.Verify",
+      "verdict": "tp"
+    },
+    {
+      "file": "tka/sig_test.go",
+      "line": 524,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "tsnet/tsnet_test.go",
+      "line": 253,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tsnet/tsnet_test.go",
+      "line": 292,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tstest/acmetest/acmetest.go",
+      "line": 131,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tstest/natlab/vmtest/cloudinit.go",
+      "line": 513,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "tstest/natlab/vnet/vnet.go",
+      "line": 890,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 52,
+      "rule_id": "go.ecdsa.GenerateKey",
+      "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 56,
+      "rule_id": "go.x509.MarshalECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 101,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 153,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tstest/tlstest/tlstest.go",
+      "line": 154,
+      "rule_id": "go.x509.ParseECPrivateKey",
+      "verdict": "tp",
+      "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "types/key/disco.go",
+      "line": 72,
+      "rule_id": "go.curve25519.ScalarBaseMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "types/key/machine.go",
+      "line": 66,
+      "rule_id": "go.curve25519.ScalarBaseMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "types/key/machine.go",
+      "line": 110,
+      "rule_id": "go.box.Seal",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/machine.go",
+      "line": 167,
+      "rule_id": "go.box.Open",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/node.go",
+      "line": 111,
+      "rule_id": "go.curve25519.ScalarBaseMult",
+      "verdict": "tp",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "types/key/node.go",
+      "line": 142,
+      "rule_id": "go.box.Seal",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/node.go",
+      "line": 156,
+      "rule_id": "go.box.Open",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/tl.go",
+      "line": 58,
+      "rule_id": "go.ed25519.GenerateKey",
+      "verdict": "tp"
+    },
+    {
+      "file": "types/key/tl.go",
+      "line": 119,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "types/key/tl.go",
+      "line": 125,
+      "rule_id": "go.ed25519.Sign",
+      "verdict": "tp"
+    },
+    {
+      "file": "wif/wif.go",
+      "line": 206,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    }
+  ],
+  "missed": [
+    {
+      "file": "types/key/hardware_attestation.go",
+      "line": 117,
+      "rule_id": "go.ecdsa.ParseUncompressedPublicKey",
+      "note": "no rule yet for this API"
+    },
+    {
+      "file": "types/key/hardware_attestation.go",
+      "line": 131,
+      "rule_id": "go.ecdsa.ParseUncompressedPublicKey",
+      "note": "no rule yet for this API"
+    }
+  ]
+}

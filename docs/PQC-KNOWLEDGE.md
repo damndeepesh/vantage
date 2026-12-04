@@ -18,8 +18,8 @@ Source: NIST IR 8547 (final, October 2026) Tables 2-5 **[P]**, read from https:/
 | EdDSA (≥128-bit) | vulnerable | Deprecated after 2030, disallowed after 2035 |
 | Finite-field DH / MQV (≥112-bit) | vulnerable | Deprecated after 2030, disallowed after 2035 |
 | Elliptic-curve DH / MQV (≥112-bit) | vulnerable | Deprecated after 2030, disallowed after 2035 |
-| RSA key transport / encryption | vulnerable | table row not captured in my extract; read it before shipping the rule [U] |
-| DSA | vulnerable | not captured in my extract [U] |
+| RSA key establishment (SP 800-56B, ≥112-bit) | vulnerable | Deprecated after 2030, disallowed after 2035 [P: Table 4, read from the rendered page] |
+| DSA | vulnerable (discrete log; Shor applies) [derived] | **not listed** in IR 8547 Tables 2/4 (FIPS 186 'current revision' covers ECDSA, RSA, EdDSA) [P]; no transition date from this document |
 | AES-128 | NIST category-1 reference (key search) | symmetric; not in the quantum-vulnerable tables [P: category table] |
 | AES-192/256, SHA-2/SHA-3 | categories 3-5 references | not listed as vulnerable [P] |
 | ML-KEM, ML-DSA, SLH-DSA, LMS/HSS, XMSS | quantum-resistant | approved targets (Tables 3, 5) [P] |
@@ -27,7 +27,8 @@ Source: NIST IR 8547 (final, October 2026) Tables 2-5 **[P]**, read from https:/
 - Reviewer note checked: in the **final** IR 8547 every quantum-vulnerable row (RSA, ECDSA ≥112; EdDSA ≥128; DH/ECDH ≥112) reads deprecated after 2030, disallowed after 2035 [P]. An earlier draft may have split by strength; do not rely on the draft.
 - IR 8547 supersedes the earlier SP 800-57 projection that 112-bit public-key schemes would be disallowed on 2031-01-01: NIST now deprecates all quantum-vulnerable signatures after 2030 and disallows after 2035 [P].
 - The 2030-2035 window does **not** change earlier federal deadlines (below) [P].
-- Grover's algorithm: widely stated to halve effective symmetric key strength and weaken hash preimage. **No primary page confirming this was opened** [U]; NIST's own category definitions use AES-128 key search (category 1), SHA-256 collision (category 2), AES-192 (3), SHA-384 collision (4), AES-256 (5) [L: https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)]. Rule for v0: do **not** flag AES-128 or SHA-256 as quantum-vulnerable (they are NIST category references, not in Tables 2/4). Report symmetric/hash strength as a separate `note`, and flag classically broken primitives (MD5, SHA-1, DES/3DES, RC4) as `classically-weak`, a different reason from quantum exposure.
+- **Primary statements (IR 8547) [P]:** §3: the current FIPS 186 algorithms (ECDSA, RSA, EdDSA) and ECC key establishment (SP 800-56A) "are vulnerable to Shor's Algorithm on a cryptanalytically relevant quantum computer". §4.1.3: NIST symmetric standards are "significantly less vulnerable" to known quantum attacks than public-key standards, and "all NIST-approved symmetric primitives that provide at least 128 bits of classical security are believed to meet the requirements of at least Category 1". Symmetric standards at the 112-bit level (e.g. legacy 3DES-class) are disallowed in 2030; SHA-1 is deprecated and will be disallowed in FIPS-validated modules after 2030. Table 1: category 1 = AES-128 key search, 2 = SHA-256 collision, 3 = AES-192, 4 = SHA3-384 collision, 5 = AES-256.
+- Grover's algorithm: widely stated to halve effective symmetric key strength and weaken hash preimage. The IR 8547 statements above are the primary basis, so symmetric/hash primitives with ≥128-bit classical strength are **not** flagged as quantum-vulnerable; an explicit Grover bit-halving formula is not in the document. NIST's own category definitions use AES-128 key search (category 1), SHA-256 collision (category 2), AES-192 (3), SHA-384 collision (4), AES-256 (5) [L: https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)]. Rule for v0: do **not** flag AES-128 or SHA-256 as quantum-vulnerable (they are NIST category references, not in Tables 2/4). Report symmetric/hash strength as a separate `note`, and flag classically broken primitives (MD5, SHA-1, DES/3DES, RC4) as `classically-weak`, a different reason from quantum exposure.
 - **Rule: exposure is derived, never guessed.** CycloneDX has no "quantum-vulnerable" field (bundle spec lane); we derive from algorithm family + usage and record `nistQuantumSecurityLevel` (0 = no NIST PQC category met).
 - Cipher-suite-level exposure: a TLS handshake with only classical key exchange is HNDL-exposed even if AES-256-GCM protects the data.
 
@@ -79,6 +80,7 @@ IETF: RFC 10024 TLS hybrid key exchange (Proposed Standard, Aug 2026) [L]; RFC 9
 Policy packs are versioned data with a source URL, evidence tag and `verified_on` date per rule; unverified rules stay out of the default pack.
 
 ## 6. Detection surface per language
+**Superseded by `docs/DETECTION-CATALOG.md`** (fuller, with parameter positions and evidence tags). The summary below is kept for orientation.
 Identifiers below come from official docs a lane opened [L] unless noted. Each row says where the parameter appears so the detector can resolve it or emit `unknown`.
 
 **Go**: `crypto/rsa` (key size arg to GenerateKey), `crypto/ecdsa`, `crypto/ecdh` (curve is the constructor: P256(), P384(), P521(), X25519(); no args), `crypto/ed25519`, `crypto/tls` (CurvePreferences; X25519MLKEM768 = 4588), `crypto/mlkem` (size in the name: GenerateKey768/1024; ciphertext 1088 for 768), `golang.org/x/crypto`. Not yet researched: rsa/aes/dsa/md5/sha1 packages, x/crypto details [gap].
@@ -105,9 +107,9 @@ Independent verifier (2026-12-04) re-opened and confirmed: IANA groups and ML-DS
 
 ## 9. Open questions that gate shipping (research backlog)
 Items 1, 3 and 5 must close before Phase 1 seeds the registry; 2 before the Phase 4 policy pack.
-1. RSA key transport and DSA rows of IR 8547 Table 4 (extract is incomplete): re-read the PDF text.
+1. ~~RSA key transport and DSA rows of IR 8547~~ **closed 2026-12-04** [P]: RSA key establishment deprecated after 2030 / disallowed after 2035; DSA not listed.
 2. CNSA 2.0 per-category dates from the NSA document (blocked: automated fetch refused).
-3. Grover/hash statement from a primary NIST page.
+3. ~~Grover/hash statement from a primary NIST page~~ **closed 2026-12-04** [P]: IR 8547 §4.1.3.
 4. Capture pre-hash ML-DSA / HashSLH-DSA OIDs (CSOR).
-5. Rust, rest of Go/Python, Node RSA/WebCrypto, OpenSSL legacy API identifiers.
+5. ~~Rust, Go/Python, Node RSA/WebCrypto, OpenSSL legacy identifiers~~ **mostly closed 2026-12-04**: see `docs/DETECTION-CATALOG.md`; remaining [U] gaps are listed per language there and gate only that language's detector.
 6. India milestone dates from primary text.

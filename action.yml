@@ -1,0 +1,64 @@
+name: Vantage crypto inventory
+description: Find quantum-vulnerable cryptography in your code and report only what is new on each pull request.
+author: damndeepesh
+branding:
+  icon: shield
+  color: gray
+
+inputs:
+  version:
+    description: Exact vantage release tag to run, for example v0.1.0.
+    required: true
+  path:
+    description: Directory or file to scan.
+    default: "."
+  baseline:
+    description: Baseline file committed to the repository. Without it every finding is reported and nothing can fail the build.
+    default: ""
+  fail-on:
+    description: "vulnerable or any: fail when a finding that is new since the baseline matches. Needs a baseline."
+    default: ""
+  upload-sarif:
+    description: Upload results to GitHub code scanning (needs security-events write permission).
+    default: "true"
+  category:
+    description: Code scanning category, to tell several scans in one repository apart.
+    default: vantage
+
+outputs:
+  exit-code:
+    description: vantage exit code (0 clean, 3 incomplete scan, 4 gate failed).
+    value: ${{ steps.scan.outputs.exit-code }}
+  sarif:
+    description: Path to the SARIF file.
+    value: ${{ runner.temp }}/vantage.sarif
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: echo "bin=$("${{ github.action_path }}/scripts/action-install.sh")" >> "$GITHUB_OUTPUT"
+    - id: scan
+      shell: bash
+      env:
+        VANTAGE_BIN: ${{ steps.install.outputs.bin }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF: ${{ runner.temp }}/vantage.sarif
+      run: |
+        set +e
+        "${{ github.action_path }}/scripts/action-run.sh"
+        echo "code=$?" >> "$GITHUB_OUTPUT"
+    - if: ${{ inputs.upload-sarif == 'true' && !cancelled() }}
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ runner.temp }}/vantage.sarif
+        category: ${{ inputs.category }}
+    - shell: bash
+      env:
+        CODE: ${{ steps.scan.outputs.code }}
+      run: exit "${CODE:-1}"

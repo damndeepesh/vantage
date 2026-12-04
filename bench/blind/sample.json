@@ -1,0 +1,296 @@
+{
+  "seeds": {
+    "holdout": 20261204,
+    "existing": 20261205,
+    "fresh": 20261210
+  },
+  "repos": [
+    {
+      "commit": "316853efef20def44f64f75e78c4e00b1b9d7c50",
+      "files": [
+        "cmd/cosign/cli/bundle/upgrade.go",
+        "cmd/cosign/cli/bundle/upgrade_test.go",
+        "cmd/cosign/cli/signcommon/common_test.go",
+        "pkg/blob/load.go",
+        "pkg/cosign/git/github/github.go",
+        "pkg/oci/mutate/mutate_test.go"
+      ],
+      "frame_size": 61,
+      "repo": "cosign"
+    },
+    {
+      "commit": "5bd1b03ab2efb3ec20607df2b0541d7344ec86fe",
+      "files": [
+        "cmd/dex/serve_test.go",
+        "connector/oidc/oidc_test.go",
+        "server/apiserver/passwords.go",
+        "server/mfa/handler_test.go",
+        "storage/conformance/conformance.go",
+        "storage/ent/sqlite.go"
+      ],
+      "frame_size": 60,
+      "repo": "dex"
+    },
+    {
+      "commit": "50a374222eb57c7089383d241ad15379831fd864",
+      "files": [
+        "core/dnsserver/server_quic.go",
+        "plugin/dnssec/dnskey.go",
+        "plugin/pkg/tls/tls.go",
+        "plugin/tls/acme.go",
+        "test/dynupdate_kea_test.go",
+        "test/https_test.go"
+      ],
+      "frame_size": 55,
+      "repo": "coredns"
+    },
+    {
+      "commit": "7c42533bea77c9ca6065e3486963cfc6e3794b06",
+      "files": [
+        "balancer/rls/control_channel_test.go",
+        "examples/features/advancedtls/client/main.go",
+        "internal/credentials/spiffe/spiffe.go",
+        "interop/client/client.go",
+        "security/advancedtls/advancedtls_integration_test.go",
+        "security/advancedtls/advancedtls_test.go"
+      ],
+      "frame_size": 69,
+      "repo": "grpc-go"
+    },
+    {
+      "commit": "88ea577a14fb37d6184bcf7e73b1db7a22ce8dad",
+      "files": [
+        "internal/builtin/logical/pki/path_resign_crls_test.go",
+        "internal/command/agentproxyshared/cache/listener_test.go",
+        "internal/command/plugin_test.go",
+        "internal/vault/core.go",
+        "internal/vault/identity/store_oidc_provider.go",
+        "internal/vault/testing.go"
+      ],
+      "frame_size": 231,
+      "repo": "openbao"
+    },
+    {
+      "commit": "7537b30ff8aaf643512ce8bb78f5f92c44ffa6b4",
+      "files": [
+        "openpgp/benchmark_v6_test.go",
+        "openpgp/internal/ecc/ed25519.go",
+        "openpgp/packet/aead_crypter.go",
+        "openpgp/packet/public_key.go",
+        "openpgp/s2k/s2k_test.go",
+        "openpgp/x448/x448_test.go"
+      ],
+      "frame_size": 71,
+      "repo": "go-crypto"
+    },
+    {
+      "commit": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+      "files": [
+        "caddytest/integration/stream_test.go",
+        "modules/caddyhttp/metrics_test.go",
+        "modules/caddypki/maintain_test.go"
+      ],
+      "frame_size": 81,
+      "repo": "caddy"
+    },
+    {
+      "commit": "0626075584ac8cd560bcbe542fa46135ccc18b7e",
+      "files": [
+        "acme/api/revoke.go",
+        "api/ssh.go",
+        "authority/tls_test.go"
+      ],
+      "frame_size": 175,
+      "repo": "smallstep-certificates"
+    },
+    {
+      "commit": "c1bfae76233d69a216ca9d434d324dd3a8969757",
+      "files": [
+        "cmd/admin/key.go",
+        "trees/mirror/mirror.go",
+        "trees/mtx509/verifymtc_test.go"
+      ],
+      "frame_size": 191,
+      "repo": "boulder"
+    },
+    {
+      "commit": "bf353f9754167bb7ab2e59d2ea056baf90e493fd",
+      "files": [
+        "cmd/k8s-operator/e2e/helpers_test.go",
+        "cmd/k8s-operator/egress-services.go",
+        "ssh/tailssh/policy_recheck_test.go"
+      ],
+      "frame_size": 242,
+      "repo": "tailscale"
+    },
+    {
+      "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+      "files": [
+        "selfsign/mldsa_test.go",
+        "transport/roots/system/root_plan9.go",
+        "ubiquity/ubiquity_crypto.go"
+      ],
+      "frame_size": 118,
+      "repo": "cfssl"
+    },
+    {
+      "commit": "14a45b3a2e4ba87a8b434315290806710d0ebd49",
+      "files": [
+        "asymmetric.go",
+        "jwk.go",
+        "symmetric.go"
+      ],
+      "frame_size": 37,
+      "repo": "go-jose"
+    },
+    {
+      "commit": "c789ee7fccfaaf5310ad8c8b983aea7da514832a",
+      "files": [
+        "pkg/agent/svid/store/service.go",
+        "pkg/common/diskcertmanager/cert_manager.go",
+        "pkg/common/plugin/tpmdevid/devid.go"
+      ],
+      "frame_size": 316,
+      "repo": "spire"
+    },
+    {
+      "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+      "files": [
+        "cmd/dev/stfinddevice/main.go",
+        "lib/relay/client/methods.go",
+        "test/util.go"
+      ],
+      "frame_size": 64,
+      "repo": "syncthing"
+    },
+    {
+      "commit": "d53e2e0eace8344730ebcbb71efebb744880f33c",
+      "files": [
+        "client/v3/yaml/config.go",
+        "server/etcdserver/api/v3rpc/grpc.go",
+        "server/etcdserver/apply/uber_applier_test.go"
+      ],
+      "frame_size": 50,
+      "repo": "etcd"
+    },
+    {
+      "commit": "ab1ac8cf1eee7d328b04bf7cf4efaa2a399874ea",
+      "files": [
+        "pkg/middlewares/ingressnginx/interpolation_test.go",
+        "pkg/provider/kubernetes/crd/name_builder.go",
+        "pkg/tls/generate/generate.go"
+      ],
+      "frame_size": 83,
+      "repo": "traefik"
+    },
+    {
+      "commit": "156d82aa18e4bd18ef7d48fa55b0d25e16722350",
+      "files": [
+        "model/relabel/relabel.go",
+        "notifier/alertmanagerset.go",
+        "scrape/target_test.go"
+      ],
+      "frame_size": 16,
+      "repo": "prometheus"
+    },
+    {
+      "commit": "6880cc6c7dbe01060fda62c9ad38b10d8823021f",
+      "files": [
+        "pkg/controller/certificatesigningrequests/venafi/venafi_test.go",
+        "pkg/issuer/acme/dns/rfc2136/tsig.go",
+        "test/e2e/suite/certificaterequests/approval/approval.go"
+      ],
+      "frame_size": 138,
+      "repo": "cert-manager"
+    },
+    {
+      "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+      "files": [
+        "age.go",
+        "agessh/agessh.go",
+        "armor/armor_test.go",
+        "cmd/age/parse.go",
+        "cmd/age/pqc.go",
+        "internal/stream/stream_test.go",
+        "primitives.go",
+        "recipients_test.go",
+        "tag/internal/tagtest/tagtest.go",
+        "tag/tag.go",
+        "tag/tag_test.go",
+        "x25519.go"
+      ],
+      "repo": "age"
+    },
+    {
+      "commit": "47982a1e6b46cdc9161e07d2d740a146d13397ff",
+      "files": [
+        "pkg/ca/baseca/baseca.go",
+        "pkg/ca/common.go",
+        "pkg/ca/ephemeralca/ephemeral_test.go",
+        "pkg/ca/fileca/fileca_test.go",
+        "pkg/certificate/extensions.go",
+        "pkg/certmaker/template.go",
+        "pkg/identity/ciprovider/principal.go",
+        "pkg/identity/kubernetes/principal.go",
+        "pkg/identity/spiffe/principal.go",
+        "pkg/identity/spiffe/principal_test.go",
+        "pkg/identity/uri/principal_test.go",
+        "pkg/test/cert_utils.go"
+      ],
+      "repo": "fulcio"
+    },
+    {
+      "commit": "e06fce8a9af1e101bbad86ee22601bdac30377e5",
+      "files": [
+        "ca/ca.go",
+        "ca/ca_mldsa.go",
+        "ca/ca_test.go",
+        "core/types.go",
+        "db/memorystore.go",
+        "va/va.go",
+        "wfe/jose.go",
+        "wfe/nonces.go",
+        "wfe/token.go",
+        "wfe/wfe.go",
+        "wfe/wfe_mldsa.go"
+      ],
+      "repo": "pebble"
+    },
+    {
+      "commit": "84b44730f53914a29d0fa3c79544eaef6ed5c7f6",
+      "files": [
+        "command/ca/sign.go",
+        "command/certificate/fingerprint.go",
+        "command/certificate/format.go",
+        "command/certificate/install.go",
+        "command/crypto/key/format.go",
+        "command/fileserver/fileserver.go",
+        "command/ssh/logout.go",
+        "internal/crlutil/signature_algorithms.go",
+        "internal/sshutil/inspect.go",
+        "internal/sshutil/sshutil_test.go",
+        "utils/cautils/acmeutils.go",
+        "utils/cautils/offline.go"
+      ],
+      "repo": "step-cli"
+    },
+    {
+      "commit": "6fd14f6d0dba7311024da98dcaf50787f46cdd67",
+      "files": [
+        "server/certidp/certidp.go",
+        "server/client.go",
+        "server/core_benchmarks_test.go",
+        "server/events.go",
+        "server/jetstream_test.go",
+        "server/leafnode.go",
+        "server/opts_test.go",
+        "server/raft.go",
+        "server/reload.go",
+        "server/server_fuzz_test.go",
+        "test/test.go",
+        "test/tls_test.go"
+      ],
+      "repo": "nats-server"
+    }
+  ]
+}

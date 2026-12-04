@@ -1,0 +1,2090 @@
+{
+  "repo": "go-crypto",
+  "commit": "7537b30ff8aaf643512ce8bb78f5f92c44ffa6b4",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "uses": [
+        {
+          "line": 17,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA 1024"
+        },
+        {
+          "line": 21,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA 2048"
+        },
+        {
+          "line": 25,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA 3072"
+        },
+        {
+          "line": 29,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA 4096"
+        },
+        {
+          "line": 33,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519"
+        },
+        {
+          "line": 39,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA P256"
+        },
+        {
+          "line": 43,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA P384"
+        },
+        {
+          "line": 47,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA P521"
+        },
+        {
+          "line": 51,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA Brainpool256"
+        },
+        {
+          "line": 55,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA Brainpool384"
+        },
+        {
+          "line": 59,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA Brainpool512"
+        },
+        {
+          "line": 63,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 63,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 66,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        }
+      ]
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "uses": [
+        {
+          "line": 22,
+          "algorithm": "ed25519",
+          "note": "[string] curve name \"ed25519\""
+        },
+        {
+          "line": 84,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519lib.GenerateKey"
+        },
+        {
+          "line": 105,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519lib.Sign"
+        },
+        {
+          "line": 110,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519lib.Verify"
+        },
+        {
+          "line": 115,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519lib.NewKeyFromSeed"
+        }
+      ]
+    },
+    {
+      "file": "openpgp/packet/aead_crypter.go",
+      "uses": []
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "uses": [
+        {
+          "line": 96,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA"
+        },
+        {
+          "line": 111,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA"
+        },
+        {
+          "line": 143,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA"
+        },
+        {
+          "line": 163,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH"
+        },
+        {
+          "line": 185,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA (unsure)"
+        },
+        {
+          "line": 200,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519"
+        },
+        {
+          "line": 224,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519"
+        },
+        {
+          "line": 310,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA case"
+        },
+        {
+          "line": 312,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA case"
+        },
+        {
+          "line": 316,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 318,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 320,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 322,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519 case"
+        },
+        {
+          "line": 326,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 330,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519"
+        },
+        {
+          "line": 334,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem768.PublicKeySize (unsure)"
+        },
+        {
+          "line": 335,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem1024X448"
+        },
+        {
+          "line": 339,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem1024.PublicKeySize (unsure)"
+        },
+        {
+          "line": 340,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 340,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 344,
+          "algorithm": "ml-dsa",
+          "note": "[constant] mldsa65.PublicKeySize (unsure)"
+        },
+        {
+          "line": 345,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        },
+        {
+          "line": 349,
+          "algorithm": "ml-dsa",
+          "note": "[constant] mldsa87.PublicKeySize (unsure)"
+        },
+        {
+          "line": 350,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 378,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New fingerprint"
+        },
+        {
+          "line": 392,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 400,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 422,
+          "algorithm": "rsa",
+          "note": "[call] construct rsa.PublicKey in parseRSA (unsure)"
+        },
+        {
+          "line": 454,
+          "algorithm": "dsa",
+          "note": "[call] new(dsa.PublicKey) in parseDSA (unsure)"
+        },
+        {
+          "line": 510,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.NewPublicKey"
+        },
+        {
+          "line": 568,
+          "algorithm": "ecdh",
+          "note": "[call] ecdh.NewPublicKey"
+        },
+        {
+          "line": 605,
+          "algorithm": "ed25519",
+          "note": "[call] eddsa.NewPublicKey (unsure)"
+        },
+        {
+          "line": 622,
+          "algorithm": "x25519",
+          "note": "[constant] x25519.KeySize"
+        },
+        {
+          "line": 648,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        },
+        {
+          "line": 699,
+          "algorithm": "ml-kem",
+          "note": "[call] Mlkem.UnmarshalBinaryPublicKey"
+        },
+        {
+          "line": 734,
+          "algorithm": "ml-dsa",
+          "note": "[call] Mldsa.UnmarshalBinaryPublicKey"
+        },
+        {
+          "line": 747,
+          "algorithm": "slh-dsa",
+          "note": "[call] GetSlhdsaSchemeFromAlgID"
+        },
+        {
+          "line": 757,
+          "algorithm": "slh-dsa",
+          "note": "[call] Slhdsa.UnmarshalBinaryPublicKey"
+        },
+        {
+          "line": 822,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA case"
+        },
+        {
+          "line": 825,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA case"
+        },
+        {
+          "line": 834,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 837,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 841,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 844,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519 case"
+        },
+        {
+          "line": 845,
+          "algorithm": "x25519",
+          "note": "[constant] x25519.KeySize"
+        },
+        {
+          "line": 848,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 849,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        },
+        {
+          "line": 852,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519"
+        },
+        {
+          "line": 853,
+          "algorithm": "x25519",
+          "note": "[constant] x25519.KeySize"
+        },
+        {
+          "line": 854,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem768.PublicKeySize (unsure)"
+        },
+        {
+          "line": 855,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem1024X448"
+        },
+        {
+          "line": 857,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem1024.PublicKeySize (unsure)"
+        },
+        {
+          "line": 858,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 858,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 859,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        },
+        {
+          "line": 860,
+          "algorithm": "ml-dsa",
+          "note": "[constant] mldsa65.PublicKeySize (unsure)"
+        },
+        {
+          "line": 861,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        },
+        {
+          "line": 863,
+          "algorithm": "ml-dsa",
+          "note": "[constant] mldsa87.PublicKeySize (unsure)"
+        },
+        {
+          "line": 864,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 895,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA case"
+        },
+        {
+          "line": 901,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA case"
+        },
+        {
+          "line": 922,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 928,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 937,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 943,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519 case"
+        },
+        {
+          "line": 951,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 959,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519/1024X448"
+        },
+        {
+          "line": 965,
+          "algorithm": "ml-kem",
+          "note": "[call] PublicMlkem.MarshalBinary"
+        },
+        {
+          "line": 971,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519/87Ed448"
+        },
+        {
+          "line": 971,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 977,
+          "algorithm": "ml-dsa",
+          "note": "[call] PublicMldsa.MarshalBinary"
+        },
+        {
+          "line": 983,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 986,
+          "algorithm": "slh-dsa",
+          "note": "[call] PublicSlhdsa.MarshalBinary"
+        },
+        {
+          "line": 1036,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA case"
+        },
+        {
+          "line": 1038,
+          "algorithm": "rsa",
+          "note": "[call] rsa.VerifyPKCS1v15"
+        },
+        {
+          "line": 1043,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA case"
+        },
+        {
+          "line": 1050,
+          "algorithm": "dsa",
+          "note": "[call] dsa.Verify"
+        },
+        {
+          "line": 1054,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 1056,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.Verify"
+        },
+        {
+          "line": 1060,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 1062,
+          "algorithm": "ed25519",
+          "note": "[call] eddsa.Verify (unsure)"
+        },
+        {
+          "line": 1066,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 1068,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519.Verify"
+        },
+        {
+          "line": 1078,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519/87Ed448"
+        },
+        {
+          "line": 1078,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1080,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa_eddsa.Verify"
+        },
+        {
+          "line": 1080,
+          "algorithm": "ed25519",
+          "note": "[call] mldsa_eddsa.Verify (unsure)"
+        },
+        {
+          "line": 1084,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 1086,
+          "algorithm": "slh-dsa",
+          "note": "[call] slhdsa.Verify"
+        },
+        {
+          "line": 1296,
+          "algorithm": "rsa",
+          "note": "[constant] PubKeyAlgoRSA case"
+        },
+        {
+          "line": 1298,
+          "algorithm": "dsa",
+          "note": "[constant] PubKeyAlgoDSA case"
+        },
+        {
+          "line": 1302,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 1304,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 1306,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 1308,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519 case"
+        },
+        {
+          "line": 1309,
+          "algorithm": "x25519",
+          "note": "[constant] x25519.KeySize"
+        },
+        {
+          "line": 1312,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 1313,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        },
+        {
+          "line": 1316,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519/1024X448"
+        },
+        {
+          "line": 1319,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519/87Ed448"
+        },
+        {
+          "line": 1319,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1322,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 1335,
+          "algorithm": "ecdsa",
+          "note": "[constant] PubKeyAlgoECDSA case"
+        },
+        {
+          "line": 1335,
+          "algorithm": "ecdh",
+          "note": "[constant] PubKeyAlgoECDH case"
+        },
+        {
+          "line": 1335,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEdDSA case (unsure)"
+        },
+        {
+          "line": 1341,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoEd25519 case"
+        },
+        {
+          "line": 1341,
+          "algorithm": "x25519",
+          "note": "[constant] PubKeyAlgoX25519 case"
+        },
+        {
+          "line": 1367,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519/1024X448"
+        },
+        {
+          "line": 1368,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519/87Ed448"
+        },
+        {
+          "line": 1368,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1369,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 1378,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1378,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1378,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake*"
+        },
+        {
+          "line": 1379,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519"
+        },
+        {
+          "line": 1380,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        },
+        {
+          "line": 1380,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake256s"
+        },
+        {
+          "line": 1381,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem1024X448"
+        },
+        {
+          "line": 1390,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519"
+        },
+        {
+          "line": 1391,
+          "algorithm": "ml-kem",
+          "note": "[call] mlkem768.Scheme"
+        },
+        {
+          "line": 1392,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem1024X448"
+        },
+        {
+          "line": 1393,
+          "algorithm": "ml-kem",
+          "note": "[call] mlkem1024.Scheme"
+        },
+        {
+          "line": 1402,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake128s"
+        },
+        {
+          "line": 1403,
+          "algorithm": "slh-dsa",
+          "note": "[call] slhdsaCircl.SHAKE_128s.Scheme"
+        },
+        {
+          "line": 1404,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake128f"
+        },
+        {
+          "line": 1405,
+          "algorithm": "slh-dsa",
+          "note": "[call] slhdsaCircl.SHAKE_128f.Scheme"
+        },
+        {
+          "line": 1406,
+          "algorithm": "slh-dsa",
+          "note": "[constant] PubKeyAlgoSlhdsaShake256s"
+        },
+        {
+          "line": 1407,
+          "algorithm": "slh-dsa",
+          "note": "[call] slhdsaCircl.SHAKE_256s.Scheme"
+        },
+        {
+          "line": 1416,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem768X25519"
+        },
+        {
+          "line": 1417,
+          "algorithm": "x25519",
+          "note": "[call] ecc.NewCurve25519"
+        },
+        {
+          "line": 1418,
+          "algorithm": "hybrid",
+          "note": "[constant] PubKeyAlgoMlkem1024X448"
+        },
+        {
+          "line": 1427,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1427,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1428,
+          "algorithm": "ed25519",
+          "note": "[call] ecc.NewEd25519"
+        },
+        {
+          "line": 1429,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        },
+        {
+          "line": 1438,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1438,
+          "algorithm": "ed25519",
+          "note": "[constant] PubKeyAlgoMldsa65Ed25519"
+        },
+        {
+          "line": 1439,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa65.Scheme"
+        },
+        {
+          "line": 1440,
+          "algorithm": "ml-dsa",
+          "note": "[constant] PubKeyAlgoMldsa87Ed448"
+        },
+        {
+          "line": 1441,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa87.Scheme"
+        }
+      ]
+    },
+    {
+      "file": "openpgp/s2k/s2k_test.go",
+      "uses": [
+        {
+          "line": 33,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New"
+        },
+        {
+          "line": 83,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New"
+        }
+      ]
+    },
+    {
+      "file": "openpgp/x448/x448_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 17,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 21,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 25,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 29,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 33,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 39,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 43,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 47,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 51,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 55,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 59,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 63,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 63,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/benchmark_v6_test.go",
+      "line": 66,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "line": 22,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "line": 84,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "line": 105,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "line": 110,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/internal/ecc/ed25519.go",
+      "line": 115,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 96,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 111,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 143,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 163,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 185,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 200,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 224,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 310,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 312,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 316,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 318,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 320,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 322,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 326,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 330,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 334,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 335,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 339,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 340,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 340,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 344,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 345,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 349,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 350,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 392,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 400,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 422,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 454,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 510,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 568,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 605,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 622,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 648,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 699,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 734,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 747,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 757,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 822,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 825,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 834,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 837,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 841,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 844,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 845,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 848,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 849,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 852,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 853,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 854,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 855,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 857,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 858,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 858,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 859,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 860,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 861,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 863,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 864,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 895,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 901,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 922,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 928,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 937,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 943,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 951,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 959,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 965,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 971,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 971,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 977,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 983,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 986,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1038,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1043,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1054,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1056,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1060,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1062,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1066,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1068,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1078,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1078,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1080,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1080,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1084,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1086,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1296,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1298,
+      "algorithm": "dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1302,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1304,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1306,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1308,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1309,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1312,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1313,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1316,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1319,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1319,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1322,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1335,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1335,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1335,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1341,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1341,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1367,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1368,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1368,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1369,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1378,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1378,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1378,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1379,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1380,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1380,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1381,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1390,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1391,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1392,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1393,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1402,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1403,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1404,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1405,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1406,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1407,
+      "algorithm": "slh-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1416,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1417,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1418,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1427,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1427,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1428,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1429,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1438,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1438,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1439,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1440,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "openpgp/packet/public_key.go",
+      "line": 1441,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    }
+  ]
+}

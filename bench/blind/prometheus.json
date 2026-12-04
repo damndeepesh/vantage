@@ -1,0 +1,32 @@
+{
+  "repo": "prometheus",
+  "commit": "156d82aa18e4bd18ef7d48fa55b0d25e16722350",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "model/relabel/relabel.go",
+      "uses": [
+        {
+          "line": 417,
+          "algorithm": "md5",
+          "note": "[call] md5.Sum"
+        }
+      ]
+    },
+    {
+      "file": "notifier/alertmanagerset.go",
+      "uses": [
+        {
+          "line": 130,
+          "algorithm": "md5",
+          "note": "[call] md5.Sum"
+        }
+      ]
+    },
+    {
+      "file": "scrape/target_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

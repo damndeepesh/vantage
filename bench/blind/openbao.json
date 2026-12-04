@@ -1,0 +1,166 @@
+{
+  "repo": "openbao",
+  "commit": "88ea577a14fb37d6184bcf7e73b1db7a22ce8dad",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "internal/builtin/logical/pki/path_resign_crls_test.go",
+      "uses": [
+        {
+          "line": 35,
+          "algorithm": "ecdsa",
+          "note": "[string] key_type \"ec\" (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "internal/command/agentproxyshared/cache/listener_test.go",
+      "uses": []
+    },
+    {
+      "file": "internal/command/plugin_test.go",
+      "uses": []
+    },
+    {
+      "file": "internal/vault/core.go",
+      "uses": [
+        {
+          "line": 1020,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 1020,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 1021,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+        },
+        {
+          "line": 1021,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+        },
+        {
+          "line": 1022,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305"
+        },
+        {
+          "line": 1022,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305"
+        }
+      ]
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "uses": [
+        {
+          "line": 2660,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS256 default key alg"
+        },
+        {
+          "line": 3154,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS256"
+        },
+        {
+          "line": 3155,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS384"
+        },
+        {
+          "line": 3156,
+          "algorithm": "rsa",
+          "note": "[constant] jose.RS512"
+        },
+        {
+          "line": 3157,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES256"
+        },
+        {
+          "line": 3158,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES384"
+        },
+        {
+          "line": 3159,
+          "algorithm": "ecdsa",
+          "note": "[constant] jose.ES512"
+        },
+        {
+          "line": 3164,
+          "algorithm": "ed25519",
+          "note": "[constant] jose.EdDSA"
+        }
+      ]
+    },
+    {
+      "file": "internal/vault/testing.go",
+      "uses": [
+        {
+          "line": 1336,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 1382,
+          "algorithm": "ecdsa",
+          "note": "[call] x509.MarshalECPrivateKey"
+        },
+        {
+          "line": 1387,
+          "algorithm": "ecdsa",
+          "note": "[string] PEM type \"EC PRIVATE KEY\" (unsure)"
+        },
+        {
+          "line": 1402,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 1436,
+          "algorithm": "ecdsa",
+          "note": "[call] x509.MarshalECPrivateKey"
+        },
+        {
+          "line": 1441,
+          "algorithm": "ecdsa",
+          "note": "[string] PEM type \"EC PRIVATE KEY\" (unsure)"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "internal/builtin/logical/pki/path_resign_crls_test.go",
+      "line": 35,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "internal/vault/testing.go",
+      "line": 1387,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "internal/vault/testing.go",
+      "line": 1441,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    }
+  ]
+}

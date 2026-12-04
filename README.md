@@ -1,24 +1,140 @@
-# Vantage
+<h1 align="center">Vantage</h1>
 
-Find the cryptography a quantum computer could break, in your code and on your servers, and track the fix.
+<p align="center">
+  Find the cryptography a quantum computer could break, in your code and on your servers, and track the fix.
+</p>
+
+<p align="center">
+  <a href="https://github.com/damndeepesh/vantage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/damndeepesh/vantage/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <img alt="MSRV 1.88" src="https://img.shields.io/badge/rustc-1.88%2B-orange.svg">
+</p>
+
+Vantage is a command-line tool that builds a **cryptographic inventory**: which algorithms, key sizes and
+curves your source code and live endpoints use, and which of them are vulnerable to a future quantum
+computer or already weak today. It writes **JSON**, **SARIF 2.1.0** (GitHub code scanning) and a
+**CycloneDX 1.6 CBOM**.
+
+It reports only what it can resolve. A key size it cannot determine is `unknown`, never a guess, and its
+accuracy is measured and published rather than claimed.
 
 ## Why
-- Mandates are dated (US EO 14412: 2030/2031) but most teams have no inventory
-- Existing open scanners miss post-quantum algorithms and publish no accuracy
-- Vantage reports only what it can resolve and publishes its precision/recall
 
-## Quickstart
-Early scaffold: no scanners yet. Build and run:
-```bash
+- Post-quantum migration deadlines are set (NIST IR 8547 deprecates RSA, ECDSA, ECDH and DH by 2030 and
+  disallows them by 2035), but most teams have no inventory to plan from.
+- General code scanners do not recognise post-quantum algorithms or hybrid key exchange, and rarely publish
+  how often they are wrong.
+- Vantage is built to run in CI: baselines, a PR gate, suppressions that need a reason, and machine-readable
+  output.
+
+## Install
+
+```sh
+cargo install vantage-crypto          # installs the `vantage` binary
+```
+
+Or build from source (Rust 1.88+):
+
+```sh
+git clone https://github.com/damndeepesh/vantage && cd vantage
 make build && ./target/release/vantage --help
 ```
 
-## Features (planned, see ROADMAP.md)
-- Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs
+## Quickstart
 
-## Docs
-- Architecture: ARCHITECTURE.md
-- Contributing: CONTRIBUTING.md
+```sh
+vantage scan .                         # JSON to stdout
+vantage scan . --format sarif > vantage.sarif
+vantage scan . --format cbom  > cbom.json
+vantage probe example.com ssh://git.example.com --format sarif
+```
+
+Exit codes: `0` ok, `1` error, `2` usage, `3` incomplete scan (some files skipped; see `issues`),
+`4` new findings matched `--fail-on`.
+
+## What it finds
+
+| Source | Coverage | Measured accuracy |
+| --- | --- | --- |
+| **Go** | `crypto/*`, `x/crypto` (incl. ssh), go-jose, golang-jwt, age, nkeys, nacl/box, ML-KEM / ML-DSA, TLS cipher suites and curves, whole-literal SSH/JOSE names | 0 false positives; 82.1% in-scope recall on 5 repositories it had never seen (45.1% counting known gaps) |
+| **Python** (experimental) | `cryptography`, PyCryptodome, `hashlib`, `paramiko`, PyJWT | 0 false positives; **17.5% in-scope recall** on 4 repositories, so treat it as a partial inventory |
+| **TLS** | protocol versions, key-exchange groups incl. `X25519MLKEM768`, TLS 1.2 suites and server/client cipher preference, certificate chain | tested against real rustls servers |
+| **SSH** | key-exchange, host-key and legacy cipher lists | unit and loopback tests |
+| **SMTP / IMAP** | the same as TLS, after STARTTLS | loopback tests |
+
+Method, repositories and every ruling are in [`bench/README.md`](bench/README.md); what is not covered is in
+[`docs/COVERAGE.md`](docs/COVERAGE.md).
+
+## Use it in CI
+
+```sh
+vantage scan . --baseline-write vantage-baseline.json                    # once, on main
+vantage scan . --baseline vantage-baseline.json --fail-on vulnerable     # on every PR
+```
+
+Only findings that are new since the baseline are reported, and moving or reformatting code does not make
+old findings new. Suppress with a reason (and optional expiry) in code or in `.vantage.toml`:
+
+```go
+// vantage:ignore go.rsa.GenerateKey reason="legacy HSM, ticket 42" expires=2027-03-01
+```
+
+Your own rules live in the same file (`[policy]`: `fail_on`, `min_key_bits`, `deny`). See
+[`docs/USAGE.md`](docs/USAGE.md).
+
+### GitHub Action
+
+```yaml
+permissions: {contents: read, security-events: write}
+steps:
+  - uses: actions/checkout@v7
+  - uses: damndeepesh/vantage@v0.1.0   # pin a full commit SHA in production
+    with:
+      version: v0.1.0                  # exact release tag, never "latest"
+      baseline: vantage-baseline.json
+      fail-on: vulnerable
+```
+
+It downloads that release, verifies its SHA-256 (and build attestation when `gh` is present), scans,
+uploads SARIF to code scanning and fails the job on new findings.
+
+## Probing live endpoints
+
+```sh
+vantage probe example.com ssh://git.example.com smtp://mail.example.com
+```
+
+Only probe hosts you are authorised to test. There are no ranges or port scans, at most 64 explicit targets,
+sequential connections with a pause, one deadline per connection, and no application data sent.
+`--allow-file` restricts a run to listed hosts. A probe reports what a **server supports**, not what your
+client would negotiate. Full details and limits: [`docs/USAGE.md`](docs/USAGE.md).
+
+## Use from AI agents (MCP)
+
+```sh
+claude mcp add vantage -- vantage mcp --root .
+```
+
+`vantage mcp` serves the same engine over the Model Context Protocol (stdio), so an agent gets
+deterministic findings instead of guessing from source. Scans cannot leave `--root`, results are capped,
+and the probe tool exists only with an allow-list. A ready skill is in
+[`integrations/agent-skill/SKILL.md`](integrations/agent-skill/SKILL.md).
+
+## Known limits
+
+- Python recall is low (above). Go recall is 53.3% overall on repositories it was tuned on.
+- Third-party libraries are covered only where a rule exists. Algorithm names in strings are matched only
+  when the whole literal is an exact SSH or JOSE name, at low confidence.
+- IKEv2/IPsec endpoints are not probed.
+- No built-in CNSA 2.0 profile; set your own floors in the policy file.
+- Vantage never claims code is "quantum-safe". It produces an inventory and evidence.
+
+## Documentation
+
+[Usage](docs/USAGE.md) · [Architecture](ARCHITECTURE.md) · [Coverage](docs/COVERAGE.md) ·
+[Benchmarks](bench/README.md) · [Design decisions](DESIGN_DECISIONS.md) · [Security policy](SECURITY.md) ·
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## License
-Apache-2.0 © 2026 Deepesh Gupta
+
+Apache-2.0. See [LICENSE](LICENSE).

@@ -1,0 +1,81 @@
+{
+  "repo": "syncthing",
+  "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "cmd/dev/stfinddevice/main.go",
+      "uses": []
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "uses": [
+        {
+          "line": 164,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 164,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 165,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 165,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        },
+        {
+          "line": 166,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 166,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 167,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 167,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "line": 168,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 168,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 169,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
+        },
+        {
+          "line": 169,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
+        }
+      ]
+    },
+    {
+      "file": "test/util.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

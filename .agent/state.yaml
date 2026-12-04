@@ -1,19 +1,60 @@
 updated: 2026-12-04
 milestone: MVP
-branch: main
-task: "Phase plan + PQC research validated (fact-check ok, independent review applied)"
-status: review
-plan: .agent/plans/finding-model.md
+branch: feature/python-detector
+task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, coverage fixes, hardening, Python (experimental); IKEv2 deliberately not built (D-022). In progress: Opus security review of mcp/action/python; then fix findings. Branch stack (local, unpushed): probe-certs > github-action > mcp-wrapper > fresh-recall > policy-weak > python-detector"
+status: in_progress
+plan: .agent/plans/baseline-suppressions-diff.md
 done:
-  - scaffold committed (97e97e5), name Vantage, crate vantage-crypto
-  - docs/PQC-KNOWLEDGE.md (7 research lanes + primary NIST PDFs read)
-  - docs/PLAN.md (phases 0-8)
+  - repo public at github.com/damndeepesh/vantage; PR #1 open (stack); CI fixed (toolchain input); README rewritten, docs/USAGE.md, CI adds msrv/docs/smoke/accuracy; dev branch next; cargo publish still pending (publish=false)
+  - probe TLS1.2 cipher preference (D-025); Python measured blind: 44 TP 0 FP 208 FN, in-scope recall 17.5% (bench/python); README Known limits; crate metadata added, publish still false
+  - policy file (D-023), string-literal names + age/nkeys/box rules (D-024), go_only benchmarks; 23 blind repos 315 TP 0 FP 0 FN overall 53.3% (tuned)
+  - security review (Opus) of mcp/action/python: fixed Python shadow-check DoS (per-function binding cache + test), attestation verify in install script, docs-drift pinned/permissions, actionlint via go install; MCP TOCTOU documented in SECURITY.md
+  - Python detector (src/detectors/python{,_rules}.rs, tests/python.rs, 10 unit); experimental, hand-checked on paramiko/pyjwt/certbot; IKEv2 deliberately not built (D-022)
+  - hardening: tests/robustness.rs (mutation fuzz of scanner, TLS/SSH parsers, text formats; 20k-deep nesting), SECURITY.md threat model + measured perf (19,886 files in ~21s, 107 MB)
+  - coverage fixes (D-021): hash constants, ML-DSA constants, x/crypto/ssh, go-jose/golang-jwt, /vN import-name bug; 23 blind repos 274 TP 0 FP 0 FN, overall 46.7%; labels for new rules added mechanically
+  - fresh-repo untuned recall measured on 5 new repos (age, fulcio, pebble, step-cli, nats-server): 0 FP, 82.1% in-scope, 45.1% overall; rulings by rule from labeller notes; bench/README snapshot. Next: fix the 15 misses + string/ssh gaps (step 5)
+  - policy: is_weak parameter-aware, --fail-on weak, tests/weak.rs (D-020); CNSA 2.0 still excluded
+  - MCP server `vantage mcp` (src/mcp.rs, tests/mcp.rs 8 e2e + unit), integrations/agent-skill/SKILL.md, D-019; root-confined scans, probe only with allow-list
+  - GitHub Action (action.yml, scripts/action-{install,run}.sh), release.yml, action-selftest, cargo deny/audit in CI, actions pinned to SHAs, time bumped + MSRV 1.88 (D-018); unverified on GitHub
+  - code-review (high) of probe-certs: fixed deadline starts after connect, multi-address connect, write deadlines, partial results kept on mid-run failure (failed_exchanges note), strict SMTP keyword/codes, [::1]443 rejected; PSS hash gap documented; 238 tests green
+  - security review finding fixed: cert handshake reads now deadline-bounded (DeadlineStream), regression test
+  - probe certs/STARTTLS/allow-list: src/probe/{cert,starttls,allow}.rs, tests/probe_tls.rs (rustls loopback server: versions, groups, suites, RSA/P-256/P-384/Ed25519 certs, SMTP STARTTLS, allow-list), fixtures tests/fixtures/certs (throwaway)
+  - endpoint probe (src/probe/{wire,tls,ssh,mod}.rs): hand-built ClientHello + HRR group probing, SSH KEXINIT reader, deadline-bounded reads (security review finding fixed), 19 unit + 6 e2e tests, SARIF/CBOM schema-valid; sntrup classified as PQ component
+  - baseline + diff + --fail-on (exit 4) + suppressions (inline comments via parser nodes, .vantage.toml, mandatory reason, expiry) + SARIF suppressions + JSON diff/notes; D-015; src/baseline.rs, src/suppress.rs, tests/workflow.rs
+  - fix: Go 1.26 new(expr) parse fallback (199 -> 1 corpus files); feat: crypto/x509 constants and key helpers (620 new findings, labelled mechanically); wip: src/bench/blind.rs, holdout split (cosign, dex, coredns, grpc-go, openbao, go-crypto), bench/blind/sample.json (72 files, seeds 20261204/20261205)
+  - code-review (high) of accuracy branch: 4 important fixed (unlabelled findings now scored as FP, baseline/gate refuse a partial corpus, label param names validated, RESULTS banner UNAUDITED), shadowing made scope-aware (found 4 hidden real findings), shared package_call helper, `want:` ignored inside strings, uncovered.py regex; README/DESIGN_DECISIONS state test split is not fully held out
+  - accuracy harness steps 3-7: 12 pinned repos (8 dev/4 test), 12 label files (919 findings, 81 predicted misses), `make bench-corpus` gate + baseline + RESULTS.md, docs/COVERAGE.md; fixed shadowing FP, added ML-DSA/ParseUncompressedPublicKey/elliptic.GenerateKey rules, perf regression in shadow check (D-011, D-012)
+  - accuracy harness step 2: bench/synthetic/go (44 labels, traps, vendored, tests), src/bench/{run,report}, examples/accuracy.rs, tests/accuracy.rs, make bench; harness found+fixed shadowed-import FP (D-011)
+  - accuracy harness step 1: src/bench/{want,score}.rs, label syntax `// want: rule key=value`, P/R + param correct/unknown/wrong + confidence calibration
+  - code-review (high) on cbom branch: 9 findings fixed (RSA key-exchange pke, raw mode grouping, jsonschema default-features off, names, pinned bom-ref, exposure in key, skipped files in metadata, synthetic schema test)
+  - CBOM 1.6 writer (--format cbom, D-010) + official-schema validation tests for CBOM and SARIF (D-009), make check green
+  - SARIF 2.1.0 writer (--format sarif, 5,000-result cap, notifications for skipped files; validated against official schema)
+  - Go detector core rules via tree-sitter, e2e fixture (71 unit + 5 e2e tests, D-008)
+  - walker, Detector trait, scan engine, JSON writer, `vantage scan` (48 unit + 3 e2e tests, D-007)
+  - algorithm registry + policy (30 tests, D-005, D-006)
+  - finding model + fingerprint, 10 tests (D-004)
+  - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - close research backlog items 1, 3, 5 before seeding the registry
-  - user approves finding-model plan, branch feature/finding-model
+  - Release plan (2026-12-04, awaiting owner): create remote + OK to push; squash wip; PRs with /code-review; CI + tag v0.1.0; verify Action + SARIF upload live; install path (binary/brew/cargo); README quickstart + sample report; test on 3 real repos; claude-security pass; then interviews. Owner decisions: site/, README line 25 copyright, label spot-check
+  - buyer interviews (owner), squash wip commits, decide site/, README copyright, label spot-check, Python labelled corpus
+  - Priority order (2026-12-04): 1 buyer interviews 2 GitHub Action + real SARIF upload + release pipeline 3 thin MCP/skill wrapper 4 fresh-repo recall 5 coverage gaps (JOSE, OpenPGP, x/crypto/ssh) 6 policy pack v1 7 hardening (fuzz, perf, SECURITY.md, claude-security) 8 second language 9 IKEv2; pause new probe/scanner features. Owner open: site/ fate, README copyright line 25, label spot-check
+  - Strategy check 2026-12-04 (web search, summaries only, unverified repos): LLM agent skills commoditize 'find crypto in code'; defensible = published accuracy, CI baseline/diff, evidence/policy, live TLS/SSH probe. Competitors: IBM CBOMkit/sonar-cryptography, Keylens, pqc-posture (has MCP), Trivy; funded QIZ $17M, Q.security $11.5M, QuSecure $28M. Recommendation: TLS/SSH probe + thin MCP/skill wrapper + 5-10 buyer calls before more languages; owner to choose probe vs /founder run
+
+  - DONE blind scoring clean (0 unruled/stale); numbers in bench/README, D-013. Next: cover gaps in order cipher suites, curve constants, JOSE strings/constants, type assertions; then fresh holdout repos. (old note:) blind adjudications written (bench/blind/*.json: rulings labeller_wrong / known_gap by rule, see scratchpad tools/adjudicate.py); KnownGap ruling added; next: read the --blind result, write numbers into bench/README + RESULTS + D-012, then add rules for known gaps (TLS cipher suites, tls.Curve*/elliptic.P*, JOSE) -- note holdout repos then become tuned
+  - blind labelling: scratchpad blind_out/batch0-4.json all 6 batches done and merged into bench/blind/*.json (72 files, 459 uses; batch3 tls_test.go was grepped, not fully read); scoring with --blind in progress (slow: use --release), adjudications still to write; run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012
+  - TLS cipher suites and x/crypto/ssh rules still open
+  - owner: spot-check ~10% of bench/labels (fill `spot_check`); labels were seeded from detector output so treat precision as unaudited
+  - a fresh untouched repo set for generalisation numbers (test split is not clean)
+  - coverage work, highest value first: crypto/x509 (7.6k refs), TLS cipher suites, x/crypto/ssh, elliptic curve refs; independent recall sample (random files that import crypto, hand-label every use)
+  - tree-sitter-go 0.25 cannot parse Go 1.26 new(expr): 199/9824 corpus files, scan exits 3; watch for a newer grammar
+  - "enterprise-grade order: 1 Go accuracy harness + labelled corpus; 2 baseline/suppressions/PR diff; 3 TLS/SSH probe; 4 policy pack v1; 5 real-world hardening (10+ OSS repos, fuzz, perf); 6 GitHub Action + real SARIF upload; 7 supply-chain/release (signing, audit, SECURITY); 8 second language"
+  - security-review pass on the writers before release; squash old wip commit 132a240 before PR
   - start Phase 0 buyer interviews in parallel
+  - known gaps: no precision/recall numbers, CBOM lacks certs/protocols, RSA keygen primitive unknown, no real GitHub SARIF upload or cyclonedx-cli test, no fuzz/perf runs
 blockers:
-  - CNSA 2.0 dates unreadable (nsa.gov 403 to automated fetch); policy pack excludes them until read from primary text
+  - CNSA 2.0 dates unreadable (nsa.gov refuses automated fetch); excluded from default policy pack
 notes:
+  - First scanned language is Go (D-005); implementation language is Rust
+  - No remote: all branches local, stacked from feature/finding-model; do not push
   - IR 8547 text extracts via macOS PDFKit (swift), not the zlib script
   - Do not copy code from GPL or unlicensed repos (cryptobom-forge, CryptoGuard, java-sec-code)

@@ -1,0 +1,112 @@
+{
+  "repo": "coredns",
+  "commit": "50a374222eb57c7089383d241ad15379831fd864",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "core/dnsserver/server_quic.go",
+      "uses": []
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "uses": [
+        {
+          "line": 65,
+          "algorithm": "rsa",
+          "note": "[call] type assertion *rsa.PrivateKey (unsure)"
+        },
+        {
+          "line": 68,
+          "algorithm": "ecdsa",
+          "note": "[call] type assertion *ecdsa.PrivateKey (unsure)"
+        },
+        {
+          "line": 71,
+          "algorithm": "ed25519",
+          "note": "[call] type assertion ed25519.PrivateKey (unsure)"
+        },
+        {
+          "line": 124,
+          "algorithm": "rsa",
+          "note": "[call] type switch *rsa.PrivateKey (unsure)"
+        },
+        {
+          "line": 127,
+          "algorithm": "ecdsa",
+          "note": "[call] type switch *ecdsa.PrivateKey (unsure)"
+        },
+        {
+          "line": 130,
+          "algorithm": "ed25519",
+          "note": "[call] type switch ed25519.PrivateKey (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "plugin/pkg/tls/tls.go",
+      "uses": []
+    },
+    {
+      "file": "plugin/tls/acme.go",
+      "uses": []
+    },
+    {
+      "file": "test/dynupdate_kea_test.go",
+      "uses": []
+    },
+    {
+      "file": "test/https_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 65,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 68,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 71,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 124,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 127,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 130,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    }
+  ]
+}
