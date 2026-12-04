@@ -567,6 +567,30 @@
       }
     },
     {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 41,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 42,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ssh/tailssh/hostkeys_test.go",
+      "line": 43,
+      "rule_id": "go.string.ssh.ssh-ed25519",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
       "file": "ssh/tailssh/policy_recheck_test.go",
       "line": 491,
       "rule_id": "go.ed25519.GenerateKey",
@@ -639,6 +663,43 @@
       }
     },
     {
+      "file": "tempfork/acme/jws.go",
+      "line": 234,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 238,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 240,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws.go",
+      "line": 242,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
       "file": "tempfork/acme/jws_test.go",
       "line": 134,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -666,10 +727,139 @@
     },
     {
       "file": "tempfork/acme/jws_test.go",
+      "line": 282,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 283,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 284,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 398,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 399,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/acme/jws_test.go",
       "line": 535,
       "rule_id": "go.elliptic.P521",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.ssh-rsa-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 24,
+      "rule_id": "go.string.ssh.ssh-dss-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 25,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 26,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 27,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 28,
+      "rule_id": "go.string.ssh.sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 29,
+      "rule_id": "go.string.ssh.ssh-ed25519-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 30,
+      "rule_id": "go.string.ssh.sk-ssh-ed25519-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 35,
+      "rule_id": "go.string.ssh.rsa-sha2-256-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/certs.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.rsa-sha2-512-cert-v01@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/certs_test.go",
@@ -685,6 +875,27 @@
       "line": 55,
       "rule_id": "go.rc4.NewCipher",
       "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 107,
+      "rule_id": "go.string.ssh.arcfour128",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 108,
+      "rule_id": "go.string.ssh.arcfour256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher.go",
+      "line": 114,
+      "rule_id": "go.string.ssh.arcfour",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/cipher.go",
@@ -712,6 +923,27 @@
       "rule_id": "go.crypto.SHA1",
       "verdict": "tp",
       "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour128",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 32,
+      "rule_id": "go.string.ssh.arcfour256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/common.go",
@@ -765,6 +997,107 @@
       "rule_id": "go.ssh.KeyAlgoRSASHA256",
       "verdict": "tp",
       "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.diffie-hellman-group1-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "1024"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 24,
+      "rule_id": "go.string.ssh.diffie-hellman-group14-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 25,
+      "rule_id": "go.string.ssh.diffie-hellman-group14-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "2048"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 26,
+      "rule_id": "go.string.ssh.diffie-hellman-group16-sha512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "key_bits": "4096"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 27,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 28,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 29,
+      "rule_id": "go.string.ssh.ecdh-sha2-nistp521",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 30,
+      "rule_id": "go.string.ssh.curve25519-sha256@libssh.org",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 31,
+      "rule_id": "go.string.ssh.curve25519-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "X25519"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.diffie-hellman-group-exchange-sha1",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 37,
+      "rule_id": "go.string.ssh.diffie-hellman-group-exchange-sha256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/kex.go",
@@ -855,9 +1188,105 @@
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 35,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 36,
+      "rule_id": "go.string.ssh.ssh-dss",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 37,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 38,
+      "rule_id": "go.string.ssh.sk-ecdsa-sha2-nistp256@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 39,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 40,
+      "rule_id": "go.string.ssh.ecdsa-sha2-nistp521",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 41,
+      "rule_id": "go.string.ssh.ssh-ed25519",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 42,
+      "rule_id": "go.string.ssh.sk-ssh-ed25519@openssh.com",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 47,
+      "rule_id": "go.string.ssh.rsa-sha2-256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 48,
+      "rule_id": "go.string.ssh.rsa-sha2-512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 428,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
       "line": 523,
       "rule_id": "go.rsa.VerifyPKCS1v15",
       "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 533,
+      "rule_id": "go.string.ssh.ssh-dss",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",
@@ -995,6 +1424,20 @@
       }
     },
     {
+      "file": "tempfork/sshtest/ssh/keys_test.go",
+      "line": 371,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys_test.go",
+      "line": 402,
+      "rule_id": "go.string.ssh.ssh-rsa",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
       "file": "tempfork/sshtest/ssh/mac.go",
       "line": 63,
       "rule_id": "go.sha1.New",
@@ -1005,6 +1448,13 @@
       "line": 66,
       "rule_id": "go.sha1.New",
       "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/transport.go",
+      "line": 23,
+      "rule_id": "go.string.ssh.3des-cbc",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tka/aum.go",
@@ -1302,6 +1752,20 @@
       }
     },
     {
+      "file": "types/key/machine.go",
+      "line": 110,
+      "rule_id": "go.box.Seal",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/machine.go",
+      "line": 167,
+      "rule_id": "go.box.Open",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
       "file": "types/key/node.go",
       "line": 111,
       "rule_id": "go.curve25519.ScalarBaseMult",
@@ -1309,6 +1773,20 @@
       "params": {
         "curve": "X25519"
       }
+    },
+    {
+      "file": "types/key/node.go",
+      "line": 142,
+      "rule_id": "go.box.Seal",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "types/key/node.go",
+      "line": 156,
+      "rule_id": "go.box.Open",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "types/key/tl.go",
@@ -1327,6 +1805,16 @@
       "line": 125,
       "rule_id": "go.ed25519.Sign",
       "verdict": "tp"
+    },
+    {
+      "file": "wif/wif.go",
+      "line": 206,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
     }
   ],
   "missed": [

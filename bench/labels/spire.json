@@ -109,6 +109,78 @@
       "verdict": "tp"
     },
     {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 63,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 209,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 211,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 213,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 215,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 217,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 219,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 228,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint.go",
+      "line": 233,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
       "file": "cmd/spire-server/cli/wit/mint_test.go",
       "line": 74,
       "rule_id": "go.go-jose.ES256",
@@ -117,6 +189,85 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 418,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 424,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 460,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 466,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 481,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "cmd/spire-server/cli/wit/mint_test.go",
@@ -157,6 +308,16 @@
       "line": 490,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/client/client_test.go",
+      "line": 1118,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -652,6 +813,33 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 71,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 73,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey.go",
+      "line": 75,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "pkg/agent/workloadkey/workloadkey_test.go",
@@ -1734,10 +1922,62 @@
     },
     {
       "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 38,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
       "line": 774,
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 775,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "pkg/server/api/svid/v1/service.go",
@@ -1748,16 +1988,220 @@
     },
     {
       "file": "pkg/server/api/svid/v1/service.go",
+      "line": 779,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
       "line": 782,
       "rule_id": "go.elliptic.P521",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 783,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 1091,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "pkg/server/api/svid/v1/service_test.go",
       "line": 1094,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 2768,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3140,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3146,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3152,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3152,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3158,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3158,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3164,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3170,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3176,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service_test.go",
+      "line": 3182,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -1789,6 +2233,16 @@
       "note": "added with rule; identifier verified on the line",
       "params": {
         "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 836,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
       }
     },
     {
@@ -3008,6 +3462,143 @@
       "line": 178,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler.go",
+      "line": 141,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 88,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 123,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 260,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 438,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 559,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/handler_test.go",
+      "line": 1153,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 46,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 62,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 78,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 94,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "support/oidc-discovery-provider/healthchecks_handler_test.go",
+      "line": 117,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "support/oidc-discovery-provider/main_test.go",

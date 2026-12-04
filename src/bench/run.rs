@@ -52,7 +52,7 @@ pub fn evaluate(root: &Path) -> Result<Evaluation, BenchError> {
     let report = detector::scan(
         root,
         &WalkOptions::default(),
-        &detectors::all(),
+        &detectors::go_only(),
         Registry::embedded(),
     )
     .map_err(|e| BenchError(format!("cannot scan {}: {e}", root.display())))?;

@@ -68,6 +68,12 @@ impl Detector for GoDetector {
                     None => {}
                 }
             }
+            if matches!(
+                node.kind(),
+                "interpreted_string_literal" | "raw_string_literal"
+            ) {
+                detection.findings.extend(file.string_finding(node, path));
+            }
             if node.kind() == "selector_expression" {
                 if let Some(finding) = file.finding_for(node, path, low_confidence) {
                     detection.findings.push(finding);
@@ -355,6 +361,40 @@ impl<'s> FileContext<'s> {
             confidence,
             selector,
             anchor,
+            path,
+        ))
+    }
+
+    /// An exact SSH or JOSE algorithm name as a string literal: weaker evidence than a call
+    /// (it may be a label or a log line), so always low confidence.
+    fn string_finding(&self, node: Node<'_>, path: &str) -> Option<Finding> {
+        if node
+            .parent()
+            .is_some_and(|p| p.kind().starts_with("import_spec"))
+        {
+            return None;
+        }
+        let raw = self.text(node);
+        let body = raw
+            .strip_prefix('"')
+            .and_then(|r| r.strip_suffix('"'))
+            .or_else(|| raw.strip_prefix('`').and_then(|r| r.strip_suffix('`')))?;
+        let (kind, algorithm, curve, bits) = go_rules::string_literal_algorithm(body)?;
+        let mut params = Params::unknown();
+        if let Some(c) = curve {
+            params.curve = Param::Known(c.to_string());
+        }
+        if let Some(b) = bits {
+            params.key_bits = Param::Known(b);
+        }
+        Some(self.build_finding(
+            &format!("go.string.{kind}.{body}"),
+            algorithm,
+            Usage::Other,
+            params,
+            Confidence::Low,
+            node,
+            node,
             path,
         ))
     }

@@ -2372,6 +2372,91 @@
     },
     {
       "file": "wfe2/verify_test.go",
+      "line": 234,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 259,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 266,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 275,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 282,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 298,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 319,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 325,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 343,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 349,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
       "line": 351,
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",

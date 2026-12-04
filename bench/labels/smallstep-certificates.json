@@ -5,10 +5,684 @@
   "spot_check": "",
   "findings": [
     {
+      "file": "acme/account_test.go",
+      "line": 23,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/account_test.go",
+      "line": 32,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 530,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 550,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 569,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 594,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 670,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 701,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 720,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/account_test.go",
+      "line": 760,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 20,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 22,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 24,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 92,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 115,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 178,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 202,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 227,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 273,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 320,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 369,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 418,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 467,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 524,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 571,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 631,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 690,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 745,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 747,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 803,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 858,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 971,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 983,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 995,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1007,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1019,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1031,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1044,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1082,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1119,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/eab_test.go",
+      "line": 1157,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/handler_test.go",
+      "line": 661,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/handler_test.go",
+      "line": 701,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 364,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 421,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 476,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 500,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 680,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 979,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1263,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1379,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1459,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1551,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1627,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/middleware_test.go",
+      "line": 1665,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/order_test.go",
+      "line": 568,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/order_test.go",
+      "line": 572,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/order_test.go",
+      "line": 2012,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/order_test.go",
+      "line": 2016,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/revoke_test.go",
+      "line": 148,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "acme/api/revoke_test.go",
+      "line": 152,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/revoke_test.go",
+      "line": 154,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "acme/api/revoke_test.go",
+      "line": 156,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
       "file": "acme/api/revoke_test.go",
       "line": 175,
       "rule_id": "go.ecdsa.Sign",
       "verdict": "tp"
+    },
+    {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 132,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 145,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 173,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 177,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/api/wire_integration_test.go",
+      "line": 218,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "acme/api/wire_integration_test.go",
@@ -57,6 +731,16 @@
     },
     {
       "file": "acme/challenge_test.go",
+      "line": 132,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
       "line": 146,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -93,11 +777,461 @@
     },
     {
       "file": "acme/challenge_test.go",
+      "line": 514,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 525,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 837,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 883,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1027,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1081,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1085,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1136,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1190,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1194,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1236,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1326,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1330,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1387,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1477,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1481,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1775,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1799,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1842,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1886,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 1929,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2075,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2098,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2141,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2183,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2227,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
       "line": 2338,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2563,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2601,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2640,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2684,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2729,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2773,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2817,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2844,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2884,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2925,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 2969,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3014,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3054,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3095,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3142,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3190,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3235,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3281,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3319,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
       }
     },
     {
@@ -114,6 +1248,16 @@
       "line": 3673,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 3685,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -138,6 +1282,16 @@
     },
     {
       "file": "acme/challenge_test.go",
+      "line": 3927,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
       "line": 4678,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -147,9 +1301,29 @@
     },
     {
       "file": "acme/challenge_test.go",
+      "line": 4680,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
       "line": 4813,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_test.go",
+      "line": 4815,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -177,6 +1351,1123 @@
       "line": 5277,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_tpmsimulator_test.go",
+      "line": 485,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 57,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 61,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 88,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 92,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 130,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 134,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 172,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 176,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 226,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 230,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 300,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 391,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 395,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 448,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 539,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 543,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 600,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 691,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 695,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 752,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 843,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 847,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 910,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1000,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1004,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1055,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1145,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1149,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1200,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1290,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1294,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1340,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1347,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1437,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1441,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1488,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1495,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1585,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1589,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1641,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1731,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1735,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1786,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1876,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1880,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 1931,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2021,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2025,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2076,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2166,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2170,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2221,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2223,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2313,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2317,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2368,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2458,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2462,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2514,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2604,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2608,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2712,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2716,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2743,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2747,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2792,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2796,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2830,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2837,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2886,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2890,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2939,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2993,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 2997,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3046,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3100,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3104,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3149,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3203,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3207,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3256,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3310,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3314,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3361,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3415,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3419,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3470,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3524,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3528,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3579,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3633,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3637,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3694,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3696,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3750,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3754,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3799,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3853,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 3857,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 4012,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 4016,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 4063,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/challenge_wire_test.go",
+      "line": 4067,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 68,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 226,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 328,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 399,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 423,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 447,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 493,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "acme/db/nosql/account_test.go",
+      "line": 556,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -245,6 +2536,26 @@
       "rule_id": "go.x509.ECDSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "api/api_test.go",
+      "line": 1551,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "api/api_test.go",
+      "line": 1610,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "api/ssh_test.go",
@@ -968,6 +3279,16 @@
       "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
     },
     {
+      "file": "authority/internal/sshtest/cert.go",
+      "line": 22,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "authority/provisioner/aws.go",
       "line": 63,
       "rule_id": "go.x509.SHA256WithRSA",
@@ -1026,6 +3347,16 @@
     },
     {
       "file": "authority/provisioner/azure_test.go",
+      "line": 274,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/azure_test.go",
       "line": 664,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -1047,6 +3378,26 @@
       "line": 325,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "authority/provisioner/collection_test.go",
+      "line": 148,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/gcp_test.go",
+      "line": 249,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "authority/provisioner/gcp_test.go",
@@ -1082,6 +3433,76 @@
       "verdict": "tp",
       "params": {
         "key_bits": "1024"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 57,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 73,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 88,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 104,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 154,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 258,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/k8sSA_test.go",
+      "line": 348,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
       }
     },
     {
@@ -1174,6 +3595,66 @@
       "note": "added with rule; identifier verified on the line"
     },
     {
+      "file": "authority/provisioner/sshpop_test.go",
+      "line": 123,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/sshpop_test.go",
+      "line": 472,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/sshpop_test.go",
+      "line": 483,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/sshpop_test.go",
+      "line": 497,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/sshpop_test.go",
+      "line": 511,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/utils_test.go",
+      "line": 99,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "authority/provisioner/utils_test.go",
       "line": 434,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -1186,6 +3667,56 @@
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "authority/provisioner/wire/oidc_options_test.go",
+      "line": 184,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/x5c_test.go",
+      "line": 204,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/x5c_test.go",
+      "line": 243,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/x5c_test.go",
+      "line": 284,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "authority/provisioner/x5c_test.go",
+      "line": 326,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "authority/ssh_test.go",
@@ -1369,6 +3900,116 @@
       "rule_id": "go.x509.ECDSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ca/acmeClient.go",
+      "line": 69,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 250,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 381,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 516,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 638,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 760,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 883,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 985,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 1096,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 1223,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ca/acmeClient_test.go",
+      "line": 1356,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "ca/ca_test.go",
@@ -1743,6 +4384,50 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "cas/stepcas/x5c_issuer_test.go",
+      "line": 262,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cas/stepcas/x5c_issuer_test.go",
+      "line": 263,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cas/stepcas/x5c_issuer_test.go",
+      "line": 264,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cas/stepcas/x5c_issuer_test.go",
+      "line": 265,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cas/stepcas/x5c_issuer_test.go",
+      "line": 266,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "cas/vaultcas/vaultcas.go",

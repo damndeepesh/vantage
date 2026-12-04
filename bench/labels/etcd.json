@@ -217,6 +217,133 @@
       "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
     },
     {
+      "file": "server/auth/jwt_test.go",
+      "line": 43,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 49,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 53,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 58,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 62,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 67,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 71,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 76,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 168,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 216,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 219,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 223,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 228,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 248,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 251,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "server/auth/jwt_test.go",
+      "line": 256,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "server/etcdserver/api/membership/cluster.go",
       "line": 237,
       "rule_id": "go.sha1.Sum",
@@ -227,6 +354,13 @@
       "line": 74,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "tests/common/auth_test.go",
+      "line": 926,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "tests/e2e/utils.go",

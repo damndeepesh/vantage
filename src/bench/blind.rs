@@ -253,7 +253,7 @@ pub fn evaluate(root: &Path, labels: &BlindLabels) -> Result<BlindEval, BenchErr
     let report = detector::scan(
         root,
         &WalkOptions::default(),
-        &detectors::all(),
+        &detectors::go_only(),
         Registry::embedded(),
     )
     .map_err(|e| BenchError(format!("cannot scan {}: {e}", root.display())))?;

@@ -467,14 +467,6 @@
     },
     {
       "file": "connector/oidc/oidc_test.go",
-      "line": 1234,
-      "algorithm": "rsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm names in string literals are not covered"
-    },
-    {
-      "file": "connector/oidc/oidc_test.go",
       "line": 1613,
       "algorithm": "rsa",
       "side": "labeller_only",

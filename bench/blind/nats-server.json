@@ -194,20 +194,20 @@
       "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
     },
     {
-      "file": "server/opts_test.go",
-      "line": 3106,
+      "file": "server/jetstream_test.go",
+      "line": 13116,
       "algorithm": "ed25519",
-      "side": "labeller_only",
-      "ruling": "out_of_scope",
-      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants or literals of one algorithm on one line; the labeller listed the line once"
     },
     {
-      "file": "server/opts_test.go",
-      "line": 3130,
+      "file": "server/jetstream_test.go",
+      "line": 13120,
       "algorithm": "ed25519",
-      "side": "labeller_only",
-      "ruling": "out_of_scope",
-      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants or literals of one algorithm on one line; the labeller listed the line once"
     }
   ]
 }

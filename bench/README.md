@@ -141,3 +141,13 @@ longer untuned and these numbers must not be quoted as generalisation:
 - the corpus labels for the new rules were added mechanically after checking that the line contains the
   identifier the rule matches (the import path is resolved by the detector); they are not independent labels.
 
+### Strings and third-party libraries (same day, tuned)
+
+Exact whole-literal SSH wire names (`"ssh-rsa"`, `"ecdsa-sha2-nistp256"`, `"curve25519-sha256"` ...) and JOSE
+names (`"RS256"`, `"ES256"`, `"EdDSA"`) are now findings (`go.string.ssh.*`, `go.string.jose.*`), always low
+confidence because a literal may be a label or a log line; prose, pasted key lines and anything longer than a
+name are not matched. Rules were added for `filippo.io/age`, NATS `nkeys` and `nacl/box`. Overall recall on all
+23 blind-labelled repositories is now 53.3% (315 TP, 0 FP, 0 misses, 276 known gaps). These repositories are
+tuned; the only untuned figure remains the fresh-repository snapshot above. The corpus labels for the new rules
+were added mechanically after checking that the literal or identifier is on the line.
+

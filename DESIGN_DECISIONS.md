@@ -252,3 +252,12 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   category) are per product category, not per algorithm; a code finding does not know its category, so a
   built-in profile would be a guess. The policy file lets an organisation encode its own dates instead.
 
+## D-024 String-literal algorithm names (2026-12-04)
+
+- Only whole literals that are exactly an SSH wire name or a JOSE algorithm name, with no whitespace and at
+  most 64 bytes. Reusing the probe's `classify_host_key`/`classify_kex` keeps one table, but both strip text
+  after `@`, which made a pasted `authorized_keys` line match; the guard above fixes that and a synthetic
+  case pins it. Low confidence by construction.
+- The Go accuracy benchmarks now run the Go detector only (`detectors::go_only`): a second language must not
+  appear in a Go corpus as unlabelled findings.
+

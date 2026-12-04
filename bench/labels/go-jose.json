@@ -126,6 +126,27 @@
     },
     {
       "file": "asymmetric_test.go",
+      "line": 52,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "asymmetric_test.go",
+      "line": 59,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "asymmetric_test.go",
+      "line": 64,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "asymmetric_test.go",
       "line": 202,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -850,10 +871,27 @@
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
+      "line": 192,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
       "line": 193,
       "rule_id": "go.go-jose.ES256",
       "verdict": "tp",
       "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 193,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -870,10 +908,30 @@
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
+      "line": 194,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
       "line": 195,
       "rule_id": "go.go-jose.ES512",
       "verdict": "tp",
       "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 195,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
       "params": {
         "curve": "P-521"
       }
@@ -1713,6 +1771,46 @@
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
+      "file": "jws_test.go",
+      "line": 544,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jws_test.go",
+      "line": 547,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jws_test.go",
+      "line": 562,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jws_test.go",
+      "line": 565,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
       "file": "jwt/builder_test.go",
       "line": 103,
       "rule_id": "go.go-jose.RS256",
@@ -2033,6 +2131,27 @@
     },
     {
       "file": "mldsa_test.go",
+      "line": 413,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "mldsa_test.go",
+      "line": 432,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "mldsa_test.go",
+      "line": 440,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "mldsa_test.go",
       "line": 577,
       "rule_id": "go.x509.MLDSA44",
       "verdict": "tp",
@@ -2073,6 +2192,85 @@
       "line": 445,
       "rule_id": "go.ed25519.GenerateKey",
       "verdict": "tp"
+    },
+    {
+      "file": "shared.go",
+      "line": 110,
+      "rule_id": "go.string.jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 114,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 115,
+      "rule_id": "go.string.jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 116,
+      "rule_id": "go.string.jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 117,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "shared.go",
+      "line": 118,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "shared.go",
+      "line": 119,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "shared.go",
+      "line": 120,
+      "rule_id": "go.string.jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 121,
+      "rule_id": "go.string.jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "shared.go",
+      "line": 122,
+      "rule_id": "go.string.jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "shared.go",

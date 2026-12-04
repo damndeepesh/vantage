@@ -2274,6 +2274,43 @@
       }
     },
     {
+      "file": "third_party/forked/acme/jws.go",
+      "line": 231,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
+    },
+    {
+      "file": "third_party/forked/acme/jws.go",
+      "line": 235,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws.go",
+      "line": 237,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws.go",
+      "line": 239,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
       "file": "third_party/forked/acme/jws_test.go",
       "line": 135,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -2298,6 +2335,53 @@
       "line": 272,
       "rule_id": "go.ecdsa.Verify",
       "verdict": "tp"
+    },
+    {
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 283,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 284,
+      "rule_id": "go.string.jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 285,
+      "rule_id": "go.string.jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 416,
+      "rule_id": "go.string.jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 417,
+      "rule_id": "go.string.jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; literal or identifier verified on the line"
     },
     {
       "file": "third_party/forked/acme/jws_test.go",

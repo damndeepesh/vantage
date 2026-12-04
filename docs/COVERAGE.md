@@ -32,6 +32,8 @@ work, ahead of a second language.
   `mldsa.MLDSA*()`, x/crypto/ssh algorithm constants, go-jose/golang-jwt constants.
 - An unaliased import of a `/vN` path bound `v5` instead of the package name; fixed.
 
+- Whole-literal SSH and JOSE algorithm names (low confidence); age, nkeys and nacl/box calls.
+
 ## Known limitations
 
 - **Go 1.26 `new(expr)`** (for example `new(10)`) is not parsed by tree-sitter-go 0.25, the

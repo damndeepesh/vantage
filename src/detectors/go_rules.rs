@@ -82,6 +82,9 @@ const MLDSA: &str = "crypto/mldsa";
 const ELLIPTIC: &str = "crypto/elliptic";
 const X509: &str = "crypto/x509";
 const CRYPTO: &str = "crypto";
+const AGE: &str = "filippo.io/age";
+const NKEYS: &str = "github.com/nats-io/nkeys";
+const NACL_BOX: &str = "golang.org/x/crypto/nacl/box";
 /// Canonical name for go-jose in every major version and import path.
 const JOSE: &str = "go-jose";
 /// Canonical name for golang-jwt in every major version and import path.
@@ -644,6 +647,112 @@ static RULES: &[Rule] = &[
         U::Signature,
         P::None,
     ),
+    // third-party libraries seen in real code: age, NATS nkeys, NaCl box (Curve25519)
+    rule(
+        AGE,
+        "GenerateX25519Identity",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        AGE,
+        "ParseX25519Identity",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        AGE,
+        "ParseX25519Recipient",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        AGE,
+        "GenerateHybridIdentity",
+        Hybrid("mlkem768-x25519"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        AGE,
+        "ParseHybridIdentity",
+        Hybrid("mlkem768-x25519"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        AGE,
+        "ParseHybridRecipient",
+        Hybrid("mlkem768-x25519"),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        NKEYS,
+        "CreateOperator",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        NKEYS,
+        "CreateAccount",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        NKEYS,
+        "CreateUser",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        NKEYS,
+        "CreatePair",
+        Plain(Algorithm::Ed25519),
+        U::KeyGeneration,
+        P::None,
+    ),
+    rule(
+        NACL_BOX,
+        "GenerateKey",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        NACL_BOX,
+        "Seal",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        NACL_BOX,
+        "Open",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        NACL_BOX,
+        "SealAnonymous",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        NACL_BOX,
+        "OpenAnonymous",
+        Plain(Algorithm::X25519),
+        U::KeyExchange,
+        P::None,
+    ),
     // crypto.Hash constants that select a broken hash (SHA-2 and SHA-3 are out of scope)
     rule(CRYPTO, "MD5", Plain(Algorithm::Md5), U::Hash, P::None),
     rule(CRYPTO, "SHA1", Plain(Algorithm::Sha1), U::Hash, P::None),
@@ -1137,6 +1246,51 @@ pub fn elliptic_curve_name(function: &str) -> Option<&'static str> {
         "P384" => Some("P-384"),
         "P521" => Some("P-521"),
         _ => None,
+    }
+}
+
+/// An exact SSH wire name or JOSE algorithm name used as a string literal. Only whole-literal
+/// matches count, so prose and longer strings are never findings.
+pub fn string_literal_algorithm(
+    text: &str,
+) -> Option<(&'static str, Algorithm, Option<&'static str>, Option<u32>)> {
+    // A name, not a sentence or a pasted key: no whitespace and a sane length.
+    if text.is_empty() || text.len() > 64 || text.contains(char::is_whitespace) {
+        return None;
+    }
+    if let Some((a, p)) = crate::probe::ssh::classify_host_key(text) {
+        return Some(("ssh", a, curve_of(&p), None));
+    }
+    if let Some((a, p)) = crate::probe::ssh::classify_kex(text) {
+        let bits = match p.key_bits {
+            crate::finding::Param::Known(b) => Some(b),
+            crate::finding::Param::Unknown => None,
+        };
+        return Some(("ssh", a, curve_of(&p), bits));
+    }
+    if text.starts_with("3des") && text.contains('-') {
+        return Some(("ssh", Algorithm::TripleDes, None, None));
+    }
+    if text.starts_with("arcfour") {
+        return Some(("ssh", Algorithm::Rc4, None, None));
+    }
+    let (a, curve) = match text {
+        "RS256" | "RS384" | "RS512" | "PS256" | "PS384" | "PS512" => (Algorithm::Rsa, None),
+        "ES256" => (Algorithm::Ecdsa, Some("P-256")),
+        "ES384" => (Algorithm::Ecdsa, Some("P-384")),
+        "ES512" => (Algorithm::Ecdsa, Some("P-521")),
+        "EdDSA" => (Algorithm::Ed25519, None),
+        _ => return None,
+    };
+    Some(("jose", a, curve, None))
+}
+
+fn curve_of(p: &crate::finding::Params) -> Option<&'static str> {
+    match &p.curve {
+        crate::finding::Param::Known(c) => ["P-256", "P-384", "P-521", "X25519"]
+            .into_iter()
+            .find(|k| k == c),
+        crate::finding::Param::Unknown => None,
     }
 }
 

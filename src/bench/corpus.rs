@@ -183,7 +183,7 @@ pub fn evaluate(root: &Path, labels: &Labels) -> Result<RepoEval, BenchError> {
     let report = detector::scan(
         root,
         &WalkOptions::default(),
-        &detectors::all(),
+        &detectors::go_only(),
         Registry::embedded(),
     )
     .map_err(|e| BenchError(format!("cannot scan {}: {e}", root.display())))?;
@@ -253,7 +253,7 @@ pub fn worksheet(root: &Path, repo: &Repo) -> Result<Labels, BenchError> {
     let report = detector::scan(
         root,
         &WalkOptions::default(),
-        &detectors::all(),
+        &detectors::go_only(),
         Registry::embedded(),
     )
     .map_err(|e| BenchError(format!("cannot scan {}: {e}", root.display())))?;

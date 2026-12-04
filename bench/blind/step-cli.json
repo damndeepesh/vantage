@@ -395,14 +395,6 @@
     },
     {
       "file": "internal/sshutil/sshutil_test.go",
-      "line": 71,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "internal/sshutil/sshutil_test.go",
       "line": 76,
       "algorithm": "ecdsa",
       "side": "labeller_only",
@@ -419,14 +411,6 @@
     },
     {
       "file": "internal/sshutil/sshutil_test.go",
-      "line": 89,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "internal/sshutil/sshutil_test.go",
       "line": 94,
       "algorithm": "ecdsa",
       "side": "labeller_only",
@@ -440,14 +424,6 @@
       "side": "labeller_only",
       "ruling": "known_gap",
       "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "internal/sshutil/sshutil_test.go",
-      "line": 107,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
     },
     {
       "file": "internal/sshutil/sshutil_test.go",
