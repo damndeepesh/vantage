@@ -133,8 +133,10 @@ pub fn compare(file: &str, findings: &[(u32, String)], uses: &[Use]) -> (u32, Ve
     let mut free: Vec<bool> = vec![true; findings.len()];
     let mut agreed = 0;
     let mut out = Vec::new();
+    // A use is a (line, algorithm) pair: a call and a string literal on one line are one use.
     let mut ordered: Vec<&Use> = uses.iter().collect();
-    ordered.sort_by_key(|u| u.line);
+    ordered.sort_by(|a, b| (a.line, &a.algorithm).cmp(&(b.line, &b.algorithm)));
+    ordered.dedup_by(|a, b| a.line == b.line && a.algorithm == b.algorithm);
     for u in ordered {
         let best = findings
             .iter()
@@ -316,6 +318,12 @@ mod tests {
             left.iter()
                 .any(|d| d.side == Side::DetectorOnly && d.algorithm == "ecdsa")
         );
+    }
+
+    #[test]
+    fn the_same_line_and_algorithm_listed_twice_is_one_use() {
+        let (agreed, left) = compare("a.go", &[f(5, "rsa")], &[u(5, "rsa"), u(5, "rsa")]);
+        assert_eq!((agreed, left.len()), (1, 0));
     }
 
     #[test]
