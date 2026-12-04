@@ -296,5 +296,302 @@
       "uses": []
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 35,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 35,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 40,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 40,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 41,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 44,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 44,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 79,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 83,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 85,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 93,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 107,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 114,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 117,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 161,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 161,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 165,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 165,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 171,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 171,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 172,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 172,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 177,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 177,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 178,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 178,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 183,
+      "algorithm": "3des",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 183,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 187,
+      "algorithm": "3des",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 187,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 199,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "cmd/dex/serve_test.go",
+      "line": 199,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "connector/oidc/oidc_test.go",
+      "line": 1226,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "connector/oidc/oidc_test.go",
+      "line": 1234,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "connector/oidc/oidc_test.go",
+      "line": 1319,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "connector/oidc/oidc_test.go",
+      "line": 1613,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "storage/conformance/conformance.go",
+      "line": 101,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    }
+  ]
 }

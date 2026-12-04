@@ -523,5 +523,662 @@
       "uses": []
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "asymmetric.go",
+      "line": 76,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 97,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 118,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 140,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 161,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 200,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 202,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 203,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 220,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 254,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 257,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 268,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 270,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 272,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 288,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 294,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 314,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 316,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 318,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 333,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 334,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 343,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 348,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 359,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 361,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 363,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 400,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 448,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 455,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 458,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 460,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 462,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 483,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 487,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 499,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 515,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 518,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 521,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 572,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 575,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 578,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 581,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 584,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "asymmetric.go",
+      "line": 587,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "jwk.go",
+      "line": 131,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 162,
+      "algorithm": "sha1",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 163,
+      "algorithm": "sha1",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 243,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 257,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 280,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 296,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 343,
+      "algorithm": "sha1",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 371,
+      "algorithm": "sha1",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 416,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 417,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 418,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 446,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 452,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "jwk.go",
+      "line": 477,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 498,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 516,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 556,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 605,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 606,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 614,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 622,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 623,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 624,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 625,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 626,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 627,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 681,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 710,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "jwk.go",
+      "line": 783,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "jwk.go",
+      "line": 788,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "jwk.go",
+      "line": 829,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 830,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 831,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 832,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 833,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "jwk.go",
+      "line": 834,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "jwk.go",
+      "line": 1056,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    }
+  ]
 }

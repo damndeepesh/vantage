@@ -59,5 +59,54 @@
       "uses": []
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 65,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 68,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 71,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 124,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 127,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "plugin/dnssec/dnskey.go",
+      "line": 130,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    }
+  ]
 }

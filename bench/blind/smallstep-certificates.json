@@ -112,5 +112,78 @@
       ]
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "authority/tls_test.go",
+      "line": 86,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 114,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 132,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1482,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1482,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1483,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1483,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1514,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "authority/tls_test.go",
+      "line": 1935,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    }
+  ]
 }

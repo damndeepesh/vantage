@@ -77,5 +77,102 @@
       "uses": []
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 164,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 164,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 165,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 165,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 166,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 166,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 167,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 167,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 168,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 168,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 169,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "lib/relay/client/methods.go",
+      "line": 169,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    }
+  ]
 }

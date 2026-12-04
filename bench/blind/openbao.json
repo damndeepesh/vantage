@@ -137,5 +137,142 @@
       ]
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "internal/builtin/logical/pki/path_resign_crls_test.go",
+      "line": 35,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1020,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1020,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1021,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1021,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1022,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/core.go",
+      "line": 1022,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 2660,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3154,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3155,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3156,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3157,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3158,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3159,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/identity/store_oidc_provider.go",
+      "line": 3164,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
+    },
+    {
+      "file": "internal/vault/testing.go",
+      "line": 1387,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    },
+    {
+      "file": "internal/vault/testing.go",
+      "line": 1441,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm names in string literals are not covered"
+    }
+  ]
 }

@@ -224,5 +224,166 @@
       ]
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 185,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 185,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 186,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 186,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 187,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 187,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 188,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 188,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 377,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 377,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 378,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 378,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 379,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 379,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 380,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 380,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 1191,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 1193,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 882,
+      "algorithm": "ecdh",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "a real use the labeller missed or counted once (several constants on one line, or a second use on the next line)"
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "line": 906,
+      "algorithm": "x25519",
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "a real use the labeller missed or counted once (several constants on one line, or a second use on the next line)"
+    }
+  ]
 }

@@ -294,6 +294,7 @@ fn blind_run(names: &[&str]) -> Result<u8, BenchError> {
     let manifest = Manifest::load(&Path::new(BENCH).join("corpus.json"))?;
     let mut total = vantage::bench::score::Counts::default();
     let mut code = 0u8;
+    let mut gaps = 0u32;
     let selected: Vec<&Repo> = if names.is_empty() {
         manifest.repos.iter().collect()
     } else {
@@ -337,6 +338,7 @@ fn blind_run(names: &[&str]) -> Result<u8, BenchError> {
         for a in &e.stale {
             println!("  STALE ruling {}:{} {}", a.file, a.line, a.algorithm);
         }
+        gaps += e.known_gaps;
         total.tp += c.tp;
         total.fp += c.fp;
         total.fn_ += c.fn_;
@@ -344,11 +346,17 @@ fn blind_run(names: &[&str]) -> Result<u8, BenchError> {
             code = code.max(3);
         }
     }
+    let tp = f64::from(total.tp);
     println!(
-        "TOTAL TP {} FP {} FN {}  precision {:?} recall {:?}",
+        "OVERALL recall incl. known gaps {:.1}% (the in-scope figure below excludes them)",
+        100.0 * tp / (tp + f64::from(total.fn_) + f64::from(gaps))
+    );
+    println!(
+        "TOTAL TP {} FP {} FN {} KNOWN-GAP {}  precision {:?} in-scope recall {:?}",
         total.tp,
         total.fp,
         total.fn_,
+        gaps,
         total.precision().map(|p| (p * 1000.0).round() / 10.0),
         total.recall().map(|p| (p * 1000.0).round() / 10.0)
     );

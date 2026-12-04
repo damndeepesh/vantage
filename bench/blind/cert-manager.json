@@ -54,5 +54,22 @@
       ]
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "pkg/issuer/acme/dns/rfc2136/tsig.go",
+      "line": 57,
+      "algorithm": "sha1",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    },
+    {
+      "file": "pkg/issuer/acme/dns/rfc2136/tsig.go",
+      "line": 67,
+      "algorithm": "md5",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
+    }
+  ]
 }

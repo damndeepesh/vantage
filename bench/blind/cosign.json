@@ -46,5 +46,22 @@
       "uses": []
     }
   ],
-  "adjudications": []
+  "adjudications": [
+    {
+      "file": "cmd/cosign/cli/signcommon/common_test.go",
+      "line": 58,
+      "algorithm": "ecdsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "not a use of the algorithm: a helper function name or a call that names no algorithm"
+    },
+    {
+      "file": "pkg/cosign/git/github/github.go",
+      "line": 187,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "call, function value, alias or type reference outside the rule table"
+    }
+  ]
 }

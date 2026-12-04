@@ -62,6 +62,9 @@ pub enum Ruling {
     LabellerWrong,
     /// Real code but outside the declared scope; dropped from both sides.
     OutOfScope,
+    /// A real use the detector is documented not to cover yet (roadmap). Labeller-only
+    /// side only. Counted as a miss in overall recall, not in in-scope recall.
+    KnownGap,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -238,6 +241,8 @@ pub struct BlindEval {
     pub files: usize,
     /// Counts after adjudication.
     pub counts: Counts,
+    /// Real uses in documented, not yet covered areas (see `Ruling::KnownGap`).
+    pub known_gaps: u32,
     /// Disagreements nobody has ruled on yet; the run must not be trusted until empty.
     pub unadjudicated: Vec<Disagreement>,
     /// Adjudications that no longer match any disagreement (stale).
@@ -254,6 +259,7 @@ pub fn evaluate(root: &Path, labels: &BlindLabels) -> Result<BlindEval, BenchErr
     .map_err(|e| BenchError(format!("cannot scan {}: {e}", root.display())))?;
 
     let mut counts = Counts::default();
+    let mut known_gaps = 0;
     let mut unadjudicated = Vec::new();
     let mut used: BTreeSet<usize> = BTreeSet::new();
     for lf in &labels.files {
@@ -279,6 +285,13 @@ pub fn evaluate(root: &Path, labels: &BlindLabels) -> Result<BlindEval, BenchErr
             used.insert(idx);
             match (d.side, a.ruling) {
                 (_, Ruling::OutOfScope) => {}
+                (Side::LabellerOnly, Ruling::KnownGap) => known_gaps += 1,
+                (Side::DetectorOnly, Ruling::KnownGap) => {
+                    return Err(BenchError(format!(
+                        "{}:{}: `known_gap` applies to labeller-only disagreements",
+                        d.file, d.line
+                    )));
+                }
                 (Side::LabellerOnly, Ruling::DetectorWrong) => counts.fn_ += 1,
                 (Side::LabellerOnly, Ruling::LabellerWrong) => {}
                 (Side::DetectorOnly, Ruling::DetectorWrong) => counts.fp += 1,
@@ -296,6 +309,7 @@ pub fn evaluate(root: &Path, labels: &BlindLabels) -> Result<BlindEval, BenchErr
     Ok(BlindEval {
         files: labels.files.len(),
         counts,
+        known_gaps,
         unadjudicated,
         stale,
     })
