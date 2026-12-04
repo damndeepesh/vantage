@@ -135,6 +135,47 @@ fn a_real_server_is_understood_by_the_hand_built_hellos() {
 }
 
 #[test]
+fn cipher_preference_is_measured_against_a_real_server() {
+    for (ignore_client_order, expect_server) in [(false, false), (true, true)] {
+        let certs = CertificateDer::pem_file_iter(fixture("rsa2048.crt"))
+            .unwrap()
+            .collect::<Result<Vec<_>, _>>()
+            .unwrap();
+        let mut cfg = ServerConfig::builder_with_provider(Arc::new({
+            #[allow(deprecated)]
+            let p = rustls::crypto::ring::default_provider();
+            p
+        }))
+        .with_safe_default_protocol_versions()
+        .unwrap()
+        .with_no_client_auth()
+        .with_single_cert(
+            certs,
+            PrivateKeyDer::from_pem_file(fixture("rsa2048.key")).unwrap(),
+        )
+        .unwrap();
+        cfg.ignore_client_order = ignore_client_order;
+        let port = serve(Arc::new(cfg), false);
+        let t = TcpTransport::new(
+            Target {
+                host: "127.0.0.1".into(),
+                port,
+            },
+            Duration::from_secs(3),
+            Duration::ZERO,
+        );
+        let r = tls::probe(&t, None).unwrap();
+        match (r.suite_preference, expect_server) {
+            (Some(tls::SuitePreference::Server(top)), true) => {
+                assert!(r.suites.iter().any(|s| s.id == top.id));
+            }
+            (Some(tls::SuitePreference::Client), false) => {}
+            (got, _) => panic!("ignore_client_order={ignore_client_order}: got {got:?}"),
+        }
+    }
+}
+
+#[test]
 fn certificates_are_read_for_rsa_p256_p384_and_ed25519() {
     let mut cases: Vec<(&str, Arc<ServerConfig>, &str, &str)> = vec![
         (

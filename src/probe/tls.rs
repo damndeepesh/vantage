@@ -185,9 +185,20 @@ pub struct TlsResult {
     pub versions: Vec<&'static str>,
     pub groups: Vec<&'static Group>,
     pub suites: Vec<&'static Suite>,
+    /// Whose cipher-suite order wins for TLS 1.2, when at least two suites are accepted.
+    pub suite_preference: Option<SuitePreference>,
     /// Connections that failed after the first one answered (rate limits, resets). Each is
     /// treated as "not offered", so a non-zero count means the result may be incomplete.
     pub failed_exchanges: usize,
+}
+
+/// Who decides between two acceptable TLS 1.2 suites.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SuitePreference {
+    /// The server picks its own favourite whatever order the client lists; this is it.
+    Server(&'static Suite),
+    /// The server takes the client's first acceptable suite.
+    Client,
 }
 
 fn reply(t: &dyn Transport, hello: &Hello<'_>) -> Result<Reply, ProbeError> {
@@ -285,8 +296,48 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
             }
         }
     }
+    if result.suites.len() >= 2 {
+        result.suite_preference = suite_preference(t, server_name, &result.suites, &failed);
+    }
     result.failed_exchanges = failed.get();
     Ok(result)
+}
+
+/// Offer the accepted suites in two opposite orders. The same answer both times means the
+/// server chooses; answers that follow the client's order mean the client does.
+fn suite_preference(
+    t: &dyn Transport,
+    server_name: Option<&str>,
+    accepted: &[&'static Suite],
+    failed: &std::cell::Cell<usize>,
+) -> Option<SuitePreference> {
+    let forward: Vec<u16> = accepted.iter().map(|s| s.id).collect();
+    let backward: Vec<u16> = forward.iter().rev().copied().collect();
+    let pick = |order: &[u16]| match later(
+        t,
+        &Hello {
+            server_name,
+            client_version: TLS_1_2,
+            suites: order,
+            groups: &COMMON_GROUPS,
+            versions: None,
+        },
+        failed,
+    ) {
+        Reply::Hello(h) if h.version == TLS_1_2 => Some(h.cipher_suite),
+        _ => None,
+    };
+    let (a, b) = (pick(&forward)?, pick(&backward)?);
+    if a == b {
+        accepted
+            .iter()
+            .find(|s| s.id == a)
+            .map(|s| SuitePreference::Server(s))
+    } else if a == forward[0] && b == backward[0] {
+        Some(SuitePreference::Client)
+    } else {
+        None // inconsistent answers: say nothing rather than guess
+    }
 }
 
 fn finding(
@@ -404,6 +455,57 @@ mod tests {
                 None => Ok(alert(40)),
             }
         }
+    }
+
+    /// Prefers its own order (like `SSLHonorCipherOrder on`): the first of `order` the client offers.
+    struct ServerOrder {
+        order: &'static [u16],
+    }
+
+    impl Transport for ServerOrder {
+        fn exchange(&self, hello: &[u8]) -> Result<Vec<u8>, ProbeError> {
+            let o = read_client_hello(hello);
+            if o.versions.contains(&TLS_1_3) || o.client_version != TLS_1_2 {
+                return Ok(alert(70));
+            }
+            match self.order.iter().find(|s| o.suites.contains(s)) {
+                Some(s) => Ok(server_hello(TLS_1_2, *s, None, false)),
+                None => Ok(alert(40)),
+            }
+        }
+    }
+
+    #[test]
+    fn server_and_client_cipher_preference_are_told_apart() {
+        let server = ServerOrder {
+            order: &[0xC030, 0xC02F],
+        };
+        let r = probe(&server, None).unwrap();
+        assert!(
+            matches!(r.suite_preference, Some(SuitePreference::Server(s)) if s.id == 0xC030),
+            "{:?}",
+            r.suite_preference
+        );
+
+        let client = Fake {
+            groups: &[],
+            suites: &[0xC02F, 0xC030],
+            tls13: false,
+            legacy: &[TLS_1_2],
+        };
+        assert_eq!(
+            probe(&client, None).unwrap().suite_preference,
+            Some(SuitePreference::Client)
+        );
+
+        // One suite: there is nothing to prefer between.
+        let one = Fake {
+            groups: &[],
+            suites: &[0xC02F],
+            tls13: false,
+            legacy: &[TLS_1_2],
+        };
+        assert_eq!(probe(&one, None).unwrap().suite_preference, None);
     }
 
     #[test]

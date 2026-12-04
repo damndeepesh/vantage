@@ -127,7 +127,9 @@ hosts a run may touch (`host`, `host:port`, `*.domain`, `#` comments); any other
 run before a connection is made.
 
 Limits, stated plainly:
-- A server lists what it supports, not what a particular client would negotiate.
+- A server lists what it supports, not what a particular client would negotiate. For TLS 1.2 the probe
+  does measure whether the server or the client decides between acceptable suites (stderr note, and the
+  server's first choice); it does not do this for TLS 1.3 groups or SSH.
 - The certificate is read with a client that offers classical key-exchange groups only. A server
   that accepts only post-quantum key exchange yields no certificate; the run says so in `notes`.
   Servers that require a client certificate, and endpoints that speak only TLS 1.0 or 1.1, are

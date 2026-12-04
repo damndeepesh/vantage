@@ -261,3 +261,10 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - The Go accuracy benchmarks now run the Go detector only (`detectors::go_only`): a second language must not
   appear in a Go corpus as unlabelled findings.
 
+## D-025 TLS 1.2 cipher preference (2026-12-04)
+
+- With two or more accepted TLS 1.2 suites, the probe offers them in forward and reverse order: the same
+  pick twice means the server chooses (and that pick is its top); picks that follow the client's order
+  mean the client does; anything else says nothing. Two extra connections per target. Verified against a
+  real rustls server both ways (`ignore_client_order`). Reported as a note, not a finding.
+

@@ -93,6 +93,16 @@ pub fn probe_all(
                     Ok(r) => {
                         report.files_scanned += 1;
                         report.findings.extend(tls::findings(&path, &symbol, &r));
+                        match r.suite_preference {
+                            Some(tls::SuitePreference::Server(top)) => report.notes.push(format!(
+                                "{path}: the server chooses its own TLS 1.2 cipher order; its first choice is {}",
+                                top.name
+                            )),
+                            Some(tls::SuitePreference::Client) => report.notes.push(format!(
+                                "{path}: the server follows the client's TLS 1.2 cipher order, so a weak suite it still accepts can be negotiated"
+                            )),
+                            None => {}
+                        }
                         if r.failed_exchanges > 0 {
                             report.notes.push(format!(
                                 "{path}: {} probe connection(s) failed after the first answered \

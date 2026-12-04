@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `probe`: TLS 1.2 cipher-order preference (server or client decides)
 - Go: exact SSH and JOSE algorithm names as string literals (low confidence); age, nkeys, nacl/box rules
 - `[policy]` in `.vantage.toml`: default gate, key-size floor and denied algorithms
 - Python detector (experimental): cryptography, PyCryptodome, hashlib, paramiko, PyJWT
