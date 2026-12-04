@@ -1,7 +1,7 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/blind-benchmark
-task: "Blind benchmark adjudicated: 104 agreed TP, 0 FP, 0 in-scope FN, 323 known gaps => overall recall incl. gaps 24.4% (honest headline). Fixing stale-ruling bookkeeping; next write numbers into bench/README + RESULTS + D-012, then cover known gaps"
+task: "Blind benchmark done; cipher-suite rules added: 152 agreed TP, 0 FP, overall recall 35.4% (277 known gaps). Next: curve constants, JOSE strings, type assertions, re-measure on fresh repos; then baseline/suppressions/Action, TLS probe"
 status: in_progress
 plan: null
 done:
