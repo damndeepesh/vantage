@@ -1,6 +1,6 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/blind-benchmark
+branch: feature/baseline-diff
 task: "Baseline/diff/--fail-on/suppressions built and tested (D-015, 12 e2e tests, make check green) on feature/baseline-diff. Next: GitHub Action + real SARIF upload test, TLS probe, fresh-repo recall measure, second language"
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
