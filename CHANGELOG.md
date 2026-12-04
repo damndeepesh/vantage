@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Scan key and certificate files: PEM/DER certificates, requests, public and private keys, DH parameters, SSH keys
 - Release notes for v0.1.0 in docs/releases/
 - Published to crates.io as `vantage-crypto` (binary `vantage`)
 - CI: MSRV, rustdoc, release-binary smoke test and a nightly real-repo accuracy gate; `dev` branch
@@ -36,5 +37,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Finding model: `Param<T>` (known or unknown), algorithm family, usage, confidence, location, stable fingerprint, deterministic sort
 
 ### Fixed
+- Scans no longer depend on the machine's global git ignore
 - Test fixtures: the throwaway TLS test keys were missing from git (global ignore), failing CI
 - Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use

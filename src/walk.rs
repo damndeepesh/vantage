@@ -82,6 +82,8 @@ pub fn walk(root: &Path, options: &WalkOptions) -> Result<Walked, WalkError> {
     let walker = WalkBuilder::new(root)
         .hidden(false)
         .require_git(false)
+        // A scan must not depend on the scanner machine's global git ignore (a CI box has none).
+        .git_global(false)
         .sort_by_file_path(|a, b| a.cmp(b))
         .filter_entry(|entry| entry.file_name() != ".git")
         .build();

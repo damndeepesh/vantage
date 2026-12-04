@@ -35,6 +35,8 @@ impl std::error::Error for DetectError {}
 pub struct Detection {
     pub findings: Vec<Finding>,
     pub warnings: Vec<String>,
+    /// Worth saying but not a failure (an encrypted key whose algorithm cannot be read).
+    pub notes: Vec<String>,
     /// `vantage:ignore` comments found in the file.
     pub directives: Vec<Directive>,
 }
@@ -46,6 +48,11 @@ pub trait Detector {
     fn handles(&self, path: &str) -> bool;
     /// Find cryptographic uses in `source`.
     fn detect(&self, path: &str, source: &str) -> Result<Detection, DetectError>;
+    /// Find cryptographic uses in a file that is not valid UTF-8 (a DER certificate, say).
+    /// `None` means this detector cannot read binary files; the engine then reports the file.
+    fn detect_bytes(&self, _path: &str, _bytes: &[u8]) -> Option<Result<Detection, DetectError>> {
+        None
+    }
 }
 
 /// A file that could not be fully scanned. Never silent: it makes the scan
@@ -111,17 +118,8 @@ pub fn scan(
         if interested.is_empty() {
             continue;
         }
-        let source = match fs::read(&file.absolute) {
-            Ok(bytes) => match String::from_utf8(bytes) {
-                Ok(text) => text,
-                Err(_) => {
-                    report.issues.push(ScanIssue {
-                        path: file.relative.clone(),
-                        message: "skipped: not valid UTF-8".into(),
-                    });
-                    continue;
-                }
-            },
+        let bytes = match fs::read(&file.absolute) {
+            Ok(bytes) => bytes,
             Err(err) => {
                 report.issues.push(ScanIssue {
                     path: file.relative.clone(),
@@ -130,11 +128,23 @@ pub fn scan(
                 continue;
             }
         };
-        report.files_scanned += 1;
+        let text = std::str::from_utf8(&bytes).ok();
+        let mut unreadable = false;
         for detector in interested {
-            match detector.detect(&file.relative, &source) {
+            let result = match text {
+                Some(source) => detector.detect(&file.relative, source),
+                None => match detector.detect_bytes(&file.relative, &bytes) {
+                    Some(result) => result,
+                    None => {
+                        unreadable = true;
+                        continue;
+                    }
+                },
+            };
+            match result {
                 Ok(detection) => {
                     report.findings.extend(detection.findings);
+                    report.notes.extend(detection.notes);
                     report.directives.extend(
                         detection
                             .directives
@@ -153,6 +163,14 @@ pub fn scan(
                     message: format!("{} detector failed: {err}", detector.id()),
                 }),
             }
+        }
+        if !unreadable {
+            report.files_scanned += 1;
+        } else {
+            report.issues.push(ScanIssue {
+                path: file.relative.clone(),
+                message: "skipped: not valid UTF-8".into(),
+            });
         }
     }
 
