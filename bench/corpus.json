@@ -127,6 +127,41 @@
       "commit": "7537b30ff8aaf643512ce8bb78f5f92c44ffa6b4",
       "license": "BSD-3-Clause",
       "split": "holdout"
+    },
+    {
+      "name": "age",
+      "url": "https://github.com/FiloSottile/age",
+      "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+      "license": "BSD-3-Clause",
+      "split": "holdout"
+    },
+    {
+      "name": "fulcio",
+      "url": "https://github.com/sigstore/fulcio",
+      "commit": "47982a1e6b46cdc9161e07d2d740a146d13397ff",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "name": "pebble",
+      "url": "https://github.com/letsencrypt/pebble",
+      "commit": "e06fce8a9af1e101bbad86ee22601bdac30377e5",
+      "license": "MPL-2.0",
+      "split": "holdout"
+    },
+    {
+      "name": "step-cli",
+      "url": "https://github.com/smallstep/cli",
+      "commit": "84b44730f53914a29d0fa3c79544eaef6ed5c7f6",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "name": "nats-server",
+      "url": "https://github.com/nats-io/nats-server",
+      "commit": "6fd14f6d0dba7311024da98dcaf50787f46cdd67",
+      "license": "Apache-2.0",
+      "split": "holdout"
     }
   ]
 }

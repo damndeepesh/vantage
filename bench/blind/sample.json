@@ -1,7 +1,8 @@
 {
   "seeds": {
     "holdout": 20261204,
-    "existing": 20261205
+    "existing": 20261205,
+    "fresh": 20261210
   },
   "repos": [
     {
@@ -201,6 +202,95 @@
       ],
       "frame_size": 138,
       "repo": "cert-manager"
+    },
+    {
+      "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+      "files": [
+        "age.go",
+        "agessh/agessh.go",
+        "armor/armor_test.go",
+        "cmd/age/parse.go",
+        "cmd/age/pqc.go",
+        "internal/stream/stream_test.go",
+        "primitives.go",
+        "recipients_test.go",
+        "tag/internal/tagtest/tagtest.go",
+        "tag/tag.go",
+        "tag/tag_test.go",
+        "x25519.go"
+      ],
+      "repo": "age"
+    },
+    {
+      "commit": "47982a1e6b46cdc9161e07d2d740a146d13397ff",
+      "files": [
+        "pkg/ca/baseca/baseca.go",
+        "pkg/ca/common.go",
+        "pkg/ca/ephemeralca/ephemeral_test.go",
+        "pkg/ca/fileca/fileca_test.go",
+        "pkg/certificate/extensions.go",
+        "pkg/certmaker/template.go",
+        "pkg/identity/ciprovider/principal.go",
+        "pkg/identity/kubernetes/principal.go",
+        "pkg/identity/spiffe/principal.go",
+        "pkg/identity/spiffe/principal_test.go",
+        "pkg/identity/uri/principal_test.go",
+        "pkg/test/cert_utils.go"
+      ],
+      "repo": "fulcio"
+    },
+    {
+      "commit": "e06fce8a9af1e101bbad86ee22601bdac30377e5",
+      "files": [
+        "ca/ca.go",
+        "ca/ca_mldsa.go",
+        "ca/ca_test.go",
+        "core/types.go",
+        "db/memorystore.go",
+        "va/va.go",
+        "wfe/jose.go",
+        "wfe/nonces.go",
+        "wfe/token.go",
+        "wfe/wfe.go",
+        "wfe/wfe_mldsa.go"
+      ],
+      "repo": "pebble"
+    },
+    {
+      "commit": "84b44730f53914a29d0fa3c79544eaef6ed5c7f6",
+      "files": [
+        "command/ca/sign.go",
+        "command/certificate/fingerprint.go",
+        "command/certificate/format.go",
+        "command/certificate/install.go",
+        "command/crypto/key/format.go",
+        "command/fileserver/fileserver.go",
+        "command/ssh/logout.go",
+        "internal/crlutil/signature_algorithms.go",
+        "internal/sshutil/inspect.go",
+        "internal/sshutil/sshutil_test.go",
+        "utils/cautils/acmeutils.go",
+        "utils/cautils/offline.go"
+      ],
+      "repo": "step-cli"
+    },
+    {
+      "commit": "6fd14f6d0dba7311024da98dcaf50787f46cdd67",
+      "files": [
+        "server/certidp/certidp.go",
+        "server/client.go",
+        "server/core_benchmarks_test.go",
+        "server/events.go",
+        "server/jetstream_test.go",
+        "server/leafnode.go",
+        "server/opts_test.go",
+        "server/raft.go",
+        "server/reload.go",
+        "server/server_fuzz_test.go",
+        "test/test.go",
+        "test/tls_test.go"
+      ],
+      "repo": "nats-server"
     }
   ]
 }
