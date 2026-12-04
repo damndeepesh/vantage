@@ -1,14 +1,14 @@
 # TODO
 
 ## MVP
-- [ ] Finding model: parameters (key size, curve, mode), confidence, replacement advice
+- [x] Finding model: parameters (key size, curve, mode), confidence, replacement advice
 - [ ] Suppressions (reason + expiry) and test-path classification
 - [ ] Partial-scan semantics: per-file timeout (size limit, skipped-file issues and exit code 3 done)
 - [x] Walker with .gitignore support
 - [x] JSON writer
 - [x] CBOM 1.6 writer, validated against the official schema in tests
 - [x] SARIF 2.1.0 writer (validated against official schema)
-- [ ] First-language detector (tree-sitter) + fixtures
+- [x] First-language detector (Go, tree-sitter) + fixtures; coverage gaps in bench/README.md
 - [x] Labelled corpus + precision/recall harness (synthetic + 12 pinned repos, gate in `make bench-corpus`; owner spot-check of labels and an independent recall sample still open)
 - [ ] TLS/SSH probe with PQ group detection (confirm codepoints in RFC 10024)
 - [ ] Baseline + PR diff
