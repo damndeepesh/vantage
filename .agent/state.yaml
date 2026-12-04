@@ -19,6 +19,7 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
+  - IN PROGRESS (uncommitted): elliptic.P* curve-value rule (go.rs curve_constant_finding, synthetic curves.go, unit test; reported as ecdsa, skipped when a direct call argument). Corpus gate shows new unlabelled go.elliptic.* findings: label mechanically, rebaseline, rescore --blind, drop stale known_gap rulings, write D-014 + README numbers
 
   - DONE blind scoring clean (0 unruled/stale); numbers in bench/README, D-013. Next: cover gaps in order cipher suites, curve constants, JOSE strings/constants, type assertions; then fresh holdout repos. (old note:) blind adjudications written (bench/blind/*.json: rulings labeller_wrong / known_gap by rule, see scratchpad tools/adjudicate.py); KnownGap ruling added; next: read the --blind result, write numbers into bench/README + RESULTS + D-012, then add rules for known gaps (TLS cipher suites, tls.Curve*/elliptic.P*, JOSE) -- note holdout repos then become tuned
   - blind labelling: scratchpad blind_out/batch0-4.json all 6 batches done and merged into bench/blind/*.json (72 files, 459 uses; batch3 tls_test.go was grepped, not fully read); scoring with --blind in progress (slow: use --release), adjudications still to write; run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012

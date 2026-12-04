@@ -66,6 +66,9 @@ impl Detector for GoDetector {
                 detection
                     .findings
                     .extend(file.cipher_suite_findings(node, path, low_confidence));
+                detection
+                    .findings
+                    .extend(file.curve_constant_finding(node, path, low_confidence));
             }
         });
         Ok(detection)
@@ -357,6 +360,52 @@ impl<'s> FileContext<'s> {
                 )
             })
             .collect()
+    }
+
+    /// `elliptic.P256()` used as a value (a struct field, a return, an assignment).
+    ///
+    /// Passed straight into a call it is skipped: the callee's own rule already
+    /// reads the curve from it, so reporting it again would double count. The
+    /// curve says nothing about ECDSA versus ECDH; both share one exposure, and
+    /// it is reported as ECDSA (D-014).
+    fn curve_constant_finding(
+        &self,
+        selector: Node<'_>,
+        path: &str,
+        low_confidence: bool,
+    ) -> Option<Finding> {
+        let (Some(operand), Some(field)) = (
+            selector.child_by_field_name("operand"),
+            selector.child_by_field_name("field"),
+        ) else {
+            return None;
+        };
+        if self.package_of(operand)? != "crypto/elliptic" {
+            return None;
+        }
+        let curve = go_rules::elliptic_curve_name(self.text(field))?;
+        let value = enclosing_call(selector).unwrap_or(selector);
+        if value.parent().is_some_and(|p| p.kind() == "argument_list") || self.is_shadowed(operand)
+        {
+            return None;
+        }
+        let confidence = if low_confidence {
+            Confidence::Low
+        } else {
+            Confidence::Medium
+        };
+        let mut params = Params::unknown();
+        params.curve = Param::Known(curve.to_string());
+        Some(self.build_finding(
+            &format!("go.elliptic.{}", self.text(field)),
+            Algorithm::Ecdsa,
+            Usage::Other,
+            params,
+            confidence,
+            selector,
+            value,
+            path,
+        ))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -704,6 +753,18 @@ mod tests {
     fn a_shadowed_tls_package_has_no_cipher_suite_findings() {
         let src = "package p\nimport \"crypto/tls\"\nfunc f(tls struct{ TLS_RSA_WITH_RC4_128_SHA int }) { _ = tls.TLS_RSA_WITH_RC4_128_SHA }\nvar _ = tls.Config{}\n";
         assert!(detect("a.go", src).findings.is_empty());
+    }
+
+    #[test]
+    fn a_curve_value_is_reported_once_and_a_curve_argument_is_not_double_counted() {
+        let src = "package p\nimport (\n\t\"crypto/ecdsa\"\n\t\"crypto/elliptic\"\n)\nfunc f(r R) {\n\tecdsa.GenerateKey(elliptic.P256(), r)\n\t_ = ecdsa.PrivateKey{PublicKey: ecdsa.PublicKey{Curve: elliptic.P384()}}\n}\n";
+        let d = detect("a.go", src);
+        let got: Vec<(u32, &str)> = d
+            .findings
+            .iter()
+            .map(|f| (f.location.line, f.rule_id.as_str()))
+            .collect();
+        assert_eq!(got, [(7, "go.ecdsa.GenerateKey"), (8, "go.elliptic.P384")]);
     }
 
     #[test]
