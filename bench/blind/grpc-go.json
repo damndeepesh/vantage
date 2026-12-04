@@ -1,0 +1,228 @@
+{
+  "repo": "grpc-go",
+  "commit": "7c42533bea77c9ca6065e3486963cfc6e3794b06",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "balancer/rls/control_channel_test.go",
+      "uses": []
+    },
+    {
+      "file": "examples/features/advancedtls/client/main.go",
+      "uses": []
+    },
+    {
+      "file": "internal/credentials/spiffe/spiffe.go",
+      "uses": []
+    },
+    {
+      "file": "interop/client/client.go",
+      "uses": []
+    },
+    {
+      "file": "security/advancedtls/advancedtls_integration_test.go",
+      "uses": []
+    },
+    {
+      "file": "security/advancedtls/advancedtls_test.go",
+      "uses": [
+        {
+          "line": 185,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 185,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 186,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 186,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 187,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 187,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 188,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 188,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 194,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 195,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 377,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 377,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 378,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 378,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 379,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 379,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 380,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 380,
+          "algorithm": "ecdsa",
+          "note": "[cipher-suite] ECDHE_ECDSA"
+        },
+        {
+          "line": 403,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 404,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 870,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 871,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 876,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 882,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 887,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        },
+        {
+          "line": 894,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 895,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 900,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 906,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 911,
+          "algorithm": "x25519",
+          "note": "[constant] tls.X25519"
+        },
+        {
+          "line": 918,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 919,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 924,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 929,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 930,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 935,
+          "algorithm": "hybrid",
+          "note": "[constant] tls.X25519MLKEM768"
+        },
+        {
+          "line": 1191,
+          "algorithm": "ecdh",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 1191,
+          "algorithm": "rsa",
+          "note": "[cipher-suite] ECDHE_RSA"
+        },
+        {
+          "line": 1193,
+          "algorithm": "ecdh",
+          "note": "[constant] tls.CurveP256"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}

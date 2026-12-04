@@ -1,0 +1,58 @@
+{
+  "repo": "cert-manager",
+  "commit": "6880cc6c7dbe01060fda62c9ad38b10d8823021f",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "pkg/controller/certificatesigningrequests/venafi/venafi_test.go",
+      "uses": [
+        {
+          "line": 65,
+          "algorithm": "rsa",
+          "note": "[constant] x509.RSA"
+        },
+        {
+          "line": 86,
+          "algorithm": "rsa",
+          "note": "[constant] x509.RSA"
+        }
+      ]
+    },
+    {
+      "file": "pkg/issuer/acme/dns/rfc2136/tsig.go",
+      "uses": [
+        {
+          "line": 56,
+          "algorithm": "sha1",
+          "note": "[constant] dns.HmacSHA1"
+        },
+        {
+          "line": 57,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New"
+        },
+        {
+          "line": 66,
+          "algorithm": "md5",
+          "note": "[constant] dns.HmacMD5"
+        },
+        {
+          "line": 67,
+          "algorithm": "md5",
+          "note": "[call] md5.New"
+        }
+      ]
+    },
+    {
+      "file": "test/e2e/suite/certificaterequests/approval/approval.go",
+      "uses": [
+        {
+          "line": 206,
+          "algorithm": "rsa",
+          "note": "[constant] x509.RSA passed to gen.CSR"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}

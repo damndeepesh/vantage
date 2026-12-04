@@ -1,0 +1,50 @@
+{
+  "repo": "cosign",
+  "commit": "316853efef20def44f64f75e78c4e00b1b9d7c50",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "cmd/cosign/cli/bundle/upgrade.go",
+      "uses": []
+    },
+    {
+      "file": "cmd/cosign/cli/bundle/upgrade_test.go",
+      "uses": [
+        {
+          "line": 415,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        }
+      ]
+    },
+    {
+      "file": "cmd/cosign/cli/signcommon/common_test.go",
+      "uses": [
+        {
+          "line": 58,
+          "algorithm": "ecdsa",
+          "note": "[call] x509.MarshalPKCS8PrivateKey of ECDSA key (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "pkg/blob/load.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/cosign/git/github/github.go",
+      "uses": [
+        {
+          "line": 187,
+          "algorithm": "x25519",
+          "note": "[call] box.SealAnonymous (NaCl box, Curve25519) (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "pkg/oci/mutate/mutate_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "caddy",
+  "commit": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "caddytest/integration/stream_test.go",
+      "uses": []
+    },
+    {
+      "file": "modules/caddyhttp/metrics_test.go",
+      "uses": []
+    },
+    {
+      "file": "modules/caddypki/maintain_test.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

@@ -1,0 +1,162 @@
+{
+  "repo": "cfssl",
+  "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "selfsign/mldsa_test.go",
+      "uses": [
+        {
+          "line": 24,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA44()"
+        },
+        {
+          "line": 25,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA65()"
+        },
+        {
+          "line": 26,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA87()"
+        },
+        {
+          "line": 31,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.GenerateKey"
+        },
+        {
+          "line": 68,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.GenerateKey"
+        },
+        {
+          "line": 68,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA65()"
+        }
+      ]
+    },
+    {
+      "file": "transport/roots/system/root_plan9.go",
+      "uses": []
+    },
+    {
+      "file": "ubiquity/ubiquity_crypto.go",
+      "uses": [
+        {
+          "line": 52,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSAWithSHA1"
+        },
+        {
+          "line": 52,
+          "algorithm": "sha1",
+          "note": "[constant] x509.ECDSAWithSHA1"
+        },
+        {
+          "line": 52,
+          "algorithm": "dsa",
+          "note": "[constant] x509.DSAWithSHA1"
+        },
+        {
+          "line": 52,
+          "algorithm": "sha1",
+          "note": "[constant] x509.DSAWithSHA1"
+        },
+        {
+          "line": 52,
+          "algorithm": "rsa",
+          "note": "[constant] x509.SHA1WithRSA"
+        },
+        {
+          "line": 52,
+          "algorithm": "sha1",
+          "note": "[constant] x509.SHA1WithRSA"
+        },
+        {
+          "line": 54,
+          "algorithm": "ecdsa",
+          "note": "[constant] ECDSAWithSHA256"
+        },
+        {
+          "line": 54,
+          "algorithm": "ecdsa",
+          "note": "[constant] ECDSAWithSHA384"
+        },
+        {
+          "line": 54,
+          "algorithm": "ecdsa",
+          "note": "[constant] ECDSAWithSHA512"
+        },
+        {
+          "line": 55,
+          "algorithm": "dsa",
+          "note": "[constant] DSAWithSHA256"
+        },
+        {
+          "line": 55,
+          "algorithm": "rsa",
+          "note": "[constant] SHA256WithRSA"
+        },
+        {
+          "line": 55,
+          "algorithm": "rsa",
+          "note": "[constant] SHA384WithRSA"
+        },
+        {
+          "line": 56,
+          "algorithm": "rsa",
+          "note": "[constant] SHA512WithRSA"
+        },
+        {
+          "line": 58,
+          "algorithm": "md5",
+          "note": "[constant] x509.MD5WithRSA"
+        },
+        {
+          "line": 58,
+          "algorithm": "rsa",
+          "note": "[constant] x509.MD5WithRSA"
+        },
+        {
+          "line": 58,
+          "algorithm": "rsa",
+          "note": "[constant] x509.MD2WithRSA"
+        },
+        {
+          "line": 69,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA"
+        },
+        {
+          "line": 71,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P256 (unsure)"
+        },
+        {
+          "line": 73,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P384 (unsure)"
+        },
+        {
+          "line": 75,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P521 (unsure)"
+        },
+        {
+          "line": 80,
+          "algorithm": "rsa",
+          "note": "[constant] x509.RSA"
+        },
+        {
+          "line": 85,
+          "algorithm": "dsa",
+          "note": "[constant] x509.DSA"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}

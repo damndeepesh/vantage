@@ -1,0 +1,26 @@
+{
+  "repo": "tailscale",
+  "commit": "bf353f9754167bb7ab2e59d2ea056baf90e493fd",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "cmd/k8s-operator/e2e/helpers_test.go",
+      "uses": []
+    },
+    {
+      "file": "cmd/k8s-operator/egress-services.go",
+      "uses": []
+    },
+    {
+      "file": "ssh/tailssh/policy_recheck_test.go",
+      "uses": [
+        {
+          "line": 491,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519.GenerateKey"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}

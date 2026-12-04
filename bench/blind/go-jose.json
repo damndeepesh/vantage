@@ -1,0 +1,527 @@
+{
+  "repo": "go-jose",
+  "commit": "14a45b3a2e4ba87a8b434315290806710d0ebd49",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "asymmetric.go",
+      "uses": [
+        {
+          "line": 76,
+          "algorithm": "rsa",
+          "note": "[constant] RSA1_5/RSA_OAEP/RSA_OAEP_256"
+        },
+        {
+          "line": 97,
+          "algorithm": "rsa",
+          "note": "[constant] RS256..PS512"
+        },
+        {
+          "line": 118,
+          "algorithm": "ed25519",
+          "note": "[constant] EdDSA"
+        },
+        {
+          "line": 140,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES*"
+        },
+        {
+          "line": 161,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES256/ES384/ES512"
+        },
+        {
+          "line": 198,
+          "algorithm": "rsa",
+          "note": "[constant] RSA1_5"
+        },
+        {
+          "line": 199,
+          "algorithm": "rsa",
+          "note": "[call] rsa.EncryptPKCS1v15"
+        },
+        {
+          "line": 200,
+          "algorithm": "rsa",
+          "note": "[constant] RSA_OAEP"
+        },
+        {
+          "line": 201,
+          "algorithm": "rsa",
+          "note": "[call] rsa.EncryptOAEP"
+        },
+        {
+          "line": 201,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New OAEP hash"
+        },
+        {
+          "line": 202,
+          "algorithm": "rsa",
+          "note": "[constant] RSA_OAEP_256"
+        },
+        {
+          "line": 203,
+          "algorithm": "rsa",
+          "note": "[call] rsa.EncryptOAEP"
+        },
+        {
+          "line": 220,
+          "algorithm": "rsa",
+          "note": "[constant] RSA1_5"
+        },
+        {
+          "line": 249,
+          "algorithm": "rsa",
+          "note": "[call] rsa.DecryptPKCS1v15SessionKey"
+        },
+        {
+          "line": 252,
+          "algorithm": "rsa",
+          "note": "[constant] RSA_OAEP"
+        },
+        {
+          "line": 254,
+          "algorithm": "rsa",
+          "note": "[call] rsa.DecryptOAEP"
+        },
+        {
+          "line": 254,
+          "algorithm": "sha1",
+          "note": "[call] sha1.New OAEP hash"
+        },
+        {
+          "line": 255,
+          "algorithm": "rsa",
+          "note": "[constant] RSA_OAEP_256"
+        },
+        {
+          "line": 257,
+          "algorithm": "rsa",
+          "note": "[call] rsa.DecryptOAEP"
+        },
+        {
+          "line": 268,
+          "algorithm": "rsa",
+          "note": "[constant] RS256/PS256"
+        },
+        {
+          "line": 270,
+          "algorithm": "rsa",
+          "note": "[constant] RS384/PS384"
+        },
+        {
+          "line": 272,
+          "algorithm": "rsa",
+          "note": "[constant] RS512/PS512"
+        },
+        {
+          "line": 288,
+          "algorithm": "rsa",
+          "note": "[constant] RS256/RS384/RS512"
+        },
+        {
+          "line": 292,
+          "algorithm": "rsa",
+          "note": "[call] rsa.SignPKCS1v15"
+        },
+        {
+          "line": 293,
+          "algorithm": "rsa",
+          "note": "[constant] PS256/PS384/PS512"
+        },
+        {
+          "line": 294,
+          "algorithm": "rsa",
+          "note": "[call] rsa.SignPSS"
+        },
+        {
+          "line": 314,
+          "algorithm": "rsa",
+          "note": "[constant] RS256/PS256"
+        },
+        {
+          "line": 316,
+          "algorithm": "rsa",
+          "note": "[constant] RS384/PS384"
+        },
+        {
+          "line": 318,
+          "algorithm": "rsa",
+          "note": "[constant] RS512/PS512"
+        },
+        {
+          "line": 331,
+          "algorithm": "rsa",
+          "note": "[constant] RS256/RS384/RS512"
+        },
+        {
+          "line": 332,
+          "algorithm": "rsa",
+          "note": "[call] rsa.VerifyPKCS1v15"
+        },
+        {
+          "line": 333,
+          "algorithm": "rsa",
+          "note": "[constant] PS256/PS384/PS512"
+        },
+        {
+          "line": 334,
+          "algorithm": "rsa",
+          "note": "[call] rsa.VerifyPSS"
+        },
+        {
+          "line": 343,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES"
+        },
+        {
+          "line": 348,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A*KW"
+        },
+        {
+          "line": 359,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A128KW"
+        },
+        {
+          "line": 361,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A192KW"
+        },
+        {
+          "line": 363,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A256KW"
+        },
+        {
+          "line": 395,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey for ECDH-ES ephemeral (unsure)"
+        },
+        {
+          "line": 400,
+          "algorithm": "ecdh",
+          "note": "[call] DeriveECDHES"
+        },
+        {
+          "line": 448,
+          "algorithm": "ecdh",
+          "note": "[call] DeriveECDHES"
+        },
+        {
+          "line": 455,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES"
+        },
+        {
+          "line": 458,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A128KW"
+        },
+        {
+          "line": 460,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A192KW"
+        },
+        {
+          "line": 462,
+          "algorithm": "ecdh",
+          "note": "[constant] ECDH_ES_A256KW"
+        },
+        {
+          "line": 483,
+          "algorithm": "ed25519",
+          "note": "[constant] EdDSA"
+        },
+        {
+          "line": 487,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519 privateKey.Sign"
+        },
+        {
+          "line": 499,
+          "algorithm": "ed25519",
+          "note": "[constant] EdDSA"
+        },
+        {
+          "line": 502,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519.Verify"
+        },
+        {
+          "line": 515,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES256"
+        },
+        {
+          "line": 518,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES384"
+        },
+        {
+          "line": 521,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES512"
+        },
+        {
+          "line": 537,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.Sign"
+        },
+        {
+          "line": 572,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES256"
+        },
+        {
+          "line": 575,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P256 (unsure)"
+        },
+        {
+          "line": 578,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES384"
+        },
+        {
+          "line": 581,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P384 (unsure)"
+        },
+        {
+          "line": 584,
+          "algorithm": "ecdsa",
+          "note": "[constant] ES512"
+        },
+        {
+          "line": 587,
+          "algorithm": "ecdsa",
+          "note": "[constant] elliptic.P521 (unsure)"
+        },
+        {
+          "line": 607,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.Verify"
+        }
+      ]
+    },
+    {
+      "file": "jwk.go",
+      "uses": [
+        {
+          "line": 131,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaRawJWK"
+        },
+        {
+          "line": 162,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 163,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 179,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 243,
+          "algorithm": "ecdsa",
+          "note": "[string] kty EC"
+        },
+        {
+          "line": 257,
+          "algorithm": "rsa",
+          "note": "[string] kty RSA"
+        },
+        {
+          "line": 280,
+          "algorithm": "ed25519",
+          "note": "[string] crv Ed25519"
+        },
+        {
+          "line": 296,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaParseJWK"
+        },
+        {
+          "line": 343,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 371,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 381,
+          "algorithm": "sha1",
+          "note": "[call] sha1.Size/Sum"
+        },
+        {
+          "line": 416,
+          "algorithm": "rsa",
+          "note": "[string] kty RSA template"
+        },
+        {
+          "line": 417,
+          "algorithm": "ecdsa",
+          "note": "[string] kty EC template"
+        },
+        {
+          "line": 418,
+          "algorithm": "ed25519",
+          "note": "[string] kty OKP template"
+        },
+        {
+          "line": 446,
+          "algorithm": "ed25519",
+          "note": "[string] crv Ed25519"
+        },
+        {
+          "line": 452,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        },
+        {
+          "line": 477,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaThumbprintInput"
+        },
+        {
+          "line": 498,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaIsPublic"
+        },
+        {
+          "line": 516,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaPublicOf"
+        },
+        {
+          "line": 556,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsaValid"
+        },
+        {
+          "line": 605,
+          "algorithm": "ed25519",
+          "note": "[string] kty OKP"
+        },
+        {
+          "line": 606,
+          "algorithm": "ed25519",
+          "note": "[string] crv Ed25519"
+        },
+        {
+          "line": 614,
+          "algorithm": "rsa",
+          "note": "[string] kty RSA"
+        },
+        {
+          "line": 622,
+          "algorithm": "ecdsa",
+          "note": "[string] P-256 (unsure)"
+        },
+        {
+          "line": 623,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P256 (unsure)"
+        },
+        {
+          "line": 624,
+          "algorithm": "ecdsa",
+          "note": "[string] P-384 (unsure)"
+        },
+        {
+          "line": 625,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P384 (unsure)"
+        },
+        {
+          "line": 626,
+          "algorithm": "ecdsa",
+          "note": "[string] P-521 (unsure)"
+        },
+        {
+          "line": 627,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P521 (unsure)"
+        },
+        {
+          "line": 681,
+          "algorithm": "ecdsa",
+          "note": "[string] kty EC"
+        },
+        {
+          "line": 710,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.SeedSize"
+        },
+        {
+          "line": 714,
+          "algorithm": "ed25519",
+          "note": "[call] ed25519.NewKeyFromSeed"
+        },
+        {
+          "line": 783,
+          "algorithm": "rsa",
+          "note": "[call] rv.Validate (unsure)"
+        },
+        {
+          "line": 788,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PrivateKeySize"
+        },
+        {
+          "line": 829,
+          "algorithm": "ecdsa",
+          "note": "[string] P-256 (unsure)"
+        },
+        {
+          "line": 830,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P256 (unsure)"
+        },
+        {
+          "line": 831,
+          "algorithm": "ecdsa",
+          "note": "[string] P-384 (unsure)"
+        },
+        {
+          "line": 832,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P384 (unsure)"
+        },
+        {
+          "line": 833,
+          "algorithm": "ecdsa",
+          "note": "[string] P-521 (unsure)"
+        },
+        {
+          "line": 834,
+          "algorithm": "ecdsa",
+          "note": "[call] elliptic.P521 (unsure)"
+        },
+        {
+          "line": 1056,
+          "algorithm": "ed25519",
+          "note": "[constant] ed25519.PublicKeySize"
+        }
+      ]
+    },
+    {
+      "file": "symmetric.go",
+      "uses": []
+    }
+  ],
+  "adjudications": []
+}

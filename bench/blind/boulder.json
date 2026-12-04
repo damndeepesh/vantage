@@ -1,0 +1,36 @@
+{
+  "repo": "boulder",
+  "commit": "c1bfae76233d69a216ca9d434d324dd3a8969757",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "cmd/admin/key.go",
+      "uses": []
+    },
+    {
+      "file": "trees/mirror/mirror.go",
+      "uses": []
+    },
+    {
+      "file": "trees/mtx509/verifymtc_test.go",
+      "uses": [
+        {
+          "line": 90,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 115,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 411,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        }
+      ]
+    }
+  ],
+  "adjudications": []
+}
