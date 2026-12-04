@@ -11,6 +11,7 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | detector | `Detector` trait + scan engine (reads files, applies policy, collects issues) | finding, registry, policy, walk |
 | detectors/source | tree-sitter queries per language/library API (Go first) | finding |
 | probe | live endpoints: hand-built TLS ClientHellos (versions, groups, suites), SSH KEXINIT reader, certificate chains via rustls + x509-parser, SMTP/IMAP STARTTLS, host allow-list; explicit targets only, deadline-bounded (D-016, D-017) | finding, detectors (suite-name parsing) |
+| mcp | `vantage mcp`: stdio MCP server wrapping scan (root-confined) and probe (allow-list only); runs the CLI in-process (D-019) |
 | output | writers: JSON, SARIF 2.1.0, CBOM 1.6 | finding, registry, policy |
 | registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
 | policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |

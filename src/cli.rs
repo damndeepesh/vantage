@@ -34,6 +34,15 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
+    /// Serve vantage to AI agents over the Model Context Protocol (stdio).
+    Mcp {
+        /// Scans may only read below this directory.
+        #[arg(long, default_value = ".")]
+        root: PathBuf,
+        /// Enable the probe tool, limited to the hosts in this file.
+        #[arg(long, value_name = "FILE")]
+        allow_file: Option<PathBuf>,
+    },
     /// Scan a file or directory for cryptographic uses.
     Scan {
         /// File or directory to scan.
@@ -96,6 +105,17 @@ pub enum Format {
 /// Run the CLI and return the process exit status.
 pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     match cli.command {
+        Command::Mcp { root, allow_file } => {
+            let config = crate::mcp::Config { root, allow_file };
+            let stdin = std::io::stdin();
+            match crate::mcp::serve(&config, &mut stdin.lock(), out) {
+                Ok(()) => EXIT_OK,
+                Err(e) => {
+                    let _ = writeln!(err, "vantage: mcp: {e}");
+                    EXIT_FAILURE
+                }
+            }
+        }
         Command::Scan { path, reporting } => {
             let registry = Registry::embedded();
             let report =

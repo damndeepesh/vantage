@@ -192,3 +192,16 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   because the patched `time` needs it.
 - Not verified: a real release, provenance verification, and SARIF upload on GitHub (needs a remote).
 
+## D-019 MCP server as a thin wrapper (2026-12-04)
+
+- Why: agent skills commoditize "find crypto in code" but cannot give deterministic, baseline-able,
+  evidence-backed output. The MCP server hands agents that engine; it adds no analysis of its own.
+- Hand-rolled JSON-RPC over stdio (initialize, ping, tools/list, tools/call; versions 2024-11-05 to
+  2025-06-18) rather than an SDK dependency: the surface is four methods, the dependency would
+  dwarf it. Tools run the CLI in-process, so suppressions, baselines and exit codes cannot drift.
+- Because the caller is a model: scans are confined to `--root` (canonicalized, so `..` and symlinks
+  are refused); `vantage_probe` is absent unless `--allow-file` is given, and probe targets that look
+  like flags are refused; findings are capped at 200 with totals; requests over 1 MiB end the session.
+- Exit codes 0, 3 and 4 return a report with `exit_code`; any other is a tool error.
+- Not done: MCP resources/prompts, HTTP transport, auth (stdio only, runs as the user).
+

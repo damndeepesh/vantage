@@ -62,6 +62,19 @@ It downloads that release, verifies its SHA-256, scans, uploads SARIF to code sc
 the job (exit 4) on new findings. Status: the scripts are tested locally and by a self-test
 workflow; no release has been published yet and the SARIF upload has not run against GitHub.
 
+## Use from AI agents (MCP)
+
+```sh
+claude mcp add vantage -- vantage mcp --root .                    # scan tool only
+claude mcp add vantage -- vantage mcp --root . --allow-file hosts.txt   # plus the probe tool
+```
+
+`vantage mcp` speaks the Model Context Protocol over stdio and runs the same engine as the CLI, so
+an agent gets deterministic findings instead of guessing from source. Scans cannot leave `--root`
+(`..` and symlinks included), results are capped at 200 findings with counts, and the probe tool
+does not exist unless you pass an allow-list. `integrations/agent-skill/SKILL.md` is a ready
+skill that tells an agent when and how to use it.
+
 ## Probing live endpoints
 
 ```sh
