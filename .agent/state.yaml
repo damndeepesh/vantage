@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/go-detector
-task: "Accuracy harness merged into feature/go-detector. Next: owner spot-check of bench/labels, crypto/x509 coverage, independent recall sample, security-review before release"
+branch: feature/blind-benchmark
+task: "Fixing the 4 weak points: new(expr) fallback done, x509 rules done, blind-label infra + 6 holdout repos committed. Blind labellers (5 Sonnet subagents, batches 0-4) were resumed after a rate limit; batch5 output exists. Next: merge, score, adjudicate"
 status: in_progress
 plan: null
 done:
+  - fix: Go 1.26 new(expr) parse fallback (199 -> 1 corpus files); feat: crypto/x509 constants and key helpers (620 new findings, labelled mechanically); wip: src/bench/blind.rs, holdout split (cosign, dex, coredns, grpc-go, openbao, go-crypto), bench/blind/sample.json (72 files, seeds 20261204/20261205)
   - code-review (high) of accuracy branch: 4 important fixed (unlabelled findings now scored as FP, baseline/gate refuse a partial corpus, label param names validated, RESULTS banner UNAUDITED), shadowing made scope-aware (found 4 hidden real findings), shared package_call helper, `want:` ignored inside strings, uncovered.py regex; README/DESIGN_DECISIONS state test split is not fully held out
   - accuracy harness steps 3-7: 12 pinned repos (8 dev/4 test), 12 label files (919 findings, 81 predicted misses), `make bench-corpus` gate + baseline + RESULTS.md, docs/COVERAGE.md; fixed shadowing FP, added ML-DSA/ParseUncompressedPublicKey/elliptic.GenerateKey rules, perf regression in shadow check (D-011, D-012)
   - accuracy harness step 2: bench/synthetic/go (44 labels, traps, vendored, tests), src/bench/{run,report}, examples/accuracy.rs, tests/accuracy.rs, make bench; harness found+fixed shadowed-import FP (D-011)
@@ -18,6 +19,8 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
+  - blind labelling: scratchpad blind_out/batch0-4.json pending (agents resumed); run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012
+  - TLS cipher suites and x/crypto/ssh rules still open
   - owner: spot-check ~10% of bench/labels (fill `spot_check`); labels were seeded from detector output so treat precision as unaudited
   - a fresh untouched repo set for generalisation numbers (test split is not clean)
   - coverage work, highest value first: crypto/x509 (7.6k refs), TLS cipher suites, x/crypto/ssh, elliptic curve refs; independent recall sample (random files that import crypto, hand-label every use)
