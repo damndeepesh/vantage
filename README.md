@@ -45,6 +45,25 @@ A suppression without a reason makes the scan incomplete (exit 3). An expired or
 reported on stderr and in the JSON `notes`. Suppressed findings stay in JSON and SARIF, marked;
 the CBOM leaves them out.
 
+## Probing live endpoints
+
+```sh
+vantage probe example.com ssh://git.example.com --format sarif
+```
+
+Targets are `host[:port]`, `tls://host[:port]` or `ssh://host[:port]` (default ports 443 and 22).
+For TLS it reports the protocol versions, which key-exchange groups the server accepts
+(including the post-quantum hybrids `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`
+and the draft pure ML-KEM groups) and which TLS 1.2 cipher suites it accepts. For SSH it reads the
+server's key-exchange, host-key and legacy cipher lists. Baselines, `--fail-on`, suppressions and
+all output formats work as for `scan`.
+
+Only probe hosts you are authorized to test. There are no ranges or port scans (at most 64
+explicit targets), connections are sequential with a pause (`--delay-ms`) and a timeout
+(`--timeout-ms`), and no application data is sent. Not covered yet: server certificates (TLS 1.3
+encrypts them, so they need a full handshake), IKEv2 and other protocols. An SSH or TLS server
+lists what it supports, not what a particular client would negotiate.
+
 ## Features (planned, see ROADMAP.md)
 - Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs
 

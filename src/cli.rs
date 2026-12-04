@@ -10,6 +10,7 @@ use crate::detector;
 use crate::detectors;
 use crate::finding::QuantumExposure;
 use crate::output::{cbom, json, sarif};
+use crate::probe;
 use crate::registry::Registry;
 use crate::suppress;
 use crate::walk::WalkOptions;
@@ -37,19 +38,40 @@ pub enum Command {
     Scan {
         /// File or directory to scan.
         path: PathBuf,
-        /// Output format.
-        #[arg(long, value_enum, default_value_t = Format::Json)]
-        format: Format,
-        /// Compare with a baseline and report only findings that are new.
-        #[arg(long, value_name = "FILE")]
-        baseline: Option<PathBuf>,
-        /// Save the current findings as a baseline.
-        #[arg(long, value_name = "FILE")]
-        baseline_write: Option<PathBuf>,
-        /// Exit 4 when a new, unsuppressed finding matches (needs --baseline).
-        #[arg(long, value_enum, requires = "baseline")]
-        fail_on: Option<FailOn>,
+        #[command(flatten)]
+        reporting: Reporting,
     },
+    /// Probe live TLS and SSH endpoints (only the hosts you list; you must be authorized to test them).
+    Probe {
+        /// `host[:port]`, `tls://host[:port]` or `ssh://host[:port]` (default ports 443 and 22).
+        #[arg(required = true, num_args = 1..)]
+        targets: Vec<String>,
+        /// Connection and read timeout, in milliseconds.
+        #[arg(long, default_value_t = 5000)]
+        timeout_ms: u64,
+        /// Pause between connections to a target, in milliseconds.
+        #[arg(long, default_value_t = 100)]
+        delay_ms: u64,
+        #[command(flatten)]
+        reporting: Reporting,
+    },
+}
+
+/// Baseline, gating and output options shared by `scan` and `probe`.
+#[derive(clap::Args, Clone)]
+pub struct Reporting {
+    /// Output format.
+    #[arg(long, value_enum, default_value_t = Format::Json)]
+    pub format: Format,
+    /// Compare with a baseline and report only findings that are new.
+    #[arg(long, value_name = "FILE")]
+    pub baseline: Option<PathBuf>,
+    /// Save the current findings as a baseline.
+    #[arg(long, value_name = "FILE")]
+    pub baseline_write: Option<PathBuf>,
+    /// Exit 4 when a new, unsuppressed finding matches (needs --baseline).
+    #[arg(long, value_enum, requires = "baseline")]
+    pub fail_on: Option<FailOn>,
 }
 
 /// Which new findings fail the run.
@@ -71,15 +93,9 @@ pub enum Format {
 /// Run the CLI and return the process exit status.
 pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     match cli.command {
-        Command::Scan {
-            path,
-            format,
-            baseline,
-            baseline_write,
-            fail_on,
-        } => {
+        Command::Scan { path, reporting } => {
             let registry = Registry::embedded();
-            let mut report =
+            let report =
                 match detector::scan(&path, &WalkOptions::default(), &detectors::all(), registry) {
                     Ok(report) => report,
                     Err(e) => {
@@ -92,80 +108,111 @@ pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             } else {
                 path.parent().map(PathBuf::from).unwrap_or_default()
             };
-            let config = match suppress::Config::load(&config_dir) {
-                Ok(c) => c,
+            finish(report, &config_dir, &reporting, out, err)
+        }
+        Command::Probe {
+            targets,
+            timeout_ms,
+            delay_ms,
+            reporting,
+        } => {
+            let opts = probe::Options {
+                timeout: std::time::Duration::from_millis(timeout_ms),
+                delay: std::time::Duration::from_millis(delay_ms),
+            };
+            let report = match probe::probe_all(&targets, &opts, Registry::embedded()) {
+                Ok(report) => report,
                 Err(e) => {
                     let _ = writeln!(err, "vantage: {e}");
                     return EXIT_FAILURE;
                 }
             };
-            suppress::apply(&mut report, &config, &suppress::today());
-
-            // The baseline records every finding, suppressed or not, so a
-            // suppression expiring later shows up as new, not silently.
-            if let Some(file) = &baseline_write {
-                if let Err(e) = Baseline::from_findings(&report.findings).save(file) {
-                    let _ = writeln!(err, "vantage: {e}");
-                    return EXIT_FAILURE;
-                }
-            }
-            if let Some(file) = &baseline {
-                let base = match Baseline::load(file) {
-                    Ok(b) => b,
-                    Err(e) => {
-                        let _ = writeln!(err, "vantage: {e}");
-                        return EXIT_FAILURE;
-                    }
-                };
-                let (new, summary) = base.diff(&report.findings);
-                let mut keep = vec![false; report.findings.len()];
-                for i in new {
-                    keep[i] = true;
-                }
-                let mut index = 0;
-                report.findings.retain(|_| {
-                    index += 1;
-                    keep[index - 1]
-                });
-                report.diff = Some(summary);
-            }
-            for note in &report.notes {
-                let _ = writeln!(err, "vantage: note: {note}");
-            }
-
-            let text = match format {
-                Format::Json => json::render(&report, registry),
-                Format::Sarif => sarif::render(&report, registry),
-                Format::Cbom => cbom::render(&report, registry),
-            };
-            if let Err(e) = out.write_all(text.as_bytes()) {
-                let _ = writeln!(err, "vantage: cannot write output: {e}");
-                return EXIT_FAILURE;
-            }
-            if !report.is_complete() {
-                let _ = writeln!(
-                    err,
-                    "vantage: scan incomplete: {} file(s) skipped (see `issues`)",
-                    report.issues.len()
-                );
-                return EXIT_PARTIAL;
-            }
-            let failing = fail_on.is_some_and(|rule| {
-                report.findings.iter().any(|f| {
-                    f.suppression.is_none()
-                        && match rule {
-                            FailOn::Any => true,
-                            FailOn::Vulnerable => f.exposure == QuantumExposure::Vulnerable,
-                        }
-                })
-            });
-            if failing {
-                let _ = writeln!(err, "vantage: new findings match --fail-on");
-                return EXIT_POLICY;
-            }
-            EXIT_OK
+            finish(report, std::path::Path::new("."), &reporting, out, err)
         }
     }
+}
+
+/// Suppress, diff against a baseline, render, and decide the exit status.
+fn finish(
+    mut report: detector::ScanReport,
+    config_dir: &std::path::Path,
+    opts: &Reporting,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    let registry = Registry::embedded();
+    let config = match suppress::Config::load(config_dir) {
+        Ok(c) => c,
+        Err(e) => {
+            let _ = writeln!(err, "vantage: {e}");
+            return EXIT_FAILURE;
+        }
+    };
+    suppress::apply(&mut report, &config, &suppress::today());
+
+    // The baseline records every finding, suppressed or not, so a
+    // suppression expiring later shows up as new, not silently.
+    if let Some(file) = &opts.baseline_write {
+        if let Err(e) = Baseline::from_findings(&report.findings).save(file) {
+            let _ = writeln!(err, "vantage: {e}");
+            return EXIT_FAILURE;
+        }
+    }
+    if let Some(file) = &opts.baseline {
+        let base = match Baseline::load(file) {
+            Ok(b) => b,
+            Err(e) => {
+                let _ = writeln!(err, "vantage: {e}");
+                return EXIT_FAILURE;
+            }
+        };
+        let (new, summary) = base.diff(&report.findings);
+        let mut keep = vec![false; report.findings.len()];
+        for i in new {
+            keep[i] = true;
+        }
+        let mut index = 0;
+        report.findings.retain(|_| {
+            index += 1;
+            keep[index - 1]
+        });
+        report.diff = Some(summary);
+    }
+    for note in &report.notes {
+        let _ = writeln!(err, "vantage: note: {note}");
+    }
+
+    let text = match opts.format {
+        Format::Json => json::render(&report, registry),
+        Format::Sarif => sarif::render(&report, registry),
+        Format::Cbom => cbom::render(&report, registry),
+    };
+    if let Err(e) = out.write_all(text.as_bytes()) {
+        let _ = writeln!(err, "vantage: cannot write output: {e}");
+        return EXIT_FAILURE;
+    }
+    if !report.is_complete() {
+        let _ = writeln!(
+            err,
+            "vantage: scan incomplete: {} file(s) skipped (see `issues`)",
+            report.issues.len()
+        );
+        return EXIT_PARTIAL;
+    }
+    let failing = opts.fail_on.is_some_and(|rule| {
+        report.findings.iter().any(|f| {
+            f.suppression.is_none()
+                && match rule {
+                    FailOn::Any => true,
+                    FailOn::Vulnerable => f.exposure == QuantumExposure::Vulnerable,
+                }
+        })
+    });
+    if failing {
+        let _ = writeln!(err, "vantage: new findings match --fail-on");
+        return EXIT_POLICY;
+    }
+    EXIT_OK
 }
 
 #[cfg(test)]

@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/baseline-diff
-task: "Baseline/diff/--fail-on/suppressions built and tested (D-015, 12 e2e tests, make check green) on feature/baseline-diff. Next: GitHub Action + real SARIF upload test, TLS probe, fresh-repo recall measure, second language"
+branch: feature/endpoint-probe
+task: "Endpoint probe built (TLS versions/groups/suites incl. PQ hybrids, SSH KEXINIT), D-016, tests/probe.rs, manual check on cloudflare.com + github.com ok. Next: certificates (rustls ring + x509-parser), thin MCP/skill wrapper, GitHub Action, buyer interviews, fresh-repo recall measure"
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - endpoint probe (src/probe/{wire,tls,ssh,mod}.rs): hand-built ClientHello + HRR group probing, SSH KEXINIT reader, deadline-bounded reads (security review finding fixed), 19 unit + 6 e2e tests, SARIF/CBOM schema-valid; sntrup classified as PQ component
   - baseline + diff + --fail-on (exit 4) + suppressions (inline comments via parser nodes, .vantage.toml, mandatory reason, expiry) + SARIF suppressions + JSON diff/notes; D-015; src/baseline.rs, src/suppress.rs, tests/workflow.rs
   - fix: Go 1.26 new(expr) parse fallback (199 -> 1 corpus files); feat: crypto/x509 constants and key helpers (620 new findings, labelled mechanically); wip: src/bench/blind.rs, holdout split (cosign, dex, coredns, grpc-go, openbao, go-crypto), bench/blind/sample.json (72 files, seeds 20261204/20261205)
   - code-review (high) of accuracy branch: 4 important fixed (unlabelled findings now scored as FP, baseline/gate refuse a partial corpus, label param names validated, RESULTS banner UNAUDITED), shadowing made scope-aware (found 4 hidden real findings), shared package_call helper, `want:` ignored inside strings, uncovered.py regex; README/DESIGN_DECISIONS state test split is not fully held out

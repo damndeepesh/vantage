@@ -4,13 +4,104 @@
 //! sequential with a timeout and a pause between connections, and never send
 //! application data. Probe only hosts you are authorized to test.
 
+pub mod ssh;
 pub mod tls;
 pub mod wire;
 
 use std::fmt;
 use std::io::{Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
-use std::time::Duration;
+use std::time::{Duration, Instant};
+
+/// Probe settings.
+#[derive(Debug, Clone)]
+pub struct Options {
+    pub timeout: Duration,
+    pub delay: Duration,
+}
+
+/// Most targets in one run: a probe is a check of listed hosts, not a sweep.
+pub const MAX_TARGETS: usize = 64;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Proto {
+    Tls,
+    Ssh,
+}
+
+fn parse_endpoint(text: &str) -> Result<(Proto, Target), ProbeError> {
+    if let Some(rest) = text.strip_prefix("ssh://") {
+        Ok((Proto::Ssh, Target::parse(rest, 22)?))
+    } else {
+        let rest = text.strip_prefix("tls://").unwrap_or(text);
+        Ok((Proto::Tls, Target::parse(rest, 443)?))
+    }
+}
+
+/// Probe each target and build a report the normal writers can render. An
+/// unreachable target is an issue (the run is partial), never silently skipped.
+pub fn probe_all(
+    targets: &[String],
+    opts: &Options,
+    registry: &crate::registry::Registry,
+) -> Result<crate::detector::ScanReport, ProbeError> {
+    use crate::detector::{ScanIssue, ScanReport};
+    if targets.len() > MAX_TARGETS {
+        return Err(ProbeError::BadTarget(format!(
+            "{} targets given, the limit is {MAX_TARGETS}",
+            targets.len()
+        )));
+    }
+    let endpoints: Vec<(Proto, Target)> = targets
+        .iter()
+        .map(|t| parse_endpoint(t))
+        .collect::<Result<_, _>>()?;
+    let mut report = ScanReport::default();
+    for (i, (proto, target)) in endpoints.iter().enumerate() {
+        if i > 0 {
+            std::thread::sleep(opts.delay);
+        }
+        let symbol = target.display();
+        let (scheme, outcome) = match proto {
+            Proto::Tls => {
+                let transport = TcpTransport::new(target.clone(), opts.timeout, opts.delay);
+                let path = format!("tls://{symbol}");
+                (
+                    path.clone(),
+                    tls::probe(&transport, target.server_name()).map(|r| {
+                        report
+                            .notes
+                            .push(format!("{path} offers {}", r.versions.join(", ")));
+                        tls::findings(&path, &symbol, &r)
+                    }),
+                )
+            }
+            Proto::Ssh => {
+                let path = format!("ssh://{symbol}");
+                (
+                    path.clone(),
+                    ssh::fetch(target, opts.timeout).map(|r| ssh::findings(&path, &symbol, &r)),
+                )
+            }
+        };
+        match outcome {
+            Ok(findings) => {
+                report.files_scanned += 1;
+                report.findings.extend(findings);
+            }
+            Err(e) => report.issues.push(ScanIssue {
+                path: scheme,
+                message: e.to_string(),
+            }),
+        }
+    }
+    for finding in &mut report.findings {
+        crate::policy::apply(registry, finding);
+    }
+    crate::finding::sort_findings(&mut report.findings);
+    report.issues.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(report)
+}
 
 /// Why a probe could not run.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -114,23 +205,44 @@ impl TcpTransport {
     }
 }
 
-/// Read one TLS record (header plus body), or whatever arrives before EOF or timeout.
-fn read_record(stream: &mut TcpStream) -> Vec<u8> {
-    let mut out = vec![0u8; 5];
-    if stream.read_exact(&mut out).is_err() {
-        return Vec::new();
+/// One read that cannot outlast `deadline`: the socket timeout is reset to the time
+/// left before every read, so a server dripping bytes cannot stretch an exchange.
+pub(crate) fn read_by(
+    stream: &mut TcpStream,
+    deadline: Instant,
+    buf: &mut [u8],
+) -> std::io::Result<usize> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err(std::io::ErrorKind::TimedOut.into());
     }
-    let len = usize::from(u16::from_be_bytes([out[3], out[4]]));
-    let mut body = vec![0u8; len.min(16_640)];
-    let got = stream.read(&mut body).unwrap_or(0);
-    let mut filled = got;
-    while filled < body.len() {
-        match stream.read(&mut body[filled..]) {
+    stream.set_read_timeout(Some(left))?;
+    stream.read(buf)
+}
+
+/// Read exactly `buf.len()` bytes before `deadline`, or fewer on EOF or timeout.
+fn read_full(stream: &mut TcpStream, deadline: Instant, buf: &mut [u8]) -> usize {
+    let mut filled = 0;
+    while filled < buf.len() {
+        match read_by(stream, deadline, &mut buf[filled..]) {
             Ok(0) | Err(_) => break,
             Ok(n) => filled += n,
         }
     }
-    body.truncate(filled);
+    filled
+}
+
+/// Read one TLS record (header plus body) before `deadline`; whatever arrived if it ends early.
+fn read_record(stream: &mut TcpStream, deadline: Instant) -> Vec<u8> {
+    let mut out = vec![0u8; 5];
+    if read_full(stream, deadline, &mut out) < 5 {
+        out.clear();
+        return out;
+    }
+    let len = usize::from(u16::from_be_bytes([out[3], out[4]]));
+    let mut body = vec![0u8; len.min(16_640)];
+    let got = read_full(stream, deadline, &mut body);
+    body.truncate(got);
     out.extend_from_slice(&body);
     out
 }
@@ -149,12 +261,12 @@ impl Transport for TcpTransport {
             .ok_or_else(|| ProbeError::Unreachable("no address".into()))?;
         let mut stream = TcpStream::connect_timeout(&addr, self.timeout)
             .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
-        let _ = stream.set_read_timeout(Some(self.timeout));
+        let deadline = Instant::now() + self.timeout;
         let _ = stream.set_write_timeout(Some(self.timeout));
         if stream.write_all(request).is_err() {
             return Ok(Vec::new());
         }
-        Ok(read_record(&mut stream))
+        Ok(read_record(&mut stream, deadline))
     }
 }
 
@@ -207,6 +319,42 @@ mod tests {
         assert_eq!(
             wire::parse_reply(&reply),
             wire::Reply::Alert { description: 40 }
+        );
+    }
+
+    #[test]
+    fn a_server_dripping_bytes_cannot_outlast_the_deadline() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let (mut s, _) = listener.accept().unwrap();
+            let mut b = [0u8; 8];
+            let _ = s.read(&mut b);
+            // A record header promising a long body, then one byte at a time.
+            for byte in [0x16, 3, 3, 0x10, 0x00]
+                .into_iter()
+                .chain(std::iter::repeat_n(0u8, 40))
+            {
+                if s.write_all(&[byte]).is_err() {
+                    return;
+                }
+                std::thread::sleep(Duration::from_millis(80));
+            }
+        });
+        let t = TcpTransport::new(
+            Target {
+                host: "127.0.0.1".into(),
+                port,
+            },
+            Duration::from_millis(400),
+            Duration::ZERO,
+        );
+        let start = Instant::now();
+        let _ = t.exchange(b"x");
+        assert!(
+            start.elapsed() < Duration::from_millis(1500),
+            "{:?}",
+            start.elapsed()
         );
     }
 

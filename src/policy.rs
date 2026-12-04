@@ -42,7 +42,9 @@ fn has_post_quantum_component(algorithm: &Algorithm) -> bool {
     match algorithm {
         Algorithm::Hybrid(name) => {
             let n = name.to_ascii_lowercase();
-            ["mlkem", "ml-kem", "kyber"].iter().any(|k| n.contains(k))
+            ["mlkem", "ml-kem", "kyber", "sntrup"]
+                .iter()
+                .any(|k| n.contains(k))
         }
         _ => false,
     }
@@ -172,6 +174,9 @@ mod tests {
         assert_eq!(pq.exposure, QuantumExposure::Resistant);
         let classical = classify(reg(), &Algorithm::Hybrid("x25519-p256".into()));
         assert_eq!(classical.exposure, QuantumExposure::Unknown);
+        // NTRU Prime is post-quantum by design (the OpenSSH 9 default) but not a NIST standard.
+        let ntru = classify(reg(), &Algorithm::Hybrid("sntrup761-x25519".into()));
+        assert_eq!(ntru.exposure, QuantumExposure::Resistant);
     }
 
     #[test]

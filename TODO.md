@@ -10,7 +10,7 @@
 - [x] SARIF 2.1.0 writer (validated against official schema)
 - [x] First-language detector (Go, tree-sitter) + fixtures; coverage gaps in bench/README.md
 - [x] Labelled corpus + precision/recall harness (synthetic + 12 pinned repos, gate in `make bench-corpus`; owner spot-check of labels and an independent recall sample still open)
-- [ ] TLS/SSH probe with PQ group detection (confirm codepoints in RFC 10024)
+- [x] TLS/SSH probe with PQ group detection (D-016); certificates (TLS 1.3 needs a full handshake) still open
 - [x] Baseline + diff + --fail-on (D-015); PR comment comes with the GitHub Action
 - [ ] Policy pack v1 (EO 14412 / M-26-15)
 - [ ] GitHub composite Action

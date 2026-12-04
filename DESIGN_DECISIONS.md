@@ -122,3 +122,25 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Exit 4 is new; 0, 1, 2, 3 are unchanged. `--fail-on` requires `--baseline`.
 - Not yet: Java/Python comment syntax, glob paths in `.vantage.toml`, a PR comment.
 
+## D-016 Endpoint probe: hand-built hellos, no TLS library for enumeration (2026-12-04)
+
+- Group, version and suite support are found with small hand-built ClientHellos (`probe/wire.rs`):
+  one question per connection, first server record only. Group support uses HelloRetryRequest
+  (RFC 8446 4.1.1) with an empty key share, so no valid public key is needed and the probe cannot
+  complete a handshake. No TLS dependency, nothing parsed beyond ServerHello/alert, fuzz-style
+  truncation tests on the parser.
+- SSH reads the server's plaintext KEXINIT after our banner; nothing is negotiated.
+- Findings sit at `tls://host:port` / `ssh://host:port`, line 1, with `symbol = host:port` so the
+  fingerprint (which ignores path) still separates two hosts. They flow through the same
+  baseline, suppression and writers as source findings.
+- Every exchange has one overall deadline: the read timeout is reset to the time left before each
+  read, so a server dripping bytes cannot hold a probe open (found by the automated security
+  review, regression-tested).
+- Safety limits: explicit targets only, at most 64, sequential, default 100 ms pause, 5 s timeout,
+  no port ranges. An unreachable target is an issue (exit 3), never a silent skip.
+- `sntrup761x25519` is classified as having a post-quantum component (OpenSSH 9 default) though it
+  is not a NIST standard. Pure ML-KEM TLS groups (0x0200-0x0202) are still a draft.
+- Observed 2026-12-04 on public hosts: cloudflare.com offers `X25519MLKEM768`; github.com SSH
+  offers `mlkem768x25519-sha256` and `sntrup761x25519-sha512`.
+- Not yet: certificates (needs a real TLS stack for TLS 1.3), IKEv2, STARTTLS, host allow-list file.
+
