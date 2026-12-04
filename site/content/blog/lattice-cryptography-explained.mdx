@@ -1,0 +1,100 @@
+---
+title: "Lattice cryptography explained: how ML-KEM and ML-DSA actually work"
+slug: "lattice-cryptography-explained"
+date: "2026-12-04"
+category: "Foundations"
+readTime: "9 min read"
+summary: "What a lattice is, how Learning With Errors makes it hard, how ML-KEM encapsulates and decapsulates a shared secret step by step, and where implementations fail."
+sourceRef: "Part 06 · How it works"
+---
+
+ML-KEM and ML-DSA are built on lattices, which are grids of points in many dimensions. Their security rests on one idea: a system of linear equations with a small amount of deliberate noise is very hard to solve, even though the same system without noise is easy. The noise is not a flaw to be engineered away. It is the part that makes the problem hard, and it is also the part that makes implementations leak secrets if they are careless.
+
+<MetricGrid items="3329|Modulus q used by ML-KEM;1184 bytes|ML-KEM-768 public key;1088 bytes|ML-KEM-768 ciphertext;2400 bytes|ML-KEM-768 secret key" />
+
+## What a lattice is
+
+Take two vectors in the plane, for example b1 = (2, 1) and b2 = (0, 3). A lattice is every point you can reach by adding whole-number multiples of them: 0·b1 + 0·b2 at the origin, 1·b1 + 1·b2 at (2, 4), 2·b1 − 1·b2 at (4, −1), and so on. The pair (b1, b2) is a basis. Different bases can describe the same lattice, and some are far easier to work with than others.
+
+Two problems are central. The shortest vector problem (SVP) asks for the nonzero lattice point closest to the origin. The closest vector problem (CVP) asks for the lattice point nearest to a given target point. In two dimensions both are trivial. In hundreds of dimensions, with a bad basis, they are believed to be very hard, and the best known algorithms for them take exponential time. Lattice reduction algorithms such as BKZ try to find a good basis, and the cost of doing so is what the security estimates for ML-KEM and ML-DSA are built on.
+
+Lattices are attractive because the hard problems are not known to be solvable by a quantum algorithm in the way that factoring and discrete logarithms are solved by Shor's algorithm. That is a belief supported by decades of analysis, not a proof.
+
+## Learning With Errors
+
+Learning With Errors (LWE), introduced by Oded Regev in 2005, is a problem about noisy linear equations. Here is the setup in miniature.
+
+Pick a modulus q, which is a prime, and a secret vector s. Publish a random matrix A and the vector b = A·s + e mod q, where e is a small error vector. The task is to recover s from A and b.
+
+A tiny example with q = 17. Let the matrix be A = [[2, 7], [4, 1]] and the secret be s = (3, 5). Then:
+
+- Row 1: 2·3 + 7·5 = 41, and 41 mod 17 = 7.
+- Row 2: 4·3 + 1·5 = 17, and 17 mod 17 = 0.
+
+So A·s = (7, 0). Add a small error e = (1, −1), and the published values are b = (8, 16), since −1 is 16 mod 17.
+
+Now try to recover s. A guess of s' = (3, 6) gives A·s' = (14, 1). The difference b − A·s' is (8 − 14, 16 − 1), which is (−6, 15), or (11, −2) mod 17. The true secret leaves a residual of (1, −1), which is small. The wrong guess leaves a residual that is not small. So the check that separates them is "is the leftover small?"
+
+The toy works because there are only 17 × 17 = 289 possible secrets, so you can try them all. That is the important point about scale: the example illustrates the structure, not the difficulty. Real parameters have hundreds of secret coefficients, and exhaustive search is out of reach.
+
+## Why noise makes it hard
+
+Without the error term the problem is easy. Given enough equations, Gaussian elimination over the integers mod q recovers s in polynomial time. The noise breaks that linear algebra, because each equation now has an unknown offset, and the solutions that are consistent with all the equations and also small form a sparse set scattered through a very large space.
+
+Finding that set is a decoding problem. Solving it is believed to need exponentially many operations in the dimension, and the best known attacks on the parameter sets in ML-KEM run far beyond practical reach. The honest caveat is that these estimates depend on current attack methods and on assumptions about how well quantum algorithms speed up lattice reduction. The community's estimates have moved over the years, and parameter choices carry a margin for that reason.
+
+## Module-LWE and polynomial rings
+
+Plain LWE needs large matrices and large keys. ML-KEM uses a structured version called Module-LWE, which keeps the same hardness intuition with much smaller objects.
+
+The objects are polynomials. ML-KEM works in the ring R_q = Z_q[X]/(X^256 + 1): polynomials of degree below 256, with coefficients mod q = 3329, where X^256 is reduced to −1. A single polynomial therefore carries 256 coefficients, and multiplying two polynomials is a convolution of their coefficients with a sign flip on wraparound. This structure lets a single polynomial stand in for a block of 256 ordinary LWE equations.
+
+The "module" part means the secret is a vector of k polynomials, and the public matrix is a k × k matrix of polynomials. The parameter sets use k = 2, 3 and 4 for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. Increasing k raises security and enlarges every key and ciphertext. Public implementation tables give k in that way. Confirm the rank in the FIPS 203 parameter table before you rely on it.
+
+The coefficients of the secret and error polynomials are drawn from a small range, which is what keeps the error small enough to decrypt. In ML-KEM, the public key is 1,184 bytes at the 768 level, and the secret key is 2,400 bytes.
+
+## How a KEM works, step by step
+
+A key-encapsulation mechanism has three operations: KeyGen, Encapsulate and Decapsulate. Encapsulate and Decapsulate are the two parties' sides of one exchange. Below is the structure of ML-KEM with the details trimmed. It follows the Kyber design that FIPS 203 standardises. Check the standard for the exact encodings.
+
+1. **KeyGen.** The receiver samples a random matrix A from a seed and a small secret vector s and small error vector e. It computes t = A·s + e and publishes the encapsulation key, which holds t and the seed for A. It keeps s, plus a few extra values used to reject bad ciphertexts, as the decapsulation key.
+2. **Encapsulate, part one.** The sender picks a random 32-byte message m. It derives two values from m and a hash of the public key: a shared secret candidate K and a random vector r. This binding to the public key is part of the Fujisaki–Okamoto transform, which makes a passively secure scheme resistant to chosen-ciphertext attacks.
+3. **Encapsulate, part two.** The sender computes u = Aᵀ·r + e1 and v = tᵀ·r + e2 + encode(m), using fresh small errors e1 and e2. It compresses u and v into the ciphertext and outputs the shared secret derived from K and the ciphertext.
+4. **Decapsulate, part one.** The receiver computes v − sᵀ·u. Substitute the definitions, and the expression reduces to m + (eᵀ·r + e2 − sᵀ·e1). The first term is the message. The rest is small noise. Rounding each coefficient recovers m exactly, as long as the noise stays under the rounding threshold.
+5. **Decapsulate, part two.** The receiver recomputes K and r from the recovered m and checks that re-encrypting m with r gives exactly the ciphertext it received. If it matches, it outputs K. If not, it outputs a pseudorandom value derived from a secret rejection key and the ciphertext, which is implicit rejection. The attacker learns nothing from the failure, because the output looks like a real key.
+
+The result is a 32-byte shared secret that both sides derive without ever sending it. The security argument is that an eavesdropper sees only t and the ciphertext, and recovering the secret from those is the Module-LWE problem.
+
+Step four is the part most readers want to see worked. The noise term is the whole game. It is small enough to round away for the legitimate receiver, and it is what stops everyone else from solving for s.
+
+## Why implementations must be constant-time
+
+The mathematics is only half of the security. The other half is the code that runs it. A constant-time implementation takes the same time and touches the same memory regardless of secret values. Variable-time code leaks secrets through timing, cache behaviour or power consumption.
+
+KyberSlash is the clearest recent example. The authors of "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations" (IACR ePrint 2024/1049) found that the reference code divided by the modulus q in a place where the dividend depended on secret data. Integer division on many processors takes a variable number of cycles, depending on its operands, so the time a decryption took carried information about the secret. The authors demonstrated the attack on a Raspberry Pi 2 (Arm Cortex-A7) and on an Arm Cortex-M4 microcontroller. They report that secret keys can be recovered within minutes for one variant and within a few hours for the other.
+
+The fix is conceptually simple: replace the secret-dependent division with a constant-time operation, such as a multiplication by a precomputed reciprocal, or a branch-free reduction. The difficulty is that a compiler may turn a division by a constant into multiplication in one build and leave a real division in another. Testing must cover the compiled binary on the target hardware, not only the source.
+
+The rejection step in ML-DSA is another place where care is needed. ML-DSA signs with the Fiat–Shamir-with-aborts technique. The signer computes a candidate signature and rejects it, and retries, if the response would leak information about the secret. That makes the number of loop iterations depend on the key and message, so the signing time itself has a variable component that has to be handled deliberately.
+
+## What could go wrong
+
+There are four categories of failure to keep in mind.
+
+**Cryptanalysis.** Lattice schemes are standardised on the assumption that the best attacks remain exponential. A better lattice-reduction algorithm, or a practical quantum speedup, would lower the security margin and force larger parameters. Parameter choices include a margin for that reason, and NIST's selection of HQC as a backup reflects the same thinking. The broken candidate SIKE is a reminder that a newer assumption can fall to a surprising direction. SIKE's assumption was about isogenies, not lattices, so it does not refute the lattice argument, but it shows why diversity matters.
+
+**Side channels.** Timing, cache and power leakage are the main practical threat, as KyberSlash showed. A correct specification can still produce an insecure build.
+
+**Implementation bugs.** Decoding, compression and encoding routines have many edge cases. Test vectors from the standard catch many of them, but not all.
+
+**Misuse.** A KEM is not a key agreement by itself. It must be combined with authenticated identity to prevent a man in the middle. Hybrid designs pair ML-KEM with an elliptic-curve exchange, so the session stays secret if either half holds. That covers an unforeseen weakness in the lattice scheme and a quantum break of the elliptic-curve half, at the cost of more bytes on the wire.
+
+## Where Vantage fits
+
+Vantage inventories which algorithms appear in code and on live servers. Its Go detectors cover ML-KEM and ML-DSA calls, and its TLS probe reports hybrid groups such as `X25519MLKEM768` that a server supports. It does not test whether an implementation is constant-time, and it does not decide whether a lattice parameter set is acceptable for your risk. Those are separate checks. Where a parameter it cannot determine would change the answer, Vantage reports `unknown` instead of guessing.
+
+## Sources
+
+- [NIST, "NIST releases first 3 finalized post-quantum encryption standards" (13 August 2024)](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
+- [NIST CSRC, FIPS 203 final](https://csrc.nist.gov/pubs/fips/203/final)
+- ["KyberSlash: Exploiting secret-dependent division timings in Kyber implementations" (IACR ePrint 2024/1049)](https://eprint.iacr.org/2024/1049)

@@ -1,0 +1,102 @@
+---
+title: "Post-quantum certificates: why PKI migrates later and costs more bytes"
+slug: "pqc-certificates-and-pki"
+date: "2026-12-04"
+category: "Protocols"
+readTime: "9 min read"
+summary: "What changes when ML-DSA replaces RSA and ECDSA in certificate chains, how the larger signatures hit TLS and QUIC, which proposals are trying to shrink them, and what to inventory now."
+sourceRef: "Part 12 · PKI"
+---
+
+Key exchange can move to post-quantum algorithms one connection at a time, because each session negotiates its own keys. Certificates cannot. A certificate is a signature that a trust store has to accept for years, and every TLS handshake carries the whole chain. Post-quantum signatures are several times larger than the ones they replace, so the migration is slower and the cost lands on every connection.
+
+<MetricGrid items="1312 B|ML-DSA-44 public key;2420 B|ML-DSA-44 signature;about 9.9 KB|Key and signature bytes in a leaf-plus-intermediate ML-DSA-44 handshake;47 days|Max certificate lifetime by March 2029" />
+
+## Certificates, chains and roots in plain words
+
+A certificate binds a public key to a name, and a certificate authority (CA) signs that binding. A browser or operating system ships with a set of root certificates, the trust anchors. A server presents a leaf certificate for its own name, plus any intermediate certificates that link the leaf to a root. The list of certificates the server sends is the chain. The client checks each signature in the chain, from the leaf upward, until it reaches a root it already trusts.
+
+Each link in the chain carries a public key and a signature from the level above. The leaf's key signs the TLS handshake transcript as well, in a message called CertificateVerify. So a typical chain with one intermediate puts three signatures and two public keys on the wire.
+
+Roots are the hard part. A root certificate is installed in trust stores and stays there for a long time, and its private key often lives offline in a hardware security module (HSM). Changing a root means updating every client that trusts it. That is why the PKI migration starts later and moves more slowly than the key exchange migration.
+
+## Sizes, from the signature standard
+
+NIST published the ML-DSA signature standard as FIPS 204 on 13 August 2024. The parameter sets are ML-DSA-44, ML-DSA-65 and ML-DSA-87, with increasing security levels. The figures below come from the parameter tables that the liboqs project and Go's `crypto/mldsa` source publish, which agree with each other. Check them against FIPS 204 Table 2 before quoting them in a specification.
+
+| Algorithm   | Security level      | Public key                    | Signature                  |
+| ----------- | ------------------- | ----------------------------- | -------------------------- |
+| ML-DSA-44   | NIST level 2        | 1312 bytes                    | 2420 bytes                 |
+| ML-DSA-65   | NIST level 3        | 1952 bytes                    | 3309 bytes                 |
+| ML-DSA-87   | NIST level 5        | 2592 bytes                    | 4627 bytes                 |
+| ECDSA P-256 | level 1 (classical) | 65 bytes (uncompressed point) | about 70 to 72 bytes (DER) |
+| Ed25519     | classical           | 32 bytes                      | 64 bytes                   |
+| RSA-2048    | classical           | 256 bytes modulus             | 256 bytes                  |
+
+The classical rows are the standard encoding sizes. ECDSA's signature varies slightly with the integers' encoding, which is why it is a range.
+
+A chain with a leaf and one intermediate, plus the CertificateVerify signature, puts this much key and signature material on the wire:
+
+```text
+ECDSA P-256 chain     leaf pk 65 + sig 72 + intermediate pk 65 + sig 72 + CertVerify 72  ~ 0.35 KB
+ML-DSA-44 chain       leaf pk 1312 + sig 2420 + intermediate pk 1312 + sig 2420 + CV 2420 ~ 9.9 KB
+ML-DSA-65 chain       leaf pk 1952 + sig 3309 + intermediate pk 1952 + sig 3309 + CV 3309 ~ 13.8 KB
+```
+
+These are arithmetic over the sizes above. They exclude the certificate encoding, names, extensions and any SCTs or OCSP, so the real handshake is larger. The ratio is the useful number: about 28 times the cryptographic bytes for ML-DSA-44 against P-256, and more at higher security levels.
+
+## Why the handshake size matters
+
+For TLS over TCP, the cost is mostly the extra round trips when a large message does not fit in the initial congestion window. Cloudflare's 2021 experiment on post-quantum signatures set the congestion window to 30 packets against a default of ten, and the post said adoption would be easiest if "six signatures and two public keys would fit in 9kB". An ML-DSA-44 chain alone, at about 9.9 KB by the arithmetic above, is already over that figure before anything else is added.
+
+QUIC is stricter. RFC 9000 section 8.1 limits a server to sending no more than three times the bytes it has received from an address that it has not yet validated. A client's first Initial packet is at least 1200 bytes, so the server may send about 3600 bytes before the client responds. A 10 KB certificate flight cannot fit in that allowance, so the server has to wait for the client to acknowledge, which adds a round trip on every new connection that needs the full chain. Session resumption and address validation tokens reduce the impact but do not remove it for first contact.
+
+Cloudflare's October 2025 post on the state of post-quantum deployment says that "not a single public post-quantum certificate is used" on the public web at that point, and expects the first ones in 2026, with broad browser trust unlikely before 2027. Those expectations are a useful baseline for judging the proposals below.
+
+## Ways to shrink the chain
+
+Three approaches are in play. They solve different problems, and the choice is still open.
+
+Merkle Tree Certificates (MTCs) replace the chain with an inclusion proof. A CA publishes a tree of certificates and signs only the tree head, which covers potentially millions of certificates. The certificate sent to the browser becomes a short proof that the certificate is in the tree. Chrome's [February 2026 announcement](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) describes this direction, and its phases are: a feasibility study with Cloudflare that was underway at the time, a bootstrap of public MTCs with CT log operators targeted for Q1 2027, and a separate Chrome root store that accepts only MTCs, targeted for Q3 2027. Chrome also said it has no immediate plan to add traditional X.509 certificates that use post-quantum algorithms to its root store. The IETF work is in the PLANTS working group, and [draft-ietf-plants-merkle-tree-certs-03](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) was the active revision at the time of writing. It is not an RFC yet, and the design may change.
+
+Composite certificates put a classical signature and an ML-DSA signature into one certificate, so a relying party that understands only the classical part still validates. The IETF LAMPS working group draft `draft-ietf-lamps-pq-composite-sigs` was at IESG review as of June 2026. Treat its status as unsettled until you check the datatracker for an RFC number. Composites keep the chain format familiar, but they still carry both signatures, so they do not solve the size problem. Their benefit is that a verifier which only knows the classical algorithm still gets a valid classical signature.
+
+Post-quantum X.509 certificates on their own, with ML-DSA only, are the simplest model. Chrome's February 2026 post says it expects to support "traditional" X.509 certificates with quantum-resistant algorithms "for use only in private PKIs" later that year, and it gives no date for public use. Private PKIs can absorb the bigger chains because the operator controls the trust store and the clients.
+
+## Lifetimes are the forcing function
+
+Certificate lifetimes are shrinking for reasons that have nothing to do with quantum computers, and that change the post-quantum problem. CA/Browser Forum ballot SC-081v3 was approved on 11 April 2025. Its [ballot text](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/) cuts the maximum validity from 398 days to 47 days, starting in March 2026 and finishing in March 2029. The intermediate step is 200 days from 15 March 2026 and 100 days from 15 March 2027. The 47-day endpoint is stated on the primary ballot page. The 200 and 100-day steps come from several CA vendor summaries that agree with each other but do not appear on that page, so check the ballot's effective-date table before relying on them.
+
+Short lifetimes change the operational picture. A 47-day certificate renews about eight times a year per name, and a fleet with a few thousand names cannot renew by hand. Automation becomes mandatory, and automation is also where algorithm changes happen. If the renewal code pins `RSA 2048` or `ECDSA P-256` in a template, the migration becomes a code change across every service. Short lifetimes help the post-quantum migration in one way: a leaf certificate that uses ML-DSA can be deployed and replaced quickly, but only if the issuing pipeline can produce it.
+
+## Code signing, firmware and stateful signatures
+
+Signing firmware and software is a different problem from TLS. A signature is checked once, at install or boot, rather than on every connection, so the size cost matters less. The longevity is what matters. A device shipped in 2026 may run until the 2040s.
+
+NIST SP 800-208 approves two stateful hash-based signature schemes, LMS and XMSS, for firmware and software signing. Both are built from hash functions, which makes them conservative from a security standpoint. Their private key is stateful: each signature uses a one-time key from a fixed set, and the signer must record which keys have been used. Reusing a state after a restore or a virtual machine snapshot lets an attacker forge signatures, so the state has to live in an HSM or a hardware counter. SP 800-208 approves only some parameter sets, and it describes these schemes as suitable where that state can be managed.
+
+ML-DSA is stateless, which removes the state-management risk, but its signatures are larger than LMS signatures for the same security level. The choice depends on whether the signing infrastructure can guarantee state. Many teams will need both: LMS for offline firmware roots, ML-DSA where the signer is online and stateless.
+
+## What to do now
+
+The practical work is mostly inventory and automation, not new algorithms.
+
+1. Inventory every certificate, root and code-signing key, with its algorithm, key size and expiry. A certificate that Vantage cannot resolve shows up as `unknown`, and that is a finding in its own right.
+2. Shorten lifetimes where you control the issuer, and automate renewal before the CA schedule forces it. Test the renewal path with a deliberately short lifetime.
+3. Keep algorithm choice in configuration. Hard-coded ECDSA P-256 in a dozen templates is the slowest part of any migration.
+4. Ask your HSM and CA vendors for dated ML-DSA support in their firmware and APIs. A root that cannot be re-signed with a new algorithm is a root that needs a new trust chain.
+5. For code signing, decide which keys are stateful and which are not, and where the state lives, before the first device ships.
+6. Track the MTC and composite drafts, and do not build a private PKI around either until the RFC numbers exist.
+
+## Where Vantage fits
+
+Vantage's scans report the algorithms and key sizes of the certificates and keys they find in source code, and its TLS probe reads the certificate chain a server presents. A `vantage scan . --format cbom` run writes a CycloneDX 1.6 inventory that lists the algorithms it can resolve, and any key size or curve it cannot determine is marked `unknown` rather than guessed. Use that output as the starting inventory for the steps above, and re-run it after each renewal cycle to confirm the chain sizes and algorithms match what you intended.
+
+## Sources
+
+- [CA/Browser Forum, Ballot SC-081v3 (11 April 2025)](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/): lifetime schedule endpoints and vote
+- [Google Security Blog, Cultivating a robust and efficient quantum-safe HTTPS (27 Feb 2026)](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/): MTC direction and Chrome root store phases
+- [NIST, FIPS 204 ML-DSA (13 August 2024)](https://csrc.nist.gov/pubs/fips/204/final): standard and publication date
+- [NIST, SP 800-208 stateful hash-based signatures](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf): LMS and XMSS for firmware signing
+- [RFC 9000, QUIC, section 8.1](https://www.rfc-editor.org/rfc/rfc9000#section-8.1): anti-amplification limit
+- [Cloudflare, State of the post-quantum Internet in 2025 (28 Oct 2025)](https://blog.cloudflare.com/pq-2025/): status of public post-quantum certificates

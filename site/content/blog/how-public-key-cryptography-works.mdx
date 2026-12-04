@@ -1,0 +1,119 @@
+---
+title: "How public-key cryptography works: RSA, Diffie-Hellman and elliptic curves"
+slug: "how-public-key-cryptography-works"
+date: "2026-12-04"
+category: "Foundations"
+readTime: "8 min read"
+summary: "RSA, Diffie-Hellman and elliptic curves from first principles, with toy numbers you can check by hand, the hard problem behind each, and where they appear."
+sourceRef: "Part 02 · Basics"
+---
+
+Public-key cryptography lets two parties who have never met agree on a secret, or prove who they are, using only public information. Three families do almost all of this work today: RSA, Diffie-Hellman and its elliptic-curve variant, and elliptic-curve signatures. Each one relies on a mathematical operation that is easy in one direction and hard to reverse. This guide builds each of them with numbers small enough to check on paper, then looks at real key sizes and where the protocols show up.
+
+<MetricGrid items="112 bits|Classical strength commonly cited for RSA-2048;32 bytes|X25519 public key;256 bytes|RSA-2048 signature or modulus;64 bytes|Ed25519 signature" />
+
+## Arithmetic you need
+
+Write `a mod n` for the remainder when `a` is divided by `n`. So `17 mod 5` is `2`, and `2^10 mod 1000` is `24`, since 1024 leaves remainder 24.
+
+Modular exponentiation, computing `g^x mod n`, is fast even when `x` has thousands of bits, because you can square and multiply repeatedly. Going the other way is hard in the right group. Given `g`, `n` and the result `y`, finding `x` is the discrete logarithm problem. Given `n`, finding its prime factors is the factoring problem. Public-key cryptography builds trapdoors on these: the owner knows a shortcut that the public does not.
+
+## RSA from scratch
+
+RSA rests on factoring. Here is the whole scheme with the primes 61 and 53.
+
+1. Pick two primes, `p = 61` and `q = 53`. Their product `n = 3233` is the public modulus.
+2. Compute `phi = (p - 1)(q - 1) = 60 x 52 = 3120`. Anyone who knows `phi` can break the key, and `phi` is easy to compute only if you already know `p` and `q`.
+3. Choose a public exponent `e` coprime to `phi`. Take `e = 17`.
+4. Compute the private exponent `d` with `e x d = 1 (mod phi)`. Here `d = 2753`, because `17 x 2753 = 46801 = 15 x 3120 + 1`.
+
+The public key is `(n, e) = (3233, 17)`. The private key is `d`.
+
+To encrypt the message `m = 65`, compute `c = m^e mod n = 65^17 mod 3233 = 2790`. To decrypt, compute `c^d mod n = 2790^2753 mod 3233 = 65`. The trapdoor is `d`, and computing `d` requires `phi`, which requires the factors.
+
+Signing reverses the roles: the signer computes `s = m^d mod n`, and anyone checks `s^e mod n = m`. In real deployments the signer hashes the message first and applies padding. The padding is not optional.
+
+<Callout type="warn" title="Textbook RSA is not safe">
+  Encrypting raw numbers as above, or signing without padding, leaks information
+  and allows forgeries. Real systems use padded schemes such as RSA-OAEP for
+  encryption and RSA-PSS for signatures. The toy numbers are for understanding
+  the algebra only.
+</Callout>
+
+Real RSA moduli are 2048 bits or more, so factoring `n` by trial division or the best known classical methods is infeasible. You can see the real sizes yourself:
+
+```sh
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out rsa.pem
+openssl pkey -in rsa.pem -pubout -outform DER | wc -c    # 294 bytes
+```
+
+The 294 bytes are the DER-encoded public key, which contains the 256-byte modulus, the exponent and some structure. A signature made with that key is 256 bytes long.
+
+## Diffie-Hellman: agreeing on a secret in public
+
+Diffie-Hellman (DH) lets two parties create a shared secret over an open channel. Everyone agrees on a prime `p` and a generator `g` in advance. Take `p = 23` and `g = 5`.
+
+1. Alice picks a private number `a = 6` and sends `A = g^a mod p = 5^6 mod 23 = 8`.
+2. Bob picks `b = 15` and sends `B = 5^15 mod 23 = 19`.
+3. Alice computes `B^a mod 23 = 19^6 mod 23 = 2`.
+4. Bob computes `A^b mod 23 = 8^15 mod 23 = 2`.
+
+Both now hold `2`, and an eavesdropper sees only `p`, `g`, `8` and `19`. To get Alice's secret, the eavesdropper must solve `5^a = 8 (mod 23)` for `a`, which is a discrete logarithm. With `p = 23`, trying every exponent takes a moment. With a 2048-bit prime it does not, even with the best known classical methods.
+
+Plain DH has a serious gap: it does not say who is on the other end. An attacker in the middle can run one exchange with Alice and another with Bob. The fix is to sign the exchange with a long-term key, which is where signatures come in below.
+
+## Elliptic curves: the same idea with smaller numbers
+
+An elliptic curve is the set of points `(x, y)` satisfying an equation such as `y^2 = x^3 + 2x + 2`, computed modulo a prime. Take the prime 17. The points on `y^2 = x^3 + 2x + 2 (mod 17)` form a group once you add a special point at infinity: there are 19 points in total, and they can be combined with a chord-and-tangent rule.
+
+Pick the base point `G = (5, 1)`. Adding it to itself gives `2G = (6, 3)`, then `3G = (10, 6)`, and so on. Multiplying a point by a number `k` is easy: double and add. Going backwards, from the point `kG` to `k`, is the elliptic-curve discrete logarithm problem (ECDLP). In this group, `19G` returns to the point at infinity, so `G` has order 19 and `k` only matters modulo 19. That is also why the toy group is weak: 19 possibilities can be tried by hand.
+
+Elliptic-curve Diffie-Hellman (ECDH) works like DH in the previous section, except that Alice's public value is `aG` and Bob's is `bG`, and both compute `abG`. Real curves use fields with 2^255 or more elements. Curve25519 is used by X25519, and P-256 is the most common NIST curve.
+
+The payoff is size. A 256-bit elliptic-curve key gives roughly the strength of a 3072-bit RSA key, so it is more than ten times shorter. The public key for X25519 is 32 bytes. An uncompressed P-256 point is 65 bytes: one prefix byte plus two 32-byte coordinates.
+
+## The hard problems and their key sizes
+
+| Family                       | Hard problem          | Best known classical attack (general)            | Quantum attack        |
+| ---------------------------- | --------------------- | ------------------------------------------------ | --------------------- |
+| RSA                          | Factoring the modulus | Sub-exponential (number field sieve)             | Shor, polynomial time |
+| DH, DSA                      | Discrete log mod p    | Sub-exponential (index calculus, NFS)            | Shor, polynomial time |
+| ECDH, ECDSA, Ed25519, X25519 | ECDLP                 | Exponential, generic (about sqrt of group order) | Shor, polynomial time |
+
+NIST's IR 8547 assigns RSA and ECDSA at least 112 bits of classical strength and EdDSA at least 128 bits. The commonly cited pairings are RSA-2048 with 112 bits, RSA-3072 with 128 bits, and P-256 with about 128 bits, the last two from NIST's SP 800-57 guidance. Check that document for the exact pairings. The point of the table is that elliptic curves reach a given strength with much smaller numbers, and that is why they replaced RSA in most new protocols.
+
+Sizes from the measurements in this series:
+
+| Algorithm | Public key                  | Signature                  | Notes             |
+| --------- | --------------------------- | -------------------------- | ----------------- |
+| RSA-2048  | 256 bytes modulus (294 DER) | 256 bytes                  | Measured above    |
+| P-256     | 65 bytes uncompressed       | 64 bytes raw, 70 to 72 DER | ECDSA             |
+| X25519    | 32 bytes                    | none                       | Key exchange only |
+| Ed25519   | 32 bytes                    | 64 bytes                   | Signature only    |
+
+## Key exchange, KEM and signatures
+
+These three words get mixed up, and they matter because post-quantum algorithms arrive in different forms.
+
+- **Key exchange** is an interactive protocol. Each side sends a public share and combines its own private value with the other's to reach the same secret. DH, ECDH and X25519 work this way.
+- **KEM**, a key encapsulation mechanism, is one-directional. The sender takes the recipient's public key and produces a ciphertext plus a shared secret. The recipient uses its private key to recover the same secret. ML-KEM is a KEM, and ECDH can be wrapped in the same interface.
+- **Signature** proves that the holder of a private key approved a message, and anyone with the public key can check it. A signature gives authenticity and integrity, not secrecy.
+
+A TLS 1.3 handshake uses all three in sequence. A key exchange produces the session secret. The server signs the handshake transcript to prove its identity. The certificate chain links that signing key to a trusted authority.
+
+## Where you meet these algorithms
+
+- **TLS:** the client's `key_share` extension carries an ECDHE public value, typically X25519. The server returns its share and proves possession of its certificate's private key with a signature in the CertificateVerify message.
+- **SSH:** the `kex` algorithm is the key exchange. On OpenSSH 10.5 `ssh -Q kex` lists `curve25519-sha256` and the hybrid `mlkem768x25519-sha256`, while `ssh -Q key` lists host-key types such as `ssh-ed25519` and `ecdsa-sha2-nistp256`. An Ed25519 public key line from `ssh-keygen -t ed25519` is about 120 bytes including the comment.
+- **Code signing:** the publisher signs the binary's digest with a private key, and the operating system checks the signature against a certificate chain rooted in a trusted store.
+- **JSON Web Tokens:** the `alg` header names the signature scheme. `RS256` is RSA with SHA-256, `ES256` is ECDSA on P-256 with SHA-256, and `EdDSA` covers Ed25519. A verifier that accepts an algorithm chosen by the token itself is a well-known source of bugs, so pin the expected algorithm.
+
+## Where Vantage fits
+
+Vantage reads your source code and reports the public-key algorithms and key sizes it can resolve. `vantage scan . --format json` lists each detection with its algorithm and key size, and a size that depends on a value it cannot determine statically is reported as `unknown` instead of a guessed number. Go is the strongest source of detections today, and Python support is experimental. `vantage probe` checks which key-exchange groups and certificates a live TLS or SSH server offers, which is the other half of the question: what your code asks for is not always what the server accepts.
+
+## Sources
+
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final)](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)
+- [RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/rfc/rfc10024)
+- [Cloudflare, Another look at post-quantum signatures](https://blog.cloudflare.com/another-look-at-pq-signatures/)

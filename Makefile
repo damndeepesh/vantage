@@ -1,4 +1,4 @@
-.PHONY: setup dev fmt check build bench bench-corpus bench-results
+.PHONY: site-docs setup dev fmt check build bench bench-corpus bench-results
 
 setup:
 	rustup component add rustfmt clippy
@@ -32,3 +32,6 @@ bench-corpus:
 bench-results:
 	scripts/bench-fetch.sh
 	cargo run -q --locked --example accuracy -- --corpus --write-baseline --write-results > /dev/null
+
+site-docs: ## copy repo docs shown on the website into site/content/docs
+	./scripts/sync-site-docs.sh

@@ -1,0 +1,95 @@
+---
+title: "Harvest now, decrypt later: the threat that starts before quantum computers exist"
+slug: "harvest-now-decrypt-later"
+date: "2026-12-04"
+category: "Foundations"
+readTime: "8 min read"
+summary: "How harvest-now-decrypt-later works, why it is about how long data must stay secret, Mosca's inequality with a worked example, and what to protect first."
+sourceRef: "Part 04 · Threat model"
+---
+
+Harvest now, decrypt later (HNDL) means an attacker records encrypted traffic or stores encrypted files today, keeps them, and decrypts them once a quantum computer can break the key exchange that protected them. The attack needs no deadline and no quantum computer on the day it starts. The real question is how long the data must stay secret compared with how long the attacker is willing to wait.
+
+<MetricGrid items="1 million|Noisy qubits in a 2025 estimate for factoring RSA-2048;under 1 week|Estimated runtime in that same estimate;0.1%|Physical gate error rate the estimate assumes;1/2 chance|Mosca's 2015 forecast of breaking RSA-2048 by 2031" />
+
+## What the attack looks like
+
+Confidentiality means that only the intended readers can read a message. HNDL attacks confidentiality retroactively. The steps are simple:
+
+1. The attacker gets a position on the path, such as a backbone link, a compromised router, a cloud provider's internal network, or a lawful-intercept system, and records the handshakes and ciphertext that pass through it.
+2. The attacker copies encrypted files and backups where it can reach them.
+3. Storage is cheap compared with the value of the data, so the recordings are kept for years.
+4. The key exchange in those recordings uses RSA, or elliptic-curve Diffie-Hellman (ECDH). A large enough quantum computer running Shor's algorithm can recover the private key behind either one from its public values.
+5. When that machine exists, the attacker runs the break against the stored recordings, recovers the session keys, and reads everything at once.
+
+Nothing in that chain needs to happen in real time. The cost is paid up front in storage, and the payoff arrives whenever the hardware does.
+
+## Why this is about confidentiality, not signatures
+
+Most public discussion of quantum risk talks about signatures, and that is the wrong starting point for HNDL. A signature proves that a message was produced by a holder of a private key. A forged signature only matters if someone accepts it. A signature made in 2026 that becomes forgeable in 2040 is harmful only if a relying party still trusts it in 2040. For many documents and software updates, the validity window closes long before that.
+
+Encrypted data does not work that way. Its value sits in the contents, and the contents do not expire when the key becomes weak. A health record encrypted in 2026 is just as readable in 2040 if the key exchange protecting it can be broken. That is why the first migration work for most systems is key exchange and encryption at rest. Signatures still need a plan, especially long-lived certificate authorities and firmware trust roots, but they can usually follow a few steps later.
+
+## Mosca's inequality
+
+Michele Mosca's 2015 paper "Cybersecurity in an era with quantum computers: will we be ready?" gives a simple way to decide whether HNDL is already a problem for a given dataset. Write three durations:
+
+- **X**: how long the data must stay confidential.
+- **Y**: how long it takes to migrate the systems that protect the data to quantum-safe algorithms.
+- **Z**: how long until a cryptographically relevant quantum computer (CRQC) exists.
+
+If X + Y > Z, the data is already exposed by the time you finish migrating, and the migration should have started. Write-ups use different letters, but the logic is the same.
+
+Worked example one. Patient records must stay confidential for X = 30 years. Migrating every system that handles them takes Y = 5 years. Suppose you assume Z = 20 years. Then X + Y = 35 is greater than Z = 20. Records written today are at risk even if you start the migration now, so the useful question becomes how much of the archive is already exposed and which parts can be re-encrypted.
+
+Worked example two. A session-token store has X = 1 day, because a token is worthless after it expires. With Y = 2 years and Z = 10 years, X + Y is well below Z. The inequality says this store can wait for the normal migration cycle. The same reasoning applied to the patient records shows why the answer depends on the data, not on the algorithm.
+
+Z is the hard part. Nobody knows it. Mosca's 2015 abstract gave "a 1/2 chance of breaking RSA-2048 by 2031," which was a forecast, not a schedule, and it is now a decade old. Treat Z as an explicit assumption that you state, record, and revise, not as a date you look up.
+
+## Who can realistically do it
+
+There are two separate capabilities: collecting the data and decrypting it.
+
+Collection is the part that is already happening. In a bulletin dated 3 September 2026, CISA and partners in the G7 Cyber Security Working Group said that "malicious cyber threat actors are already intercepting and storing public-key encrypted data today." That is a government statement about current behaviour. It does not say how much data any actor holds, and no credible public account that quantifies it has been identified. Treat the existence of collection as established and its scale as unknown.
+
+Decryption needs a CRQC, and none exists. The most cited public estimate is Craig Gidney's 2025 paper, which estimates that a 2048-bit RSA integer could be factored in under a week by a machine with under a million noisy qubits, assuming a physical gate error rate of 0.1% and a surface-code cycle time of 1 microsecond. Those are resource estimates for hardware that has not been built. Current machines are far from that scale. The realistic threat is therefore an actor that can collect now, has a long time horizon, and is prepared to wait. Governments fit that profile, which is why government guidance addresses HNDL directly. A criminal group that wants a payment next month does not.
+
+## Which data is at risk
+
+The data at risk is anything whose value outlasts the Z window you assume. In practice that means:
+
+- Health and genetic records, which stay sensitive for a patient's lifetime.
+- Legal, personal and financial records with long retention rules.
+- Government and defence information with long classification periods.
+- Intellectual property: designs, source code, formulas and negotiation files.
+- Long-lived keys and secrets, including device root keys and encrypted backups kept for years.
+
+Any archive of encrypted data is exposed by the same logic, however old the archive is. If the key exchange that wrapped its keys used RSA or ECDH, the archive is a recording.
+
+Some data is much less exposed. Short-lived session data that is worthless after it expires, and data that was public anyway, do not gain much from being decrypted later. Symmetric encryption is in a different position. Grover's algorithm can, in an idealised model, halve the effective strength of a symmetric key against brute force, so AES-256 keeps about 128 bits of security against a quantum search. AES-128 falls to about 64 bits in the same model. That is why 256-bit symmetric keys are the usual recommendation for data that must stay confidential for decades, and why the main post-quantum work is in public-key algorithms rather than in replacing AES.
+
+## Why forward secrecy does not save you
+
+Forward secrecy means that each session uses a fresh, ephemeral key exchange. If the server's long-term private key is stolen later, past sessions stay protected, because the session keys were derived from ephemeral secrets that were discarded. That is a real and useful property, and it defends against theft of long-term keys.
+
+It does not defend against HNDL, because HNDL breaks the exchange itself. Take TLS 1.3 with an ECDHE key share. The client and server exchange public points, and both compute the same shared secret from their ephemeral private keys. A passive recorder sees both public points. A CRQC running Shor's algorithm recovers the ephemeral private key from the public point, reconstructs the shared secret, and derives the session key. The ephemeral key was deleted after the session, but the attacker never needed the stored copy. They computed it.
+
+The fix is hybrid key exchange. The client sends both a classical share and a post-quantum share, for example X25519 and ML-KEM-768 combined as the group `X25519MLKEM768`. The session key is derived from both secrets, so an attacker has to break both to recover it. Hybrid designs cost something: the ML-KEM-768 public key is 1,184 bytes and its ciphertext is 1,088 bytes, which adds to every handshake. For most web and API traffic that cost is acceptable, and it is the reason the hybrid group exists.
+
+## What to prioritise first
+
+1. **Build a data-lifetime table.** For each system, list the data class and its confidentiality lifetime X. Without X, Mosca's inequality cannot be evaluated.
+2. **Find every key exchange and wrapping step on that data's path.** That includes TLS, SSH, VPN tunnels, message queues, backup transfers and key wrapping for archives. Anything that uses RSA, ECDH or classic Diffie-Hellman for data with X greater than zero goes on the list.
+3. **Enable hybrid key exchange where the stack supports it.** For TLS and SSH this is often a library upgrade and a configuration change. Test the handshake size and latency on your own traffic before rolling it out widely.
+4. **Re-encrypt the most sensitive archives.** Where an archive's keys are wrapped with RSA or ECDH, re-wrap them with a post-quantum scheme, starting with the data that has the longest X.
+5. **Give signatures and PKI their own schedule.** Long-lived certificate authorities, firmware roots and signed archives need early planning, because replacing a trust root is slow. Most day-to-day signatures can follow.
+
+## Where Vantage fits
+
+Vantage covers the inventory steps. `vantage scan .` reports the RSA, ECDH and other algorithms it can resolve in Go source, and Python source with lower coverage. `vantage probe example.com ssh://git.example.com` reports what a live TLS or SSH server supports, including hybrid groups such as `X25519MLKEM768`, and only probe hosts you are authorised to test. Anything it cannot resolve is reported as `unknown`, never guessed. Vantage cannot supply X, because that is your data's legal and business lifetime. Measured Go recall is 82.1% on five unseen repositories and Python recall is 17.5%, so treat Python results as a partial inventory.
+
+## Sources
+
+- [Mosca, "Cybersecurity in an era with quantum computers: will we be ready?" (IACR ePrint 2015/1075)](https://eprint.iacr.org/2015/1075)
+- [Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits" (arXiv:2505.15917)](https://arxiv.org/abs/2505.15917)
+- [CISA and G7 Cyber Security Working Group call to action on post-quantum migration (bulletin, 3 September 2026)](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4284027)

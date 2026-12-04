@@ -1,0 +1,139 @@
+---
+title: "Post-quantum deadlines: NIST IR 8547, EO 14412, OMB M-26-15 and the rest"
+slug: "compliance-timelines-ir-8547-eo-14412"
+date: "2026-12-04"
+category: "Governance"
+readTime: "7 min read"
+summary: "Verified post-quantum deadlines for the US, EU, UK, Canada and Australia, with a clear split between what is binding and what is guidance."
+sourceRef: "Part 14 · Deadlines"
+---
+
+Four dates matter most right now: the 2030 deprecation of RSA and elliptic-curve public-key algorithms in NIST standards, the December 31, 2030 target for key establishment on US federal high-impact systems, the 2031 signature target for the same systems, and the 2035 disallowance date. Only some of these are binding, and the binding ones are narrower than the headlines suggest. This post lists each deadline with its source and says which kind it is.
+
+<MetricGrid items="2030|NIST deprecates quantum-vulnerable public-key algorithms;Dec 31, 2030|US federal high-impact systems move key establishment to PQC;2031|US federal high-impact systems move signatures to PQC;2035|NIST disallows quantum-vulnerable public-key algorithms in its standards" />
+
+## Binding or guidance
+
+Readers mix these up, so decide first what kind of document each item is.
+
+- **Binding** means a statute, an executive order that directs agencies, an OMB memorandum that agencies must implement, or a regulation once it is final.
+- **Guidance** means a standard, a recommendation or a national cyber-agency roadmap. It shapes procurement and audits, but it does not by itself create a legal duty.
+
+EO 14412 is explicit that it does not create enforceable rights for anyone outside government. Section 7(c) says it "does not create any right or benefit, substantive or procedural, enforceable at law or in equity by any party against the United States." Federal contractors will feel it through the FAR rules that follow, which are proposed rules until they are finalized.
+
+## United States
+
+### The statute: Quantum Computing Cybersecurity Preparedness Act
+
+Public Law 117-260 was signed on December 21, 2022. It requires OMB to issue guidance that makes agencies inventory their quantum-vulnerable IT and prioritize migration. It excludes national security systems ([M-26-15 cites it as Pub. L. 117-260, section 4(c)](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)). This is binding on agencies.
+
+### OMB M-23-02 (November 2022)
+
+M-23-02 directs agencies to submit a prioritized inventory of systems that use CRQC-vulnerable cryptography. The first was due May 4, 2023, and then "annually thereafter until 2035, or as directed by superseding guidance." It excludes national security systems, and it asks agencies to focus first on their most sensitive systems ([OMB M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf)). Whether M-26-15 supersedes it is not stated in M-26-15, which does not mention M-23-02. Treat the annual inventory as still in force until OMB says otherwise, and check OMB's memo page for any later guidance.
+
+### Executive Order 14412 (signed June 22, 2026)
+
+The order is titled "Securing the Nation Against Advanced Cryptographic Attacks." It was published in the Federal Register on June 25, 2026. The dates below are the ones in its text. The day counts are computed from June 22, 2026, not stated in the order.
+
+| Trigger    | Date (computed)    | Requirement                                                                                                                                                                                                                       | Status on December 4, 2026 |
+| ---------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 30 days    | July 22, 2026      | Each agency names a PQC migration lead, who reports to the CIO (section 4(a))                                                                                                                                                     | Past                       |
+| 90 days    | September 20, 2026 | OMB issues guidance requiring each agency to review HVAs and high-impact systems and plan their migration (section 4(b))                                                                                                          | Past                       |
+| 180 days   | December 19, 2026  | NIST starts a PQC pilot on its own systems (section 4(c)); NSA reports on NSS migration (section 5(c)); FAR Council proposes contractor FIPS rule (section 6(c)); NIST revises CMVP validation to speed up modules (section 6(b)) | Fifteen days away          |
+| 270 days   | March 19, 2027     | CISA, with NIST, publishes minimum elements for a cryptographic bill of materials (section 5(d)); FAR Council proposes vulnerability-disclosure rule (section 6(d))                                                               | Upcoming                   |
+| Fixed date | Dec 31, 2027       | NIST pilot completed (section 4(c))                                                                                                                                                                                               | Upcoming                   |
+| Fixed date | Dec 31, 2030       | HVAs and high-impact systems use PQC for key establishment (section 4(b)(ii)); covered contractors comply with FIPS including PQC algorithms (section 6(c))                                                                       | Upcoming                   |
+| Fixed date | Dec 31, 2031       | HVAs and high-impact systems use PQC for digital signatures (section 4(b)(iii))                                                                                                                                                   | Upcoming                   |
+
+The 180-day row is the one to watch: it lands about two weeks from the date of this post. The FAR items are proposed rules, so the 2030 contractor date is not yet binding.
+
+### OMB M-26-15 (June 24, 2026)
+
+M-26-15 implements the order for civilian agencies. It does not apply to national security systems. Three dates matter: each agency's PQC Migration Plan is due 120 days after the memo, which works out to October 22, 2026, and has already passed. Agencies must migrate for key establishment by December 31, 2030, and must support TLS 1.3 "as soon as practicable, but not later than January 2, 2030." Its five phases run 2026 to 2027 (strategy and discovery), 2027 to 2028 (pilots), 2028 to 2030 (prioritized key establishment), 2031 (signatures) and 2035 (full migration). Agencies must align their plans with NIST IR 8547 ([M-26-15, sections 3 and 4](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)).
+
+### NIST IR 8547, final October 2026
+
+NIST IR 8547, "Transition to Post-Quantum Cryptography Standards", was finalized on October 27, 2026, after a draft in November 2024 ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)). It is guidance, and M-26-15 makes federal agencies align with it. Its schedule:
+
+- **Quantum-vulnerable public-key algorithms** (RSA, ECDSA, DSA, ECDH, DH and MQV, at 112 bits of classical strength or more) are deprecated after 2030 and disallowed under NIST standards after 2035. "Deprecated" means the algorithm may still be used, with a known risk. "Disallowed" means it is no longer allowed for that purpose.
+- **112-bit symmetric standards**, such as 3DES, are disallowed in 2030.
+- **SHA-1** is disallowed in FIPS-validated modules after 2030.
+- **The earlier plan** was to disallow 112-bit public-key schemes on January 1, 2031, from SP 800-57. IR 8547 replaces that with the 2030 deprecation and 2035 disallowance.
+
+The report does not sunset AES or the SHA-2 and SHA-3 families. It says NIST-approved symmetric primitives at 128 bits or more are believed to meet Category 1 of the PQC security categories.
+
+<Callout type="warn" title="National security systems are not in this table">
+  NSA's CNSA 2.0 sets its own category-by-category dates for national security
+  systems, and neither the EO nor M-26-15 covers those systems. This post does
+  not list CNSA 2.0 dates. Read NSA's CNSA 2.0 FAQ and algorithm documents
+  directly for the current schedule.
+</Callout>
+
+## European Union
+
+The Commission issued a Recommendation on April 11, 2024. The NIS Cooperation Group then produced a Coordinated Implementation Roadmap, published June 23, 2025 ([Commission page](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography)). Its milestones are:
+
+- All Member States start the transition by the end of 2026.
+- High-risk use cases and critical infrastructure transition no later than the end of 2030, "as soon as possible."
+- Completion by 2035. Sources differ on scope. Some summaries say "as many systems as practically feasible," while ENISA's slides say all migrations complete for every risk level by December 31, 2035. Check the roadmap PDF for the exact wording.
+
+This is guidance. Each Member State adopts its own plan, and the CEPS task force criticized the roadmap for leaving most of the work to national governments.
+
+## United Kingdom
+
+The NCSC's timelines, first published March 20, 2025, set three milestones ([NCSC timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)):
+
+- **By 2028:** complete a full discovery exercise, define migration goals, and build an initial plan.
+- **By 2031:** complete the highest-priority migration activities and refine the roadmap.
+- **By 2035:** complete migration of all systems, services and products.
+
+This is guidance from the national authority, not law.
+
+## Canada
+
+The Cyber Centre's roadmap, ITSM.40.001, was issued in June 2025 for federal non-classified systems ([ITSM.40.001](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)). Departments must produce an initial PQC migration plan by April 2026 and report progress annually from then. High-priority systems finish by the end of 2031, and remaining systems by the end of 2035. The document is government policy for federal departments, not a law that binds private companies.
+
+## Australia
+
+The ASD planning guidance sets three milestones: a refined transition plan by the end of 2026, transition started on critical systems by the end of 2028, and completion by the end of 2030, with traditional asymmetric algorithms (RSA, Diffie-Hellman, ECDH and ECDSA) ceased by then ([ASD planning guidance](https://www.cyber.gov.au/business-government/secure-design/quantum/planning-for-post-quantum-cryptography)). Check the wording on the live page. It is recommended guidance.
+
+## FIPS validation and payment cards
+
+FIPS-validated modules are the gate for US federal use, and EO 14412 directs NIST to revise the CMVP process to accelerate validations within 180 days. Until NIST's revised process is published, expect long validation queues for new post-quantum modules.
+
+For payment cards, No PCI SSC requirement for post-quantum algorithms has been identified. Vendor articles read PCI DSS 4.0 as requiring a cryptographic inventory and a plan for when algorithms weaken. That is interpretation, not a PCI rule, so check the PCI SSC document library directly.
+
+## The table
+
+| Jurisdiction     | Date                                                 | Requirement                                         | Binding?                             | Source                                                                                                                                 |
+| ---------------- | ---------------------------------------------------- | --------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| US (statute)     | Dec 21, 2022                                         | Agency inventory and prioritized migration guidance | Yes, for agencies                    | [Pub. L. 117-260](https://www.govinfo.gov/content/pkg/PLAW-117publ260/html/PLAW-117publ260.htm)                                        |
+| US (OMB)         | May 4, 2023, then annually to 2035                   | Prioritized inventory of CRQC-vulnerable systems    | Yes, for agencies, unless superseded | [M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf)          |
+| US (EO 14412)    | Jun 22, 2026 onward                                  | Lead, inventory, HVA migration, FAR rules           | Yes for agencies; FAR rules proposed | [EO text](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)                                                          |
+| US (OMB M-26-15) | Oct 22, 2026 plan; Dec 31, 2030; Jan 2, 2030 TLS 1.3 | Plans, phased migration, TLS 1.3                    | Yes, for civilian agencies           | [M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)   |
+| NIST IR 8547     | Final Oct 2026; 2030 deprecation; 2035 disallowance  | Algorithm transition schedule                       | Guidance; agencies must align        | [NIST](https://csrc.nist.gov/pubs/ir/8547/final)                                                                                       |
+| EU               | End-2026 start; end-2030 high-risk; 2035 completion  | Coordinated roadmap                                 | Guidance; Member States adopt        | [Commission](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography) |
+| UK               | 2028, 2031, 2035                                     | Discovery, priority migration, completion           | Guidance                             | [NCSC](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)                                                                       |
+| Canada           | Apr 2026 plan; end-2031; end-2035                    | Federal plan and progress reports                   | Federal policy                       | [Cyber Centre](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)                                                          |
+| Australia        | End-2026, end-2028, end-2030                         | Plan, start, completion                             | Recommended guidance                 | [ASD](https://www.cyber.gov.au/business-government/secure-design/quantum/planning-for-post-quantum-cryptography)                       |
+
+## What to plan around
+
+If you build or run software for a US federal customer, the dates that matter are the agency plan and inventory obligations, the December 31, 2030 key establishment target, and the proposed FAR contractor rule. If you sell to anyone, the 2030 deprecation in NIST IR 8547 is the date to design around, because it is the one that most standards and procurement documents will reference. The EU, UK, Canada and Australia all set completion around 2035, and priority deadlines in 2030 or 2031, so a plan built to those dates travels well.
+
+Two federal items have already passed: the agency PQC migration lead (July 22, 2026) and the M-26-15 plan submission (October 22, 2026). The 180-day items fall on December 19, 2026, so any agency or contractor that has not yet named a lead or started a plan is behind the order's own schedule.
+
+Here is how the dates combine. Suppose a federal agency classifies a records system as high impact, and its data must stay confidential until 2034. EO 14412 requires key establishment on PQC by December 31, 2030 and signatures by December 31, 2031, regardless of NIST's 2035 disallowance date. IR 8547 makes the same point: its 2030 to 2035 window "does not alter the earlier deadlines" for high-value and high-impact systems. The same records in a system that is not high impact still follow M-26-15's prioritization and NIST's schedule, where public-key use is deprecated after 2030 and disallowed after 2035. The earlier date controls, so the high-impact deadline sets the plan.
+
+## Where Vantage fits
+
+Vantage can produce the inventory that M-23-02 and M-26-15 ask for, in machine-readable form: `vantage scan . --format cbom` writes a CycloneDX 1.6 CBOM, and `vantage probe` reports what live TLS, SSH, SMTP and IMAP servers support. It does not produce the agency plan, the risk acceptance or the attestation. You can set your own floors in `.vantage.toml` with `[policy]`, such as `min_key_bits` and `deny`, because Vantage deliberately has no built-in CNSA 2.0 profile. Its README says so, and the reason is that CNSA 2.0 dates depend on product category, which a code finding cannot map to.
+
+## Sources
+
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)](https://csrc.nist.gov/pubs/ir/8547/final)
+- [OMB M-26-15, Execution of the Migration to Post-Quantum Cryptography (June 24, 2026)](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)
+- [Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (June 22, 2026)](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)
+- [OMB M-23-02, Migrating to Post-Quantum Cryptography (November 2022)](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf)
+- [NCSC, Timelines for migration to post-quantum cryptography (March 2025)](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)
+- [Canadian Centre for Cyber Security, ITSM.40.001 (June 2025)](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)

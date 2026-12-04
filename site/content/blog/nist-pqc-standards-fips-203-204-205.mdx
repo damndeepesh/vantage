@@ -1,0 +1,102 @@
+---
+title: "NIST's post-quantum standards: FIPS 203, 204 and 205, and what is still open"
+slug: "nist-pqc-standards-fips-203-204-205"
+date: "2026-12-04"
+category: "Governance"
+readTime: "8 min read"
+summary: "How NIST's eight-year post-quantum competition produced ML-KEM, ML-DSA and SLH-DSA, what each one is, what is still unstandardised, and why SIKE was broken."
+sourceRef: "Part 05 · Standards"
+---
+
+On 13 August 2024 NIST published its first three post-quantum standards: FIPS 203 (ML-KEM) for key establishment, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for digital signatures. They came out of an eight-year public competition, and they are the algorithms that most migration plans now name. This post covers how the competition ran, what each standard is, what is still open, and the one candidate that failed in public.
+
+<MetricGrid items="8 years|Length of NIST's public competition, from the 2016 call;69|Candidates in round 1, December 2017;3|Standards finalised 13 August 2024;9|Signature candidates in round 3 of the additional signatures process" />
+
+## How the competition ran
+
+Public-key cryptography is hard to design and slow to trust. A new scheme can look sound for years and then fall to a clever attack, so NIST chose an open process: publish the candidates, let anyone attack them, and narrow the field in rounds.
+
+The timeline is short enough to hold in your head:
+
+| When           | What happened                                                                 |
+| -------------- | ----------------------------------------------------------------------------- |
+| 2016           | NIST issued the call for submissions                                          |
+| December 2017  | Round 1 opened with 69 candidates                                             |
+| 2019           | Round 2 narrowed the field to 26 algorithms                                   |
+| July 2020      | Round 3 had seven finalists and eight alternates                              |
+| 5 July 2022    | NIST selected four algorithms for standardisation and four for a fourth round |
+| 13 August 2024 | FIPS 203, 204 and 205 published                                               |
+| 11 March 2025  | HQC selected as a backup key-establishment algorithm                          |
+
+The four algorithms chosen in 2022 were CRYSTALS-Kyber, CRYSTALS-Dilithium, FALCON and SPHINCS+. The round-four group was BIKE, Classic McEliece, HQC and SIKE. SIKE is covered below, because it was broken during round four.
+
+## What each standard is
+
+Each standard keeps the name of the original submission in its design lineage, but the names in the standards are new. NIST renamed the algorithms when it finalised them.
+
+**FIPS 203, ML-KEM** (Module-Lattice-Based Key-Encapsulation Mechanism) is derived from CRYSTALS-Kyber. A key-encapsulation mechanism (KEM) lets two parties agree on a shared secret: one side publishes a public key, the other side produces a ciphertext and a secret from it. ML-KEM has three parameter sets, ML-KEM-512, ML-KEM-768 and ML-KEM-1024, which NIST orders by increasing security strength and decreasing speed. Their public keys are 1,184 bytes for ML-KEM-768 and 1,568 bytes for ML-KEM-1024. Their ciphertexts are 1,088 and 1,568 bytes. The ML-KEM-768 secret key is 2,400 bytes and the ML-KEM-1024 secret key is 3,168 bytes. The shared secret is always 256 bits.
+
+**FIPS 204, ML-DSA** (Module-Lattice-Based Digital Signature Algorithm) is derived from CRYSTALS-Dilithium and is NIST's primary signature standard. The three parameter sets are ML-DSA-44, ML-DSA-65 and ML-DSA-87. Public keys are 1,312, 1,952 and 2,592 bytes. Signatures are 2,420, 3,309 and 4,627 bytes. A signature around 3.3 kilobytes is large compared with the 64 bytes of an Ed25519 signature, which matters in certificate chains, handshakes and constrained devices.
+
+**FIPS 205, SLH-DSA** (Stateless Hash-Based Digital Signature Algorithm) is derived from SPHINCS+. Its security rests only on the properties of hash functions, not on lattices. NIST describes it as a backup signature standard for exactly that reason: if lattice assumptions weaken, SLH-DSA does not share the failure. The price is size and speed. SLH-DSA signatures are much larger than ML-DSA signatures, and signing is slower. Its parameter sets are split between "s" (small signatures, slower signing) and "f" (fast signing, larger signatures), so check the individual byte sizes in FIPS 205 before sizing anything.
+
+## Parameter sets and security categories
+
+NIST describes security in five categories rather than in bits. Category 1 is designed to be at least as hard to break as AES-128 by key search, category 3 as AES-192, and category 5 as AES-256. Categories 2 and 4 sit between them and relate to collision-resistance comparisons. ML-KEM-512 is category 1, ML-KEM-768 is category 3 and ML-KEM-1024 is category 5.
+
+Choosing a parameter set is a trade-off between size, speed and margin. The usual default is the middle set, ML-KEM-768, because it leaves a margin over category 1 without the size of category 5. Several government profiles go higher, as the CNSA 2.0 section below shows.
+
+## FN-DSA and FIPS 206
+
+FN-DSA is the signature scheme based on FALCON. It is designed to produce smaller signatures than ML-DSA. The cost is an implementation that uses floating-point arithmetic during signing, which is harder to write in constant time. That is why NIST kept it as a separate standard rather than folding it into ML-DSA.
+
+Its status is less clear than the three finalised standards. Some reports say NIST submitted the FIPS 206 draft for approval on 28 August 2025. Whether an initial public draft or a final FIPS 206 has been published is not settled here. Check the NIST CSRC publications page before you plan around FN-DSA, and do not assume a date.
+
+## HQC: the backup key-establishment algorithm
+
+On 11 March 2025 NIST selected HQC as a second key-establishment algorithm. HQC is built on error-correcting codes rather than on lattices, which makes it a real alternative if lattice assumptions turn out to be weaker than expected. NIST stated its goal as a backup "based on a different math approach than ML-KEM." ML-KEM remains the recommended choice for general encryption. HQC is larger and slower.
+
+NIST's stated timeline is a draft standard in about a year, a 90-day public comment period, and a final standard in 2027. Those are plans, not commitments, and as of December 2026 no draft had been published. Check NIST CSRC for status.
+
+## SIKE: the lesson from a broken candidate
+
+SIKE was a round-four alternate, built on supersingular isogenies. Its security depended on the difficulty of finding an isogeny between two supersingular elliptic curves, a problem with a different structure from the lattice and code problems the other candidates used.
+
+On 30 July 2022, Wouter Castryck and Thomas Decru of KU Leuven posted "An efficient key recovery attack on SIDH." It attacks the underlying Supersingular Isogeny Diffie-Hellman protocol that SIKE was built on, and it recovers the private key. The authors state that their Magma implementation "breaks SIKEp434, which aims at security level 1, in about ten minutes on a single core." The attack is classical. It uses arithmetic geometry, not a quantum computer.
+
+The lesson is about assurance, not about isogenies in general. SIKE had been in public review for years, and the attack still came from a mathematical direction the reviewers had not used. Diversity of mathematical foundations is valuable because it hedges against this kind of surprise, but a hedge only helps if the scheme you diversify into has been analysed for long enough. SIKE is no longer on the path to standardisation. Check NIST CSRC for any formal withdrawal notice.
+
+## What is still unstandardised
+
+Three open items matter for planning.
+
+First, FN-DSA is not yet a published FIPS, as described above. Systems that want a compact lattice signature have to choose between ML-DSA and a draft.
+
+Second, the additional signatures process is still running. NIST wanted signature schemes outside structured lattices. Nine candidates entered round three: FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV. The submission team has since withdrawn HAWK, which leaves eight. None of these is a standard, and none should be deployed as one.
+
+Third, HQC is a selected algorithm without a published standard. Treat it as a future option, not a current one.
+
+## Stateful hash-based signatures: SP 800-208
+
+Separately from the FIPS standards, NIST's SP 800-208 (October 2020) specifies two stateful hash-based signature schemes, LMS and XMSS, along with their multi-tree variants HSS and XMSS^MT. Stateful means that the signer must keep a counter, and each signature consumes one one-time key from a tree. If the state is rolled back, or the same key index is reused, the scheme's security fails. That is a deployment constraint, not a theoretical one: a firmware-signing system that clones a virtual machine can reuse state and break the signatures.
+
+Stateful schemes are useful where the signer is controlled, such as firmware and software-release signing, because their security rests only on hash functions and the state can be managed.
+
+## CNSA 2.0 picks
+
+NSA's Commercial National Security Algorithm suite, CNSA 2.0, names a narrower set for US national security systems. Its published FAQ lists ML-KEM-1024 for key establishment and ML-DSA-87 for signatures, and it lists LMS and XMSS for firmware and software signing. Those picks are the highest parameter set of the lattice schemes and the stateful hash-based schemes for code signing, and they are stricter than the NIST defaults. Take CNSA 2.0 transition dates from NSA's own FAQ rather than from a summary.
+
+## Where Vantage fits
+
+Vantage's Go detectors cover ML-KEM and ML-DSA calls, and its TLS probe classifies hybrid key-exchange groups such as `X25519MLKEM768`. `vantage scan . --format cbom` writes a CycloneDX 1.6 bill of materials that records what it found. Vantage has no built-in CNSA 2.0 profile, so you set your own requirements, such as a minimum parameter set, in the `[policy]` section of `.vantage.toml`. It reports only what it can resolve, so a parameter set it cannot determine appears as `unknown` rather than being assumed.
+
+## Sources
+
+- [NIST, "NIST releases first 3 finalized post-quantum encryption standards" (13 August 2024)](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
+- [NIST, "NIST selects HQC as fifth algorithm for post-quantum encryption" (11 March 2025)](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption)
+- [NIST CSRC, additional digital signature schemes round 3 (page updated 13 October 2026)](https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures)
+- [Castryck and Decru, "An efficient key recovery attack on SIDH" (IACR ePrint 2022/975)](https://eprint.iacr.org/2022/975)
+- [NIST SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes (October 2020)](https://csrc.nist.gov/pubs/sp/800/208/final)
+- [NIST CSRC, FIPS 203 final](https://csrc.nist.gov/pubs/fips/203/final)
+- [NIST CSRC, FIPS 204 final](https://csrc.nist.gov/pubs/fips/204/final)
+- [NIST CSRC, FIPS 205 final](https://csrc.nist.gov/pubs/fips/205/final)

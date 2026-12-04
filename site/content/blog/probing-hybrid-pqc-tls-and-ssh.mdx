@@ -1,0 +1,165 @@
+---
+title: "Testing whether your TLS and SSH endpoints negotiate post-quantum key exchange"
+slug: "probing-hybrid-pqc-tls-and-ssh"
+date: "2026-12-04"
+category: "Protocols"
+readTime: "8 min read"
+summary: "How to check, with openssl s_client and ssh, whether a host negotiates X25519MLKEM768 or mlkem768x25519-sha256, what those checks cannot prove, and a before and after config for nginx and OpenSSH."
+sourceRef: "Part 11 · Testing endpoints"
+---
+
+You can check whether a TLS or SSH endpoint negotiates a post-quantum key exchange in a few minutes, with tools that already ship on most machines. The check answers a narrower question than it looks like. It tells you what the endpoint accepts when you offer a specific group or algorithm, not what every client will get, and a load balancer or CDN may answer on the server's behalf. This article shows the commands, how to read their output, and what to change when the answer is no.
+
+<MetricGrid items="3.5+|OpenSSL version with X25519MLKEM768 support;9.9|OpenSSH release that added mlkem768x25519-sha256;10.0|OpenSSH release that made it the default;0|Application data a probe sends" />
+
+## What you are testing
+
+A key exchange is the step where two sides agree on a secret before any application data is sent. Part 10 covered the hybrid groups. For TLS 1.3 the group name is `X25519MLKEM768`, and it combines X25519 with ML-KEM-768. For SSH the algorithm name is `mlkem768x25519-sha256`, and it does the same job.
+
+A probe makes one handshake with a chosen offer and reads the answer. If the server completes the handshake with the hybrid, it supports the hybrid for that offer. Three terms need precise meanings for the rest of this article:
+
+Supports means the server can complete a handshake using the group, given a client that offers it. Prefers means that when a client offers several groups, the server picks the post-quantum one. Negotiates means the group that ends up in use on one specific connection, which depends on both sides.
+
+A probe can establish support. It cannot establish preference or what your own clients will negotiate, unless you test with the same client software.
+
+## Check the tools first
+
+TLS needs OpenSSL 3.5 or later on the machine you test from. Older builds do not recognise the group name, so the probe fails before it reaches the network.
+
+```sh
+openssl version
+openssl list -kem-algorithms | grep -i mlkem
+```
+
+The second command should list `X25519MLKEM768` among the KEMs. If it does not, you are on an older build or a provider that has not loaded the algorithm.
+
+SSH needs OpenSSH 9.9 or later for the ML-KEM hybrid. The `-Q` flag lists what the local client supports, with no network traffic.
+
+```sh
+ssh -V
+ssh -Q kex
+```
+
+Look for `mlkem768x25519-sha256` in the output. OpenSSH 9.0 and later also list `sntrup761x25519-sha512`, the earlier post-quantum option, which the OpenSSH project describes as available by default since 9.0.
+
+## Probing a TLS endpoint
+
+The core test is a handshake with an offer that contains only the hybrid group. If the server answers, it supports the hybrid. If it refuses, the failure tells you the server does not have a group in common with that offer.
+
+```sh
+openssl s_client -connect example.com:443 -servername example.com \
+  -groups X25519MLKEM768 -brief </dev/null
+```
+
+Read the output for the line that names the negotiated group, and grep for the group name if you script it. The exact wording of that line can vary by build, so run the command once by hand, without `-brief`, to see what your OpenSSL prints. Then match on what you saw.
+
+A handshake with only the hybrid offered can fail for reasons other than a missing group: a certificate problem, a network middlebox, or a server that resets on large ClientHello messages. To isolate the group, run the same command with a classical group.
+
+```sh
+openssl s_client -connect example.com:443 -servername example.com \
+  -groups X25519 -brief </dev/null
+```
+
+If the classical offer succeeds and the hybrid-only offer fails, the server does not support the hybrid for that offer, or something on the path rejects the larger ClientHello. Part 10 covered that second case. The two causes look the same from the probe, so run the same test from a second network if you can.
+
+To see which group wins when both are offered, pass the hybrid first and X25519 second, then reverse the order:
+
+```sh
+openssl s_client -connect example.com:443 -servername example.com \
+  -groups X25519MLKEM768:X25519 -brief </dev/null
+openssl s_client -connect example.com:443 -servername example.com \
+  -groups X25519:X25519MLKEM768 -brief </dev/null
+```
+
+If the negotiated group follows the order you offered, the offer is deciding, and that is the client's choice. If it stays the same in both orders, the server is choosing by its own preference list. That is the only part of this test that gives any signal about preference, and it reflects this one server build, so treat it as a sample.
+
+## Probing an SSH endpoint
+
+OpenSSH lets you force a single key exchange algorithm on the client side. The test mirrors the TLS one: offer only the hybrid, and see whether the connection gets past key exchange.
+
+```sh
+ssh -o KexAlgorithms=mlkem768x25519-sha256 -o BatchMode=yes \
+  -v git.example.com exit
+```
+
+Two things to look for in the verbose output. The debug output prints a `kex: algorithm` line for the negotiated method, which should name `mlkem768x25519-sha256` if the server accepted it. If the server does not offer the algorithm, the client stops during key exchange with an error that says no matching key exchange method was found. `BatchMode=yes` stops the client prompting for a password, so the probe does not hang. You do not need a valid login for this test, because the key exchange happens before authentication. Still, do not use the probe to try credentials.
+
+For a server-side view, the effective configuration is the authoritative answer. On a host you control, `sshd -T` prints the parsed settings, including the key exchange list that sshd will offer.
+
+```sh
+sudo sshd -T | grep -i '^kexalgorithms'
+```
+
+If the `KexAlgorithms` line is missing `mlkem768x25519-sha256`, sshd will not offer it, whatever the OpenSSH version. Older hardened configs often pin an explicit list, and an explicit list written before 9.9 will not contain the hybrid unless someone adds it.
+
+## Reading the results
+
+Four outcomes cover most cases. Each one gives a different next step.
+
+| Hybrid-only offer | Classical offer | Mixed offer, reversed order | What it means                                                    |
+| ----------------- | --------------- | --------------------------- | ---------------------------------------------------------------- |
+| Succeeds, hybrid  | Succeeds        | Hybrid in both orders       | Supports and prefers the hybrid                                  |
+| Succeeds, hybrid  | Succeeds        | Changes with order          | Supports the hybrid; the client decides the winner               |
+| Fails             | Succeeds        | Classical                   | No hybrid support for this offer, or a path problem              |
+| Fails             | Fails           | Fails                       | Not a key exchange problem; check the certificate, port, or host |
+
+The third row needs a second check before you conclude anything. Run the hybrid-only probe from a different network, because a middlebox that drops large ClientHellos only on one path would produce the same result.
+
+## What a probe cannot tell you
+
+A probe is a sample, and the sample has a specific scope.
+
+It cannot see behind a terminator. A CDN, a TLS-terminating load balancer or an SSH bastion answers for the backend. The probe tells you what the edge does. The backend may be a different build, with different defaults, and you need to probe it directly if you can reach it.
+
+It cannot tell you what your clients negotiate. A probe offers exactly what you tell it to offer. A browser, a Go program or an OpenSSH client may offer different groups, and their defaults change between releases. Test with the client that matters.
+
+It cannot prove the absence of a middlebox problem. A clean result from one network says the path worked then. Middleboxes that break on large messages can be specific to a carrier, a region or a device.
+
+It is a snapshot. Configs change, certificates renew, and a load balancer pool may contain hosts on different builds. A single probe against a DNS name may hit one member of the pool.
+
+## Before and after: nginx and OpenSSL
+
+nginx takes the group list from `ssl_ecdh_curve`. The documented syntax takes a colon-separated list, and the default value `auto` tells nginx to use the list built into the OpenSSL library. That makes `auto` convenient and hard to audit: the list changes when you upgrade OpenSSL. Check what the server negotiates before you change anything.
+
+```nginx
+# Before: pinned classical curves
+ssl_ecdh_curve X25519:prime256v1:secp384r1;
+
+# After: hybrid first, classical fallbacks kept for older clients
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;
+```
+
+The nginx documentation describes the list format and the OpenSSL version requirement, but it does not list post-quantum group names. Confirm that your build passes the name through by running `nginx -V` to see the OpenSSL version, testing the change on a staging server, and repeating the `s_client` probe above. If the group does not appear as negotiated, check the nginx and OpenSSL versions before assuming the server is at fault.
+
+## Before and after: OpenSSH
+
+OpenSSH takes the allowed key exchange list from `KexAlgorithms` in `sshd_config`. In the SSH protocol, the client's list order decides which algorithm is picked: the first algorithm on the client's list that the server also accepts (RFC 4253, section 7.1). So the server's list controls which algorithms are allowed, and the order matters less than the set. The change below keeps classical algorithms for older clients.
+
+```text
+# Before: an explicit classical list
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256
+
+# After: the ML-KEM hybrid first, then the earlier hybrid, then classical
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256,curve25519-sha256@libssh.org
+```
+
+Apply it in this order, because a bad sshd config can lock you out. Keep an existing session open while you work.
+
+1. Validate the file with `sudo sshd -t`. It prints nothing on success and an error with a line number on failure.
+2. Check the effective list with `sudo sshd -T | grep -i '^kexalgorithms'`.
+3. Reload sshd from a new session, not the one you are working in, and confirm you can log in.
+4. Probe with `ssh -o KexAlgorithms=mlkem768x25519-sha256 -v host exit` from a client that has the algorithm.
+
+If you need older clients to keep working, leave the classical algorithms in the list. OpenSSH 10.0 disables finite-field Diffie-Hellman in sshd by default, so a legacy client that relies on it needs an explicit configuration change on the server, and that change should be a decision you record, not a default you inherit.
+
+## Where Vantage fits
+
+Vantage's `vantage probe` command runs the TLS and SSH checks in this article against explicit hosts, and it reports what each server supports. It refuses address ranges and port scans, stops if a host is not in the `--allow-file` you provide, and sends no application data. Run it as `vantage probe example.com ssh://git.example.com --allow-file authorized-hosts.txt --format json`, and read the caveats above before treating a result as a client's experience. Add `--format sarif` to send results to GitHub code scanning.
+
+## Sources
+
+- [OpenSSH, Post-Quantum Cryptography in OpenSSH](https://www.openssh.org/pq.html): algorithm names, versions, default changes
+- [OpenSSH 10.0 release notes](https://www.openssh.org/txt/release-10.0): mlkem768x25519-sha256 default, finite-field DH disabled in sshd
+- [OpenSSL 3.5 release notes](https://openssl-library.org/news/openssl-3.5-notes): default TLS key shares include X25519MLKEM768
+- [OpenSSL documentation, s_client (3.5)](https://docs.openssl.org/3.5/man1/openssl-s_client/): options used above
+- [nginx, ngx_http_ssl_module, ssl_ecdh_curve](https://nginx.org/en/docs/http/ngx_http_ssl_module.html): directive syntax and the auto default

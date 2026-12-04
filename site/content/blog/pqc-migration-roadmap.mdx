@@ -1,0 +1,181 @@
+---
+title: "A post-quantum migration playbook, step by step"
+slug: "pqc-migration-roadmap"
+date: "2026-12-04"
+category: "Governance"
+readTime: "10 min read"
+summary: "A practical order of work for post-quantum migration: owners, inventory, risk ranking, edge quick wins, libraries, vendors, signatures last, testing, rollback and metrics."
+sourceRef: "Part 13 · Migration playbook"
+---
+
+A post-quantum migration is a program with an owner, an inventory, a ranked backlog and a lot of dependency work, not a single library upgrade. You cannot rank what you have not found, and you should not flip signatures before key exchange works. The steps below follow the structure of the US federal plan (OMB M-26-15), the most detailed public plan available.
+
+<MetricGrid items="Jan 2, 2030|Deadline for agencies to support TLS 1.3 under M-26-15;Dec 31, 2030|Key establishment target for high-value and high-impact systems;Oct 22, 2026|Agency plan due date, 120 days after June 24, 2026 (computed);Over 50%|Share of human traffic to Cloudflare using hybrid post-quantum key exchange, October 2025" />
+
+## What the plan has to contain
+
+Post-quantum cryptography (PQC) means public-key algorithms believed to resist attack by both quantum and classical computers. In practice that is NIST's FIPS 203 (ML-KEM, for key establishment), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), both for signatures. The algorithms being replaced are the quantum-vulnerable ones: RSA, ECDSA, ECDH, DH and DSA, plus their variants. The migration is the work of finding every place those are used and changing them without breaking anything.
+
+Appendix B of M-26-15 lists the minimum contents of a migration plan:
+
+- A system prioritization strategy with risk-based justification
+- Timelines and milestones for all three migration phases
+- Timelines for testing and deployment of TLS 1.3 support
+- Methodologies and automated tooling for the cryptographic inventory
+- A plan for a cryptographically agile architecture
+- A third-party coordination plan
+- An estimate of funding and personnel
+- A risk management strategy for the migration period
+- Governance roles and responsibilities
+
+## Step 1: Name an owner and write down decision rights
+
+M-26-15 says migration is not only the job of the CIO and CISO, and that each leadership team needs defined accountability. Appendix B gives a sample split of roles:
+
+- The CIO and CISO are accountable for prioritization, risk acceptance and resources.
+- A PQC migration lead coordinates the program and reports to senior leadership.
+- A PQC technical lead oversees the inventory, algorithm selection, testing and deployment.
+- Application and system owners implement crypto-agile changes in their systems.
+- Program owners make sure vendor requirements include PQC readiness.
+
+A small team can hold several roles, but the decision rights need to be written down. Someone must own the answer to "who accepts the risk of leaving one legacy RSA-2048 service in place until 2029?" If nobody can answer, there is no owner yet.
+
+## Step 2: Build the inventory and a CBOM
+
+The inventory is every place your organization uses public-key cryptography: source code, libraries, TLS endpoints, SSH servers, certificates, hardware security modules (HSMs), cloud key services, firmware and vendor products. Code scanning finds the first two and live probing finds endpoints. Procurement records find the rest, slowly. The joint CISA, NSA and NIST factsheet [Quantum-Readiness: Migration to Post-Quantum Cryptography](https://cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography) (August 2023) makes discovery the first step for this reason. NIST's NCCoE project SP 1800-38 is the implementation guide, currently available as preliminary drafts ([NCCoE PQC project](https://www.nccoe.nist.gov/pqc)).
+
+The output should be a cryptographic bill of materials (CBOM), a machine-readable list of algorithms, key sizes and where each is used. CycloneDX 1.6 is one standard format. EO 14412 directs CISA, with NIST, to publish minimum CBOM elements within 270 days of June 22, 2026, roughly March 2027 ([EO 14412, section 5(d)](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)). Until then, pick a format and keep it stable.
+
+A minimal first pass with Vantage looks like this:
+
+```sh
+vantage scan . --format cbom > cbom.json            # code: algorithms, key sizes, curves
+vantage probe example.com ssh://git.example.com     # live TLS and SSH endpoints
+```
+
+Treat every `unknown` key size as work, not as a pass. An unresolved key size often hides a vendor library or configuration nobody has looked at.
+
+## Step 3: Rank by risk with Mosca's inequality
+
+Not every system needs to move first. Michele Mosca's framing, usually written as X + Y > Z, gives a simple test ([overview](https://postquantum.com/post-quantum/moscas-theorem/)):
+
+- X is how many years the data must stay confidential.
+- Y is how many years it takes to migrate the system.
+- Z is how many years until a cryptographically relevant quantum computer (CRQC) exists.
+
+If X + Y is larger than Z, the data is exposed by the time you finish. Here is a worked example. A records store holds data that must stay secret for 12 years (X = 12), and migration will take 4 years (Y = 4). If you assume Z is 15 years, then 12 + 4 = 16 is greater than 15, so the system is already at risk and should be near the top of the queue. If you assume Z is 20 years, the system is safe for now but still needs a date.
+
+Nobody knows Z. M-26-15 says a CRQC "is not yet known to exist, but steady advancements in the quantum computing field may yield a CRQC in the coming decade." So the useful output is not a prediction but an ordering that stays correct across a range of values for Z. M-26-15's own priorities (high-impact and high-value systems, highly sensitive data, PKI-based access control, data still sensitive in 2030) are a sound starting list.
+
+## Step 4: Quick wins at the network edge
+
+Key exchange goes first. Traffic recorded today can be decrypted later ("harvest now, decrypt later"), and NIST's IR 8547 makes the same point for TLS and IKE ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+
+The usual approach in TLS 1.3 is hybrid key exchange: the client sends a classical key share (X25519) and an ML-KEM-768 share, and the session stays secure if either holds. The `X25519MLKEM768` group is the one major TLS stacks use. The sizes, from the FIPS documents:
+
+| Item                                                   | Size (bytes) | Source                      |
+| ------------------------------------------------------ | ------------ | --------------------------- |
+| ML-KEM-768 encapsulation (public) key                  | 1184         | FIPS 203                    |
+| ML-KEM-768 ciphertext                                  | 1088         | FIPS 203                    |
+| ML-KEM-768 decapsulation (private) key                 | 2400         | FIPS 203                    |
+| X25519MLKEM768 client key share (1184 + 32 for X25519) | 1216         | derived from the rows above |
+| ML-DSA-65 public key                                   | 1952         | FIPS 204                    |
+| ML-DSA-65 signature                                    | 3309         | FIPS 204                    |
+
+The client key share adds about 1.2 KB to the ClientHello. That can span several TCP segments, and some middleboxes and servers handle that badly. Go's release notes describe `tlsmlkem=0` as the way to revert the default "when dealing with buggy TLS servers that do not handle large records correctly, causing a timeout during the handshake" ([Go 1.24 release notes](https://go.dev/doc/go1.24)). Plan for that failure mode before you turn anything on.
+
+For the edge, the order is:
+
+1. **TLS on load balancers and CDNs.** Most of this is a configuration change on a managed service. Check whether the provider offers hybrid key exchange and turn it on for the public listeners first. Cloudflare reported that over 50% of human traffic to its network used the hybrid group by October 2025.
+2. **SSH servers and clients.** OpenSSH has offered post-quantum key agreement by default since 9.0 (2022), first with `sntrup761x25519-sha512`. OpenSSH 9.9 added `mlkem768x25519-sha256`, and 10.0 made it the default. Version 10.1 is set to warn when a non-post-quantum key agreement is selected ([OpenSSH PQ page](https://www.openssh.org/pq.html)). You can list what a client supports with `ssh -Q kex`.
+3. **VPNs.** IKEv2 cannot fragment its first message, and PQ public keys are large, so [RFC 9370](https://www.rfc-editor.org/rfc/rfc9370) adds extra key exchanges in IKE_INTERMEDIATE messages. Ask your VPN vendor for a dated plan that includes this, because support is not universal.
+
+## Step 5: Upgrade libraries, and check the expiry dates
+
+Most application code gets PQC from the library underneath it, so library versions set the pace.
+
+- **OpenSSL 3.5** (April 2025) adds ML-KEM, ML-DSA and SLH-DSA. Its default TLS key shares are `X25519MLKEM768` and `X25519` ([OpenSSL 3.5 notes](https://openssl-library.org/news/openssl-3.5-notes/)). Its long-term support ends April 8, 2030 ([release post](https://openssl-library.org/post/2025-04-08-openssl-35-final-release/)), before the 2030 deadline, so plan the next upgrade path now.
+- **Go 1.24** adds `crypto/mlkem` (ML-KEM-768 and ML-KEM-1024). `X25519MLKEM768` is on by default in `crypto/tls` when `Config.CurvePreferences` is nil ([Go 1.24 release notes](https://go.dev/doc/go1.24)).
+- **Bouncy Castle** added ML-KEM, ML-DSA and SLH-DSA to its Java and C# libraries in late 2024, with finalized key formats and JSSE hybrid suites in June 2025. A standard implemented is not a validated module, so check FIPS status separately.
+- **BoringSSL** has `X25519MLKEM768` in its TLS code. The default varies by build, so test it.
+
+Record the versions you run (`openssl version`, `go version`, `ssh -V`, and each crypto library in your manifests). A Go 1.22 service and a Go 1.24 service behave differently.
+
+## Step 6: Track vendors and third-party software
+
+Most of your cryptography sits inside products you bought. M-26-15 tells federal agencies to reference the CISA product categories, require PQC integration in those categories, and agree PQC responsibilities with FedRAMP cloud providers ([M-26-15, section 3.C.4](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)).
+
+Outside government, put a PQC clause in every new contract and renewal, and keep a vendor register: one row per product, with its PQC support today, the date it promises, and the date you will check again. Static analysis cannot see inside a vendor binary, so this register is manual, and it is where migrations stall.
+
+## Step 7: Move key establishment first, signatures last
+
+M-26-15 puts key establishment in 2028 to 2030 and signatures in 2031. Key establishment protects data being recorded now, so its exposure is more urgent. Signatures protect future trust decisions, but changing them means reissuing certificates, updating roots and changing every verifier. NIST's IR 8547 notes that PIV credentials depend on cards, readers, middleware and PKI that all need updating ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+
+HSMs and cloud key services are the hidden constraint. Ask each for its PQC firmware or service date and its FIPS 140-3 validation status. EO 14412 directs NIST to speed up module validation within 180 days ([EO 14412, section 6(b)](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)), but you still need to check what you buy. Systems that cannot support PQC or hybrid cryptography "must be identified and given priority for replacement or decommissioning" ([M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)).
+
+## Step 8: Test the parts that break
+
+Four kinds of test catch most problems.
+
+- **Performance.** Measure handshake CPU and bytes with real clients. A hybrid handshake is larger and does more work.
+- **Path and size.** Test ClientHello and certificate sizes across the real path, including load balancers, WAFs and proxies. Look for timeouts, not only failed handshakes.
+- **Interoperability.** Test a client matrix (browsers, Go, OpenSSL, OpenSSH, mobile apps) against each server, including the fallback path. A server that accepts the hybrid group but breaks the fallback is worse than one that never offered it.
+- **Signature size.** M-26-15's appendix describes ML-DSA signatures as "~1–2 KB", but the FIPS 204 size for ML-DSA-65 is 3,309 bytes. Budget for the larger number.
+
+## Step 9: Design rollback before rollout
+
+Every change needs a switch. For hybrid key exchange, the fallback to classical is the rollback. Set the criteria before rollout, for example "handshake failure rate above 0.5% for 15 minutes in any region". Go's `tlsmlkem=0` is a good model of a per-service escape hatch.
+
+Do not roll back a signature change silently. Once verifiers trust a new root, reverting can break every client that has already updated. Treat it as an incident with an owner.
+
+## Step 10: Measure progress over time
+
+Five metrics show whether the program is working:
+
+- The share of public endpoints that offer a hybrid post-quantum group, from repeated probes
+- The number of quantum-vulnerable findings that are new since the baseline (the trend should be down, and new ones should be rare)
+- The number of `unknown` key sizes, which should fall toward zero
+- The number of suppressions that have expired or have no owner
+- The share of systems with a named owner and a dated migration plan
+
+Take these monthly, with the same definitions each time. A metric that changes definition every quarter tells you nothing.
+
+## The timeline
+
+The windows come from M-26-15's five phases. Other jurisdictions use different dates, covered in the companion post on deadlines.
+
+| Phase                         | Window       | What should be true at the end                                                                                   |
+| ----------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 1. Strategy and discovery     | 2026 to 2027 | Owner named, inventory and CBOM exist, systems ranked, plan submitted                                            |
+| 2. Pilots and early migration | 2027 to 2028 | Hybrid TLS and SSH on public edges, one pilot per library family                                                 |
+| 3. Prioritized migration      | 2028 to 2030 | Key establishment on high-value and high-impact systems by December 31, 2030. TLS 1.3 support by January 2, 2030 |
+| 4. Signature migration        | 2031         | Signatures on the same priority systems                                                                          |
+| 5. Full migration             | 2035         | Remaining systems migrated, as risk and product availability allow                                               |
+
+## Checklist
+
+1. Name the accountable executive and the migration lead, in writing.
+2. Write down who accepts risk for systems that cannot move on schedule.
+3. Build the inventory from code, endpoints, vendors and procurement records.
+4. Produce a CBOM for each product and service, in one format.
+5. Give every `unknown` key size an owner and a deadline to resolve it.
+6. Score each system on X, Y and Z, and rank the list.
+7. Turn on hybrid TLS and SSH at the public edge first.
+8. Record library versions, and plan upgrades before OpenSSL 3.5 support ends in April 2030.
+9. Add PQC clauses to every new contract and renewal, and keep a vendor register.
+10. Test handshake size, MTU behavior and interoperability in staging.
+11. Write rollback criteria before each rollout, not during it.
+12. Report five metrics monthly, using fixed definitions.
+
+## Where Vantage fits
+
+Vantage covers steps 2 and 10 of this plan. `vantage scan . --format cbom` writes a CycloneDX 1.6 CBOM from source code, and `vantage probe` reports what a live TLS, SSH, SMTP or IMAP server supports. It reports `unknown` when it cannot resolve a key size and never guesses. Baselines with `--baseline-write` and `--fail-on` let a team track only new findings. Its limits are real: the Go detectors are the strongest, Python detection is experimental with 17.5% in-scope recall in its own benchmark, third-party libraries are covered only where a rule exists, and there is no built-in CNSA 2.0 profile.
+
+## Sources
+
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final, October 2026)](https://csrc.nist.gov/pubs/ir/8547/final)
+- [OMB M-26-15, Execution of the Migration to Post-Quantum Cryptography (June 24, 2026)](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)
+- [Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (June 22, 2026)](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)
+- [OpenSSL 3.5 series release notes](https://openssl-library.org/news/openssl-3.5-notes/)
+- [Go 1.24 release notes](https://go.dev/doc/go1.24)
+- [OpenSSH post-quantum cryptography page](https://www.openssh.org/pq.html)

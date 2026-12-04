@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vantage: Post-Quantum Crypto Inventory</title>
+    <meta
+      name="description"
+      content="Find quantum-vulnerable cryptography in source code and live endpoints. Emit JSON, SARIF 2.1.0, and CycloneDX 1.6 CBOM with published accuracy benchmarks."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161822'/%3E%3Cpath d='M6.5 8.5h5.2l4.3 12.2 4.3-12.2h5.2L18 24.5h-4L6.5 8.5Z' stroke='%235B8CFF' stroke-width='2.1' fill='none'/%3E%3Cpath d='M11.5 8.5h9' stroke='%235B8CFF' stroke-width='2.1'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"
+      defer
+    ></script>
+    <script src="./main.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="bg-canvas__halo"></div>
+      <div class="bg-canvas__grid"></div>
+      <div class="bg-canvas__dots"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="nav-capsule">
+          <a class="brand-link" href="#top" aria-label="Vantage home">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 22 22"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.5 4H8L11 15.5L14 4H19.5L12.8 18.5H9.2L2.5 4Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="miter"
+              />
+              <path d="M7 4H15" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            <span>Vantage</span>
+            <span class="brand-ver tabular">v0.1.0</span>
+          </a>
+
+          <nav aria-label="Primary navigation">
+            <ul class="nav-links">
+              <li><a class="nav-link" href="#capabilities">Capabilities</a></li>
+              <li><a class="nav-link" href="#workflow">CI workflow</a></li>
+              <li><a class="nav-link" href="./usage.html">Usage</a></li>
+              <li><a class="nav-link" href="./insights.html">Insights</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <a
+              class="btn btn--ghost btn--compact btn--with-leading-icon"
+              href="https://github.com/damndeepesh/vantage"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <button
+              class="btn btn--primary btn--compact"
+              type="button"
+              data-open-modal="install-modal"
+            >
+              Get Vantage
+            </button>
+            <button
+              class="nav-menu-btn"
+              type="button"
+              data-open-modal="mobile-nav-modal"
+              aria-label="Open navigation menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <svg
+            class="hero-lattice"
+            viewBox="0 0 1200 760"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="600" cy="360" r="180" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="600" cy="360" r="300" stroke="currentColor" stroke-width="1" />
+            <circle cx="600" cy="360" r="440" stroke="currentColor" stroke-width="1" stroke-dasharray="2 8" />
+            <circle cx="600" cy="360" r="560" stroke="currentColor" stroke-width="0.75" />
+            <path d="M600 0V720M240 360H960" stroke="currentColor" stroke-width="0.75" />
+            <path d="M290 50L910 670M910 50L290 670" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 6" />
+            <rect x="588" y="348" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1" />
+          </svg>
+
+          <div class="container hero-content">
+            <div class="hero-eyebrow" data-hero-stagger>
+              <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+              <span>Apache-2.0 · Rust static binary · Zero telemetry</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-title" data-hero-stagger>
+              Inventory <span class="nowrap">quantum-vulnerable</span> crypto
+              <span class="hero-title__serif">before 2030.</span>
+            </h1>
+
+            <p class="hero-lead" data-hero-stagger>
+              Vantage scans source code and probes live TLS, SSH, and mail endpoints to map every algorithm, key size, and curve, reporting only what it resolves, never guessing.
+            </p>
+
+            <div class="hero-cta-row" data-hero-stagger>
+              <button
+                class="btn btn--primary btn--with-trailing-icon"
+                type="button"
+                data-open-modal="install-modal"
+              >
+                <span>Install Vantage</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <a
+                class="btn btn--secondary"
+                href="./usage.html"
+              >
+                Read usage docs
+              </a>
+            </div>
+
+            <div class="install-pill" data-hero-stagger>
+              <code class="install-pill__code">
+                <span class="install-pill__prompt" aria-hidden="true">$</span>
+                <span>cargo install vantage-crypto</span>
+              </code>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy="cargo install vantage-crypto"
+                data-copy-label="Cargo install command"
+                aria-label="Copy cargo install vantage-crypto"
+              >
+                <span class="copy-btn__icon-wrap" aria-hidden="true">
+                  <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                  <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span data-copy-text>Copy</span>
+              </button>
+            </div>
+
+            <div class="hero-specs" data-hero-stagger>
+              <a
+                class="hero-spec-btn"
+                href="#workbench-stage"
+                data-activate-tab="tab-cbom"
+              >
+                <span class="hero-spec-btn__dot" aria-hidden="true"></span>
+                <span>JSON · SARIF 2.1.0 · CycloneDX 1.6 CBOM</span>
+              </a>
+              <a class="hero-spec-btn" href="#timeline-title">
+                <span class="hero-spec-btn__dot" aria-hidden="true"></span>
+                <span>NIST IR 8547 &amp; EO 14412 policy engine</span>
+              </a>
+              <a class="hero-spec-btn" href="#benchmarks">
+                <span class="hero-spec-btn__dot" aria-hidden="true"></span>
+                <span>Rust 1.88+ · unsafe_code = "forbid"</span>
+              </a>
+            </div>
+
+            <div class="workbench-bezel" id="workbench-stage">
+              <div class="workbench" aria-label="Interactive Vantage CLI preview">
+                <div class="workbench-bar">
+                  <div class="tablist" role="tablist" aria-label="Vantage command outputs">
+                    <button
+                      class="tab-btn"
+                      type="button"
+                      role="tab"
+                      id="tab-scan"
+                      aria-controls="panel-scan"
+                      aria-selected="true"
+                      tabindex="0"
+                    >
+                      vantage scan
+                    </button>
+                    <button
+                      class="tab-btn"
+                      type="button"
+                      role="tab"
+                      id="tab-probe"
+                      aria-controls="panel-probe"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      vantage probe
+                    </button>
+                    <button
+                      class="tab-btn"
+                      type="button"
+                      role="tab"
+                      id="tab-cbom"
+                      aria-controls="panel-cbom"
+                      aria-selected="false"
+                      tabindex="-1"
+                    >
+                      cbom / sarif
+                    </button>
+                    <span class="tab-indicator" aria-hidden="true"></span>
+                  </div>
+                  <span class="workbench-hint">Select any row to inspect JSON</span>
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan">
+                  <div class="term-cmd">
+                    <code class="term-cmd__line"><span class="term-cmd__prompt">$</span>vantage scan ./services --fail-on vulnerable</code>
+                    <span class="tabular">exit 4 · deterministic</span>
+                  </div>
+                  <div class="finding-ledger">
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="auth/keys.go:42 · go.rsa.GenerateKey"
+                      data-finding-status="quantum-vulnerable"
+                      data-finding-tone="status-tag--warn"
+                      data-finding-suppress='// vantage:ignore go.rsa.GenerateKey reason="legacy HSM, ticket 42" expires=2027-03-01'
+                      data-finding-json='{
+  "rule": "go.rsa.GenerateKey",
+  "file": "auth/keys.go",
+  "line": 42,
+  "algorithm": "RSA",
+  "key_bits": 2048,
+  "quantum_exposure": "vulnerable",
+  "nist_ir_8547_disallow": 2035,
+  "replacement": "ML-DSA-65 or hybrid signing"
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">auth/keys.go:42</span>
+                        <span class="finding-row__rule">go.rsa.GenerateKey</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo tabular">RSA · key_bits=2048</span>
+                        <span class="finding-row__note tabular">Disallow 2035 (IR 8547) · Migrate to <span class="nowrap">ML-DSA-65</span></span>
+                      </div>
+                      <span class="status-tag status-tag--warn">vulnerable</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="legacy/token.go:19 · go.sha1.New"
+                      data-finding-status="weak"
+                      data-finding-tone="status-tag--danger"
+                      data-finding-suppress='// vantage:ignore go.sha1.New reason="HMAC legacy token migration" expires=2026-12-31'
+                      data-finding-json='{
+  "rule": "go.sha1.New",
+  "file": "legacy/token.go",
+  "line": 19,
+  "algorithm": "SHA-1",
+  "classification": "classically_weak",
+  "confidence": "high",
+  "replacement": "SHA-256 or SHA-3"
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">legacy/token.go:19</span>
+                        <span class="finding-row__rule">go.sha1.New</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo">SHA-1 · high confidence</span>
+                        <span class="finding-row__note">Classically weak today · Replace with <span class="nowrap">SHA-256</span> or <span class="nowrap">SHA-3</span></span>
+                      </div>
+                      <span class="status-tag status-tag--danger">weak</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="kms/kem.go:64 · go.mlkem.GenerateKey768"
+                      data-finding-status="quantum-safe"
+                      data-finding-tone="status-tag--safe"
+                      data-finding-suppress='// Suppress not required for quantum-safe primitives'
+                      data-finding-json='{
+  "rule": "go.mlkem.GenerateKey768",
+  "file": "kms/kem.go",
+  "line": 64,
+  "algorithm": "ML-KEM-768",
+  "nist_quantum_security_level": 3,
+  "key_bits": "unknown",
+  "quantum_exposure": "safe"
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">kms/kem.go:64</span>
+                        <span class="finding-row__rule">go.mlkem.GenerateKey768</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo tabular">ML-KEM-768 · NIST Level 3</span>
+                        <span class="finding-row__note">Parameter set resolved statically · Unresolved args stay unknown</span>
+                      </div>
+                      <span class="status-tag status-tag--safe">quantum-safe</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-probe" aria-labelledby="tab-probe" hidden>
+                  <div class="term-cmd">
+                    <code class="term-cmd__line"><span class="term-cmd__prompt">$</span>vantage probe api.example.com ssh://git.example.com</code>
+                    <span class="tabular">2 targets · sequential</span>
+                  </div>
+                  <div class="finding-ledger">
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="tls://api.example.com:443 · TLS 1.3 Key Exchange"
+                      data-finding-status="hybrid-pqc"
+                      data-finding-tone="status-tag--safe"
+                      data-finding-suppress='# Probe target allowed via --allow-file hosts.txt'
+                      data-finding-json='{
+  "target": "tls://api.example.com:443",
+  "protocol": "TLSv1.3",
+  "kex_groups": ["X25519MLKEM768", "X25519", "secp256r1"],
+  "cipher_order": "server",
+  "quantum_exposure": "hybrid_safe"
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">api.example.com:443</span>
+                        <span class="finding-row__rule">TLS 1.3 KEX</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo">X25519MLKEM768</span>
+                        <span class="finding-row__note">Hybrid post-quantum key exchange supported · Server cipher order</span>
+                      </div>
+                      <span class="status-tag status-tag--safe">hybrid-pqc</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="tls://api.example.com:443 · Leaf Certificate"
+                      data-finding-status="quantum-vulnerable"
+                      data-finding-tone="status-tag--warn"
+                      data-finding-suppress='# Baseline entry for leaf certificate algorithm'
+                      data-finding-json='{
+  "target": "tls://api.example.com:443",
+  "asset": "x509_leaf_certificate",
+  "public_key": "ECDSA",
+  "curve": "P-256",
+  "signature_algorithm": "sha256WithRSAEncryption",
+  "quantum_exposure": "vulnerable"
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">api.example.com:443</span>
+                        <span class="finding-row__rule">x509 leaf cert</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo">ECDSA P-256 · RSA sig</span>
+                        <span class="finding-row__note">Leaf certificate public key remains quantum-vulnerable</span>
+                      </div>
+                      <span class="status-tag status-tag--warn">vulnerable</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+
+                    <button
+                      class="finding-row"
+                      type="button"
+                      data-finding-title="ssh://git.example.com:22 · SSH KEXINIT"
+                      data-finding-status="quantum-vulnerable"
+                      data-finding-tone="status-tag--warn"
+                      data-finding-suppress='# Probe target allowed via --allow-file hosts.txt'
+                      data-finding-json='{
+  "target": "ssh://git.example.com:22",
+  "kex_algorithms": ["curve25519-sha256", "ecdh-sha2-nistp256"],
+  "host_keys": ["ssh-ed25519", "rsa-sha2-512"],
+  "application_data_sent": false
+}'
+                    >
+                      <div class="finding-row__loc">
+                        <span class="finding-row__path tabular">git.example.com:22</span>
+                        <span class="finding-row__rule">SSH KEXINIT</span>
+                      </div>
+                      <div class="finding-row__detail">
+                        <span class="finding-row__algo">curve25519 · ed25519</span>
+                        <span class="finding-row__note">Sequential probe · Zero application data sent</span>
+                      </div>
+                      <span class="status-tag status-tag--warn">vulnerable</span>
+                      <span class="finding-row__action">Inspect &rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-cbom" aria-labelledby="tab-cbom" hidden>
+                  <div class="term-cmd">
+                    <code class="term-cmd__line"><span class="term-cmd__prompt">$</span>vantage scan . --format cbom &gt; cbom.json</code>
+                    <span class="tabular">CycloneDX 1.6 · schema-validated</span>
+                  </div>
+                  <pre class="code-block"><code>{
+  <span class="tok-key">"bomFormat"</span>: <span class="tok-str">"CycloneDX"</span>,
+  <span class="tok-key">"specVersion"</span>: <span class="tok-str">"1.6"</span>,
+  <span class="tok-key">"components"</span>: [
+    {
+      <span class="tok-key">"type"</span>: <span class="tok-str">"cryptographic-asset"</span>,
+      <span class="tok-key">"name"</span>: <span class="tok-str">"RSA-2048"</span>,
+      <span class="tok-key">"cryptoProperties"</span>: {
+        <span class="tok-key">"assetType"</span>: <span class="tok-str">"algorithm"</span>,
+        <span class="tok-key">"algorithmProperties"</span>: {
+          <span class="tok-key">"primitive"</span>: <span class="tok-str">"pke"</span>,
+          <span class="tok-key">"parameterSetIdentifier"</span>: <span class="tok-str">"2048"</span>,
+          <span class="tok-key">"nistQuantumSecurityLevel"</span>: <span class="tok-num">0</span>
+        }
+      }
+    }
+  ]
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--tinted" aria-labelledby="timeline-title">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <span class="eyebrow">Regulatory horizon</span>
+              <h2 class="section-title" id="timeline-title">
+                Deadlines are fixed. Most teams still lack an inventory.
+              </h2>
+              <p class="section-lead">
+                General scanners miss post-quantum algorithms and hybrid TLS groups, or guess parameters static analysis cannot prove. Vantage derives exposure from versioned NIST IR 8547 policy data.
+              </p>
+            </div>
+
+            <div class="ledger-grid" data-reveal>
+              <div class="ledger-cell">
+                <span class="ledger-cell__year tabular">2026–2027</span>
+                <span class="ledger-cell__standard">OMB M-26-15</span>
+                <p class="ledger-cell__desc">
+                  Cryptographic discovery and inventory milestones begin across federal and regulated software supply chains.
+                </p>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-cell__year tabular">2030</span>
+                <span class="ledger-cell__standard">NIST IR 8547 &amp; EO 14412</span>
+                <p class="ledger-cell__desc">
+                  Deprecation target for classical RSA, ECDSA, ECDH, and DH key establishment and 112-bit security floors.
+                </p>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-cell__year tabular">2035</span>
+                <span class="ledger-cell__standard">NIST IR 8547 Disallowance</span>
+                <p class="ledger-cell__desc">
+                  Classical public-key algorithms disallowed. Transitioning requires tracking code, certificates, and servers together.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <span class="eyebrow">Capabilities</span>
+              <h2 class="section-title" id="capabilities-title">
+                Deterministic evidence built for engineering teams.
+              </h2>
+              <p class="section-lead">
+                Every finding reports file and line, resolved parameters or <code class="tabular">unknown</code>, quantum exposure, and replacement advice.
+              </p>
+            </div>
+
+            <div class="cap-rows">
+              <article class="cap-card" data-reveal>
+                <span class="cap-card__eyebrow">01 · Static AST</span>
+                <h3 class="cap-card__title">Scope-aware source scanning</h3>
+                <p class="cap-card__body">
+                  Parses Go (and experimental Python) with Tree-sitter. Tracks local variable shadowing and versioned <code class="tabular">/vN</code> imports locally, so no source code leaves your machine.
+                </p>
+                <div class="cap-card__chips">
+                  <span class="spec-chip">crypto/* &amp; x/crypto</span>
+                  <span class="spec-chip">ML-KEM / ML-DSA</span>
+                  <span class="spec-chip">go-jose · age · nkeys</span>
+                </div>
+              </article>
+
+              <article class="cap-card" data-reveal>
+                <span class="cap-card__eyebrow">02 · Live network</span>
+                <h3 class="cap-card__title">TLS, SSH &amp; STARTTLS endpoint probes</h3>
+                <p class="cap-card__body">
+                  Inspects server-supported key exchange, TLS 1.2 cipher preference, and certificate chains. Enforces <code class="tabular">--allow-file</code>, 64-target limits, and sends zero application data.
+                </p>
+                <div class="cap-card__chips">
+                  <span class="spec-chip">X25519MLKEM768</span>
+                  <span class="spec-chip">tls:// ssh://</span>
+                  <span class="spec-chip">smtp:// imap://</span>
+                </div>
+              </article>
+
+              <article class="cap-card" data-reveal>
+                <span class="cap-card__eyebrow">03 · Governance</span>
+                <h3 class="cap-card__title">Baselines, policy &amp; expiry suppressions</h3>
+                <p class="cap-card__body">
+                  Baseline <code class="tabular">main</code> and gate pull requests only on newly introduced weak or vulnerable cryptography. Suppressions require a reason and optional expiry date.
+                </p>
+                <div class="cap-card__chips">
+                  <span class="spec-chip">.vantage.toml</span>
+                  <span class="spec-chip">min_key_bits</span>
+                  <span class="spec-chip">// vantage:ignore</span>
+                </div>
+              </article>
+
+              <article class="cap-card" data-reveal>
+                <span class="cap-card__eyebrow">04 · Interoperability</span>
+                <h3 class="cap-card__title">CBOM, SARIF &amp; MCP server</h3>
+                <p class="cap-card__body">
+                  Emits schema-validated JSON, SARIF 2.1.0 for GitHub Code Scanning, and CycloneDX 1.6 CBOM. Serves the exact same deterministic engine over stdio via <code class="tabular">vantage mcp</code>.
+                </p>
+                <div class="cap-card__chips">
+                  <span class="spec-chip">CycloneDX 1.6</span>
+                  <span class="spec-chip">SARIF 2.1.0</span>
+                  <span class="spec-chip">vantage mcp</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--tinted" id="workflow" aria-labelledby="workflow-title">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <span class="eyebrow">CI workflow</span>
+              <h2 class="section-title" id="workflow-title">
+                Baseline your repository. Gate pull requests cleanly.
+              </h2>
+              <p class="section-lead">
+                Run Vantage from the CLI, via the official GitHub Action with SHA-256 and provenance checks, or inside an MCP client.
+              </p>
+            </div>
+
+            <div class="workflow-shell" data-reveal>
+              <div class="workflow-steps">
+                <div class="workflow-step">
+                  <div class="step-card__header">
+                    <div class="step-card__title-wrap">
+                      <span class="step-num tabular">01</span>
+                      <h3 class="step-card__title">Capture a baseline on <code>main</code></h3>
+                    </div>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy="vantage scan . --baseline-write vantage-baseline.json"
+                      data-copy-label="baseline command"
+                      aria-label="Copy baseline write command"
+                    >
+                      <span class="copy-btn__icon-wrap" aria-hidden="true">
+                        <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                        <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      <span data-copy-text>Copy</span>
+                    </button>
+                  </div>
+                  <p class="step-card__desc">
+                    Moving or reformatting existing files preserves stable fingerprints without noisy diffs.
+                  </p>
+                  <pre class="code-block"><code>vantage scan . --baseline-write vantage-baseline.json</code></pre>
+                </div>
+
+                <div class="workflow-step">
+                  <div class="step-card__header">
+                    <div class="step-card__title-wrap">
+                      <span class="step-num tabular">02</span>
+                      <h3 class="step-card__title">Gate pull requests with <code>--fail-on</code></h3>
+                    </div>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy="vantage scan . --baseline vantage-baseline.json --fail-on vulnerable"
+                      data-copy-label="PR gate command"
+                      aria-label="Copy PR gate command"
+                    >
+                      <span class="copy-btn__icon-wrap" aria-hidden="true">
+                        <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                        <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      <span data-copy-text>Copy</span>
+                    </button>
+                  </div>
+                  <p class="step-card__desc">
+                    Fail only on newly introduced <code>vulnerable</code>, <code>weak</code>, or <code>any</code> findings.
+                  </p>
+                  <pre class="code-block"><code>vantage scan . --baseline vantage-baseline.json --fail-on vulnerable</code></pre>
+                </div>
+
+                <div class="workflow-step">
+                  <div class="step-card__header">
+                    <div class="step-card__title-wrap">
+                      <span class="step-num tabular">03</span>
+                      <h3 class="step-card__title">Upload SARIF in GitHub Actions</h3>
+                    </div>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy="- uses: damndeepesh/vantage@v0.1.0&#10;  with:&#10;    version: v0.1.0&#10;    baseline: vantage-baseline.json&#10;    fail-on: vulnerable"
+                      data-copy-label="GitHub Action YAML"
+                      aria-label="Copy GitHub Action YAML"
+                    >
+                      <span class="copy-btn__icon-wrap" aria-hidden="true">
+                        <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                        </svg>
+                        <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                          <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      <span data-copy-text>Copy</span>
+                    </button>
+                  </div>
+                  <pre class="code-block"><code>permissions: { contents: read, security-events: write }
+steps:
+  - uses: actions/checkout@v7
+  - uses: damndeepesh/vantage@v0.1.0 <span class="tok-cmt"># pin SHA in prod</span>
+    with:
+      version: v0.1.0
+      baseline: vantage-baseline.json
+      fail-on: vulnerable</code></pre>
+                </div>
+              </div>
+
+              <aside class="workflow-console" aria-label="Policy file and exit codes">
+                <div class="console-pane">
+                  <div class="console-pane__label">
+                    <span>Repository policy</span>
+                    <span>.vantage.toml</span>
+                  </div>
+                  <pre class="code-block"><code><span class="tok-key">[policy]</span>
+fail_on = <span class="tok-str">"weak"</span>
+min_key_bits = <span class="tok-num">3072</span>
+deny = [<span class="tok-str">"sha1"</span>, <span class="tok-str">"3des"</span>]
+
+<span class="tok-key">[[suppress]]</span>
+rule = <span class="tok-str">"go.rsa.GenerateKey"</span>
+path = <span class="tok-str">"legacy/"</span>
+reason = <span class="tok-str">"legacy HSM, ticket 42"</span>
+expires = <span class="tok-str">"2027-03-01"</span></code></pre>
+                </div>
+
+                <div class="console-pane">
+                  <div class="console-pane__label">
+                    <span>Deterministic exit codes</span>
+                    <span>0 – 4</span>
+                  </div>
+                  <ul class="exit-list">
+                    <li class="exit-row">
+                      <span class="exit-code tabular">0</span>
+                      <span class="exit-desc">Complete scan, no gating failure</span>
+                    </li>
+                    <li class="exit-row">
+                      <span class="exit-code tabular">1</span>
+                      <span class="exit-desc">Runtime or configuration error</span>
+                    </li>
+                    <li class="exit-row">
+                      <span class="exit-code tabular">2</span>
+                      <span class="exit-desc">Invalid CLI flags or arguments</span>
+                    </li>
+                    <li class="exit-row">
+                      <span class="exit-code tabular">3</span>
+                      <span class="exit-desc">Incomplete scan or suppression missing reason</span>
+                    </li>
+                    <li class="exit-row">
+                      <span class="exit-code tabular">4</span>
+                      <span class="exit-desc">New findings matched <code>--fail-on</code></span>
+                    </li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="benchmarks" aria-labelledby="benchmarks-title">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <span class="eyebrow">Measured accuracy</span>
+              <h2 class="section-title" id="benchmarks-title">
+                Benchmarked openly, with every gap documented.
+              </h2>
+              <p class="section-lead">
+                Vantage publishes blind-labelled precision, recall, and its uncovered API surface directly in the repository instead of claiming 100% coverage.
+              </p>
+            </div>
+
+            <div class="table-wrap" data-reveal>
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Target</th>
+                    <th scope="col">Coverage</th>
+                    <th scope="col" class="num">False positives</th>
+                    <th scope="col" class="num">Measured recall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="bench-source">Go (unseen holdout)</td>
+                    <td>5 untouched repositories (59 blind-labelled files): <code class="tabular">crypto/*</code>, <code class="tabular">x/crypto</code>, ML-KEM, ML-DSA</td>
+                    <td class="num tabular">0</td>
+                    <td class="num tabular">82.1% in-scope (45.1% overall)</td>
+                  </tr>
+                  <tr>
+                    <td class="bench-source">Go (23-repo corpus)</td>
+                    <td>Includes TLS cipher suites, <code class="tabular">age</code>, <code class="tabular">nkeys</code>, <code class="tabular">nacl/box</code>, whole-literal SSH/JOSE wire names</td>
+                    <td class="num tabular">0</td>
+                    <td class="num tabular">53.3% overall (315 TP)</td>
+                  </tr>
+                  <tr>
+                    <td class="bench-source">Python (experimental)</td>
+                    <td>4 repositories: <code class="tabular">cryptography</code>, PyCryptodome, <code class="tabular">hashlib</code>, <code class="tabular">paramiko</code>, PyJWT</td>
+                    <td class="num tabular">0</td>
+                    <td class="num tabular">17.5% in-scope (11.3% overall)</td>
+                  </tr>
+                  <tr>
+                    <td class="bench-source">TLS / SSH / Mail</td>
+                    <td>TLS 1.3 PQ hybrids, TLS 1.2 suites &amp; cipher order, X.509 chains, SSH KEXINIT, STARTTLS</td>
+                    <td class="num tabular">n/a</td>
+                    <td class="num">Tested against <code class="tabular">rustls</code> &amp; loopback</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="limits-box" data-reveal>
+              <div>
+                <h3 class="limits-box__title">What Vantage states plainly</h3>
+                <p class="limits-box__text">
+                  Vantage never claims a codebase is “quantum-safe.” It produces an auditable inventory and documents what single-file AST scanning cannot yet resolve.
+                </p>
+              </div>
+              <ul class="limits-list">
+                <li><strong>Python is experimental:</strong> treat its 17.5% in-scope recall as a partial inventory while rules expand.</li>
+                <li><strong>Certificate &amp; method gaps:</strong> <code class="tabular">crypto/x509</code> signing/CSR patterns and method calls requiring type resolution remain documented gaps.</li>
+                <li><strong>No guessed parameters:</strong> dynamic key lengths stay <code class="tabular">unknown</code> rather than inflating severity counts.</li>
+                <li><strong>Endpoint authorization:</strong> probes target up to 64 explicit hosts sequentially with optional <code class="tabular">--allow-file</code> enforcement.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--tinted" id="blog" aria-labelledby="blog-title">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <span class="eyebrow">Insights</span>
+              <h2 class="section-title" id="blog-title">
+                Cryptography, explained plainly.
+              </h2>
+              <p class="section-lead">
+                Architecture notes, blind-benchmark methodology, and post-quantum transition guides from building Vantage.
+              </p>
+            </div>
+
+            <article class="insights-spotlight" data-reveal>
+              <div class="insights-spotlight__copy">
+                <span class="insights-spotlight__cat">Featured · Foundations</span>
+                <h3 class="insights-spotlight__title">
+                  What is Post-Quantum Cryptography, and why does it matter today?
+                </h3>
+                <p class="insights-spotlight__summary">
+                  Why Shor&rsquo;s algorithm breaks RSA and elliptic curves, why AES-256 and SHA-256 stay viable, and how Harvest Now, Decrypt Later creates urgency today.
+                </p>
+                <div class="insights-spotlight__foot">
+                  <span class="insights-spotlight__meta tabular">4 min read · Part 01 · Fundamentals</span>
+                  <a
+                    class="insights-spotlight__trigger"
+                    href="./article.html?post=what-is-post-quantum-cryptography"
+                  >
+                    <span>Read article</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+              <div class="insights-spotlight__art" aria-hidden="true">
+                <svg viewBox="0 0 300 200" fill="none">
+                  <path d="M40 130L150 78L260 130L150 182L40 130Z" fill="rgba(91,140,255,0.12)" stroke="rgba(148,176,255,0.45)" stroke-width="1.4" />
+                  <path d="M40 105L150 53L260 105L150 157L40 105Z" fill="rgba(22,26,42,0.9)" stroke="rgba(148,176,255,0.55)" stroke-width="1.4" />
+                  <path d="M72 95L150 58L228 95L150 132L72 95Z" fill="rgba(91,140,255,0.22)" stroke="#7EA6FF" stroke-width="1.5" />
+                  <rect x="132" y="42" width="36" height="36" rx="8" fill="#3B6BFF" stroke="#AFC5FF" stroke-width="1.5" />
+                  <path d="M142 60l6 6 11-12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </article>
+
+            <div class="blog-grid" data-reveal>
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__visual" aria-hidden="true">
+                  <svg viewBox="0 0 200 130" fill="none">
+                    <rect x="44" y="70" width="22" height="36" rx="4" fill="#FFFFFF" stroke="#89A5F5" stroke-width="1.4" />
+                    <rect x="78" y="52" width="22" height="54" rx="4" fill="#EEF2FF" stroke="#6B8EF2" stroke-width="1.4" />
+                    <rect x="112" y="28" width="22" height="78" rx="4" fill="#2A58EA" stroke="#1E46C7" stroke-width="1.4" />
+                    <rect x="146" y="42" width="22" height="64" rx="4" fill="#FFFFFF" stroke="#89A5F5" stroke-width="1.4" />
+                    <path d="M36 106h136" stroke="#89A5F5" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                    <span class="blog-card__read tabular">5 min read</span>
+                  </div>
+                  <h3 class="blog-card__title">RSA and ECC vs. ML-KEM, ML-DSA, and SLH-DSA</h3>
+                  <p class="blog-card__summary">
+                    Public key, ciphertext, and signature byte sizes compared against classical algorithms.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">Part 02 · Algorithms</span>
+                    <a
+                      class="blog-card__trigger"
+                      href="./article.html?post=rsa-and-ecc-vs-pqc-algorithms"
+                    >
+                      Read article &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Governance">
+                <div class="blog-card__visual" aria-hidden="true">
+                  <svg viewBox="0 0 200 130" fill="none">
+                    <path d="M40 94h120" stroke="#89A5F5" stroke-width="1.5" stroke-linecap="round" />
+                    <circle cx="56" cy="94" r="7" fill="#FFFFFF" stroke="#6B8EF2" stroke-width="1.6" />
+                    <circle cx="100" cy="94" r="9" fill="#2A58EA" stroke="#1E46C7" stroke-width="1.6" />
+                    <circle cx="144" cy="94" r="7" fill="#EEF2FF" stroke="#6B8EF2" stroke-width="1.6" />
+                    <rect x="40" y="34" width="32" height="24" rx="5" fill="#FFFFFF" stroke="#B6C6F7" stroke-width="1.4" />
+                    <rect x="84" y="24" width="32" height="34" rx="5" fill="#2A58EA" stroke="#1E46C7" stroke-width="1.4" />
+                    <rect x="128" y="34" width="32" height="24" rx="5" fill="#EEF2FF" stroke="#89A5F5" stroke-width="1.4" />
+                    <path d="M56 58v29M100 58v27M144 58v29" stroke="#89A5F5" stroke-width="1.3" stroke-dasharray="3 3" />
+                  </svg>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Governance</span>
+                    <span class="blog-card__read tabular">5 min read</span>
+                  </div>
+                  <h3 class="blog-card__title">Mapping NIST IR 8547, EO 14412, OMB M-26-15, and CNSA 2.0</h3>
+                  <p class="blog-card__summary">
+                    Federal and industry deadlines from 2026 discovery inventories to 2035 disallowance.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">Part 03 · Compliance</span>
+                    <a
+                      class="blog-card__trigger"
+                      href="./article.html?post=compliance-timelines-ir-8547-eo-14412"
+                    >
+                      Read article &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Architecture">
+                <div class="blog-card__visual" aria-hidden="true">
+                  <svg viewBox="0 0 200 130" fill="none">
+                    <path d="M44 82L100 54L156 82L100 110L44 82Z" fill="#FFFFFF" stroke="#B6C6F7" stroke-width="1.4" />
+                    <path d="M44 65L100 37L156 65L100 93L44 65Z" fill="#EEF2FF" stroke="#89A5F5" stroke-width="1.4" />
+                    <path d="M44 48L100 20L156 48L100 76L44 48Z" fill="#2A58EA" stroke="#1E46C7" stroke-width="1.4" />
+                    <circle cx="100" cy="48" r="6" fill="#FFFFFF" />
+                  </svg>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Architecture</span>
+                    <span class="blog-card__read tabular">5 min read</span>
+                  </div>
+                  <h3 class="blog-card__title">Cryptographic inventory, CBOM, and why unknown beats guessing</h3>
+                  <p class="blog-card__summary">
+                    How CycloneDX 1.6 CBOM and SARIF 2.1.0 pair with honest AST discovery.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">Part 04 · Inventory</span>
+                    <a
+                      class="blog-card__trigger"
+                      href="./article.html?post=cryptographic-inventory-cbom-and-unknowns"
+                    >
+                      Read article &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <a class="insights-bar-link" href="./insights.html" data-reveal>
+              <span>Browse all 6 technical insights</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="cta-title">
+          <div class="container">
+            <div class="cta-band" data-reveal>
+              <div class="cta-band__copy">
+                <h2 class="cta-band__title" id="cta-title">Start your cryptographic inventory today.</h2>
+                <p class="cta-band__desc">
+                  Generate a CycloneDX 1.6 CBOM, probe your TLS endpoints for <code class="tabular">X25519MLKEM768</code>, and enforce post-quantum baselines in CI.
+                </p>
+              </div>
+              <div class="cta-band__actions">
+                <button
+                  class="btn btn--primary btn--with-trailing-icon"
+                  type="button"
+                  data-open-modal="install-modal"
+                >
+                  <span>Get Vantage CLI</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 12h14m-6-6 6 6-6 6"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <a
+                  class="btn btn--secondary"
+                  href="https://github.com/damndeepesh/vantage/blob/main/bench/README.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Inspect benchmarks
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="ft" id="footer">
+        <div class="container">
+          <div class="ft__top">
+            <div class="ft__intro">
+              <p class="ft__statement">Find the cryptography a quantum computer could break, and track the fix.</p>
+              <p class="ft__note">Open source, Apache-2.0. Nothing leaves your repository.</p>
+              <dl class="ft__facts">
+                <div class="ft__fact">
+                  <dt>Install</dt>
+                  <dd>
+                    <code>cargo install vantage-crypto</code>
+                    <button class="copy-btn copy-btn--dark" type="button" data-copy="cargo install vantage-crypto" data-copy-label="install command"><span data-copy-text>Copy</span></button>
+                  </dd>
+                </div>
+                <div class="ft__fact">
+                  <dt>Source</dt>
+                  <dd><a href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer"><code>damndeepesh/vantage</code></a></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="ft__cols">
+            <nav class="ft__col" aria-labelledby="ft-product">
+              <h2 class="ft__title" id="ft-product">Product</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./index.html#capabilities">Capabilities</a></li>
+              <li><a class="ft__link" href="./index.html#workflow">CI workflow</a></li>
+              <li><a class="ft__link" href="./index.html#benchmarks">Benchmarks</a></li>
+              <li><a class="ft__link" href="./usage.html">Usage reference</a></li>
+              <li><a class="ft__link" href="./article.html?doc=coverage-gaps">Coverage gaps</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-learn">
+              <h2 class="ft__title" id="ft-learn">Learn</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./insights.html">All insights</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-post-quantum-cryptography">What is PQC?</a></li>
+              <li><a class="ft__link" href="./article.html?post=rsa-and-ecc-vs-pqc-algorithms">PQC vs RSA and ECC</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-a-cbom">What is a CBOM?</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-migration-roadmap">Migration roadmap</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-standards">
+              <h2 class="ft__title" id="ft-standards">Standards</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./article.html?post=nist-pqc-standards-fips-203-204-205">NIST FIPS 203, 204, 205</a></li>
+              <li><a class="ft__link" href="./article.html?post=compliance-timelines-ir-8547-eo-14412">Deadlines and mandates</a></li>
+              <li><a class="ft__link" href="./article.html?post=hybrid-key-exchange-x25519mlkem768">Hybrid TLS key exchange</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-certificates-and-pki">PQC certificates and PKI</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-project">
+              <h2 class="ft__title" id="ft-project">Project</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer">GitHub <span class="ft__ext" aria-hidden="true">&nearr;</span></a></li>
+              <li><a class="ft__link" href="./article.html?doc=architecture">Architecture</a></li>
+              <li><a class="ft__link" href="./article.html?doc=changelog">Changelog</a></li>
+              <li><a class="ft__link" href="./article.html?doc=security">Security policy</a></li>
+              </ul>
+            </nav>
+            </div>
+          </div>
+          <div class="ft__wordmark" aria-hidden="true"><span>Vantage</span></div>
+          <div class="ft__bottom">
+            <p class="ft__legal">&copy; 2026 Vantage Crypto <a href="https://github.com/damndeepesh/vantage/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a> <a href="./article.html?doc=security">Security</a> <a href="#top">Back to top &uarr;</a></p>
+            <p class="ft__stack">Zero telemetry <span aria-hidden="true">|</span> Rust 1.88+ <span aria-hidden="true">|</span> JSON, SARIF, CBOM</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Quickstart & Install Pop-up Modal -->
+    <dialog class="modal" id="install-modal" aria-labelledby="install-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="install-modal-title">Install &amp; run Vantage</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close install dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist" aria-label="Installation methods">
+          <button class="modal-tab" type="button" role="tab" aria-selected="true" data-install-tab="cargo">Cargo</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">From source</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="action">GitHub Action</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="mcp">Claude MCP</button>
+        </div>
+
+        <div class="modal-snippet-box">
+          <div class="modal-snippet-top">
+            <p id="install-modal-desc">
+              Installs the static vantage CLI binary from crates.io (requires Rust 1.88+).
+            </p>
+            <button
+              class="copy-btn"
+              id="install-modal-copy"
+              type="button"
+              data-copy="cargo install vantage-crypto"
+              data-copy-label="install snippet"
+              aria-label="Copy install snippet"
+            >
+              <span class="copy-btn__icon-wrap" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span data-copy-text>Copy</span>
+            </button>
+          </div>
+          <pre class="code-block"><code id="install-modal-code">cargo install vantage-crypto</code></pre>
+        </div>
+
+        <p class="modal-note" id="install-modal-note">
+          Verify installation with vantage --version and run vantage scan . inside any repository.
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Finding Inspector Pop-up Modal -->
+    <dialog class="modal" id="finding-modal" aria-labelledby="finding-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="finding-modal-title">Finding record</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close finding inspector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-snippet-top">
+          <span class="status-tag status-tag--warn" id="finding-modal-status">quantum-vulnerable</span>
+          <button
+            class="copy-btn"
+            id="finding-modal-copy"
+            type="button"
+            data-copy=""
+            data-copy-label="suppression annotation"
+            aria-label="Copy suppression annotation"
+          >
+            <span class="copy-btn__icon-wrap" aria-hidden="true">
+              <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span data-copy-text>Copy ignore</span>
+          </button>
+        </div>
+        <pre class="code-block"><code id="finding-modal-json">{}</code></pre>
+        <p class="modal-note">
+          <strong>Policy / suppression rule:</strong> <code id="finding-modal-suppress"></code>
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Mobile Navigation Pop-up -->
+    <dialog class="modal" id="mobile-nav-modal" aria-labelledby="mobile-nav-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mobile-nav-title">Navigation</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#capabilities">Capabilities</a></li>
+          <li><a class="mobile-nav-link" href="#workflow">CI workflow</a></li>
+          <li><a class="mobile-nav-link" href="./usage.html">Usage reference</a></li>
+          <li><a class="mobile-nav-link" href="./insights.html">Insights</a></li>
+          <li>
+            <a
+              class="mobile-nav-link"
+              href="https://github.com/damndeepesh/vantage"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub repository
+            </a>
+          </li>
+        </ul>
+        <button
+          class="btn btn--primary"
+          type="button"
+          data-open-modal="install-modal"
+        >
+          Get Vantage CLI
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Floating Copy Toast Notification -->
+    <div class="toast-pill" id="toast-pill" hidden>
+      <svg class="toast-pill__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="toast-pill__text" id="toast-text">Copied to clipboard</span>
+      <button class="toast-pill__close" id="toast-close" type="button" aria-label="Dismiss notification">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+  </body>
+</html>
