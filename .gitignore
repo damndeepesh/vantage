@@ -3,3 +3,6 @@
 *.sarif
 cbom.json
 bench/.cache/
+
+# Throwaway test-only keys for the loopback TLS tests (see tests/fixtures/certs/README.md)
+!tests/fixtures/certs/*.key

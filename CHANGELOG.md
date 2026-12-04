@@ -34,4 +34,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Finding model: `Param<T>` (known or unknown), algorithm family, usage, confidence, location, stable fingerprint, deterministic sort
 
 ### Fixed
+- Test fixtures: the throwaway TLS test keys were missing from git (global ignore), failing CI
 - Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use
