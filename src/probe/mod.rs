@@ -4,7 +4,10 @@
 //! sequential with a timeout and a pause between connections, and never send
 //! application data. Probe only hosts you are authorized to test.
 
+pub mod allow;
+pub mod cert;
 pub mod ssh;
+pub mod starttls;
 pub mod tls;
 pub mod wire;
 
@@ -13,11 +16,15 @@ use std::io::{Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
 use std::time::{Duration, Instant};
 
+use starttls::Starttls;
+
 /// Probe settings.
 #[derive(Debug, Clone)]
 pub struct Options {
     pub timeout: Duration,
     pub delay: Duration,
+    /// When set, every target must be on it or the run stops before connecting.
+    pub allow: Option<allow::AllowList>,
 }
 
 /// Most targets in one run: a probe is a check of listed hosts, not a sweep.
@@ -25,17 +32,23 @@ pub const MAX_TARGETS: usize = 64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Proto {
-    Tls,
+    Tls(Option<Starttls>),
     Ssh,
 }
 
 fn parse_endpoint(text: &str) -> Result<(Proto, Target), ProbeError> {
-    if let Some(rest) = text.strip_prefix("ssh://") {
-        Ok((Proto::Ssh, Target::parse(rest, 22)?))
-    } else {
-        let rest = text.strip_prefix("tls://").unwrap_or(text);
-        Ok((Proto::Tls, Target::parse(rest, 443)?))
+    let schemes: [(&str, Proto, u16); 4] = [
+        ("ssh://", Proto::Ssh, 22),
+        ("smtp://", Proto::Tls(Some(Starttls::Smtp)), 587),
+        ("imap://", Proto::Tls(Some(Starttls::Imap)), 143),
+        ("tls://", Proto::Tls(None), 443),
+    ];
+    for (prefix, proto, port) in schemes {
+        if let Some(rest) = text.strip_prefix(prefix) {
+            return Ok((proto, Target::parse(rest, port)?));
+        }
     }
+    Ok((Proto::Tls(None), Target::parse(text, 443)?))
 }
 
 /// Probe each target and build a report the normal writers can render. An
@@ -56,43 +69,79 @@ pub fn probe_all(
         .iter()
         .map(|t| parse_endpoint(t))
         .collect::<Result<_, _>>()?;
+    // Check everything before the first connection: a forbidden host stops the run.
+    if let Some(allow) = &opts.allow {
+        if let Some((_, t)) = endpoints.iter().find(|(_, t)| !allow.allows(t)) {
+            return Err(ProbeError::BadTarget(format!(
+                "{} is not on the allow list",
+                t.display()
+            )));
+        }
+    }
     let mut report = ScanReport::default();
     for (i, (proto, target)) in endpoints.iter().enumerate() {
         if i > 0 {
             std::thread::sleep(opts.delay);
         }
         let symbol = target.display();
-        let (scheme, outcome) = match proto {
-            Proto::Tls => {
-                let transport = TcpTransport::new(target.clone(), opts.timeout, opts.delay);
+        match proto {
+            Proto::Tls(starttls) => {
                 let path = format!("tls://{symbol}");
-                (
-                    path.clone(),
-                    tls::probe(&transport, target.server_name()).map(|r| {
-                        report
-                            .notes
-                            .push(format!("{path} offers {}", r.versions.join(", ")));
-                        tls::findings(&path, &symbol, &r)
+                let mut transport = TcpTransport::new(target.clone(), opts.timeout, opts.delay);
+                transport.starttls = *starttls;
+                match tls::probe(&transport, target.server_name()) {
+                    Ok(r) => {
+                        report.files_scanned += 1;
+                        report.findings.extend(tls::findings(&path, &symbol, &r));
+                        report.notes.push(format!(
+                            "{path} offers {}",
+                            if r.versions.is_empty() {
+                                "no TLS version this probe recognises".to_string()
+                            } else {
+                                r.versions.join(", ")
+                            }
+                        ));
+                        if r.versions
+                            .iter()
+                            .any(|v| matches!(*v, "TLS 1.3" | "TLS 1.2"))
+                        {
+                            std::thread::sleep(opts.delay);
+                            match cert::fetch(target, opts.timeout, *starttls) {
+                                Ok(chain) => {
+                                    let (f, warnings) = cert::findings(&path, &symbol, &chain);
+                                    report.findings.extend(f);
+                                    report.notes.extend(warnings);
+                                }
+                                // The endpoint answered, so this is a gap in the inventory, said out loud.
+                                Err(e) => report
+                                    .notes
+                                    .push(format!("{path}: certificate not collected: {e}")),
+                            }
+                        } else {
+                            report.notes.push(format!(
+                                "{path}: certificate not collected: needs TLS 1.2 or 1.3"
+                            ));
+                        }
+                    }
+                    Err(e) => report.issues.push(ScanIssue {
+                        path,
+                        message: e.to_string(),
                     }),
-                )
+                }
             }
             Proto::Ssh => {
                 let path = format!("ssh://{symbol}");
-                (
-                    path.clone(),
-                    ssh::fetch(target, opts.timeout).map(|r| ssh::findings(&path, &symbol, &r)),
-                )
+                match ssh::fetch(target, opts.timeout) {
+                    Ok(r) => {
+                        report.files_scanned += 1;
+                        report.findings.extend(ssh::findings(&path, &symbol, &r));
+                    }
+                    Err(e) => report.issues.push(ScanIssue {
+                        path,
+                        message: e.to_string(),
+                    }),
+                }
             }
-        };
-        match outcome {
-            Ok(findings) => {
-                report.files_scanned += 1;
-                report.findings.extend(findings);
-            }
-            Err(e) => report.issues.push(ScanIssue {
-                path: scheme,
-                message: e.to_string(),
-            }),
         }
     }
     for finding in &mut report.findings {
@@ -192,6 +241,7 @@ pub struct TcpTransport {
     /// Pause before each connection after the first, so a target is not hammered.
     pub delay: Duration,
     pub first: std::cell::Cell<bool>,
+    pub starttls: Option<Starttls>,
 }
 
 impl TcpTransport {
@@ -201,8 +251,32 @@ impl TcpTransport {
             timeout,
             delay,
             first: std::cell::Cell::new(true),
+            starttls: None,
         }
     }
+}
+
+/// Resolve and connect, then run the STARTTLS exchange when the target needs one.
+/// The returned stream has its write timeout set; reads are bounded by `deadline`.
+pub(crate) fn connect(
+    target: &Target,
+    timeout: Duration,
+    starttls: Option<Starttls>,
+    deadline: Instant,
+) -> Result<TcpStream, ProbeError> {
+    let addr = (target.host.as_str(), target.port)
+        .to_socket_addrs()
+        .map_err(|e| ProbeError::Unreachable(format!("cannot resolve {}: {e}", target.host)))?
+        .next()
+        .ok_or_else(|| ProbeError::Unreachable("no address".into()))?;
+    let mut stream = TcpStream::connect_timeout(&addr, timeout)
+        .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
+    let _ = stream.set_write_timeout(Some(timeout));
+    if let Some(kind) = starttls {
+        starttls::negotiate(kind, &mut stream, deadline)
+            .map_err(|e| ProbeError::Unreachable(format!("STARTTLS: {e}")))?;
+    }
+    Ok(stream)
 }
 
 /// One read that cannot outlast `deadline`: the socket timeout is reset to the time
@@ -252,17 +326,8 @@ impl Transport for TcpTransport {
         if !self.first.replace(false) {
             std::thread::sleep(self.delay);
         }
-        let addr = (self.target.host.as_str(), self.target.port)
-            .to_socket_addrs()
-            .map_err(|e| {
-                ProbeError::Unreachable(format!("cannot resolve {}: {e}", self.target.host))
-            })?
-            .next()
-            .ok_or_else(|| ProbeError::Unreachable("no address".into()))?;
-        let mut stream = TcpStream::connect_timeout(&addr, self.timeout)
-            .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
         let deadline = Instant::now() + self.timeout;
-        let _ = stream.set_write_timeout(Some(self.timeout));
+        let mut stream = connect(&self.target, self.timeout, self.starttls, deadline)?;
         if stream.write_all(request).is_err() {
             return Ok(Vec::new());
         }

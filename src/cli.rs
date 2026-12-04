@@ -52,6 +52,9 @@ pub enum Command {
         /// Pause between connections to a target, in milliseconds.
         #[arg(long, default_value_t = 100)]
         delay_ms: u64,
+        /// File listing the hosts this run may probe (`host`, `host:port`, `*.domain`).
+        #[arg(long, value_name = "FILE")]
+        allow_file: Option<PathBuf>,
         #[command(flatten)]
         reporting: Reporting,
     },
@@ -114,11 +117,20 @@ pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             targets,
             timeout_ms,
             delay_ms,
+            allow_file,
             reporting,
         } => {
+            let allow = match allow_file.as_deref().map(load_allow_list).transpose() {
+                Ok(a) => a,
+                Err(e) => {
+                    let _ = writeln!(err, "vantage: {e}");
+                    return EXIT_FAILURE;
+                }
+            };
             let opts = probe::Options {
                 timeout: std::time::Duration::from_millis(timeout_ms),
                 delay: std::time::Duration::from_millis(delay_ms),
+                allow,
             };
             let report = match probe::probe_all(&targets, &opts, Registry::embedded()) {
                 Ok(report) => report,
@@ -130,6 +142,12 @@ pub fn run(cli: Cli, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             finish(report, std::path::Path::new("."), &reporting, out, err)
         }
     }
+}
+
+fn load_allow_list(path: &std::path::Path) -> Result<probe::allow::AllowList, String> {
+    let text = std::fs::read_to_string(path)
+        .map_err(|e| format!("cannot read allow list {}: {e}", path.display()))?;
+    probe::allow::AllowList::parse(&text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 /// Suppress, diff against a baseline, render, and decide the exit status.

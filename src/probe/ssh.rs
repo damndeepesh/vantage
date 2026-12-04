@@ -3,7 +3,6 @@
 //! key exchange happens. We send only our version banner.
 
 use std::io::Write;
-use std::net::{TcpStream, ToSocketAddrs};
 use std::time::{Duration, Instant};
 
 use super::{ProbeError, Target};
@@ -94,15 +93,8 @@ pub fn parse(bytes: &[u8]) -> Result<SshResult, String> {
 
 /// Connect, send our banner, read the banner and KEXINIT.
 pub fn fetch(target: &Target, timeout: Duration) -> Result<SshResult, ProbeError> {
-    let addr = (target.host.as_str(), target.port)
-        .to_socket_addrs()
-        .map_err(|e| ProbeError::Unreachable(format!("cannot resolve {}: {e}", target.host)))?
-        .next()
-        .ok_or_else(|| ProbeError::Unreachable("no address".into()))?;
-    let mut s = TcpStream::connect_timeout(&addr, timeout)
-        .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
     let deadline = Instant::now() + timeout;
-    let _ = s.set_write_timeout(Some(timeout));
+    let mut s = super::connect(target, timeout, None, deadline)?;
     s.write_all(OUR_BANNER)
         .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
     let mut buf = Vec::new();
