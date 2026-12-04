@@ -170,4 +170,4 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Tested against a real TLS implementation (rustls on loopback) for versions, groups, suites and
   certificates of four key types, plus SMTP STARTTLS, and by hand against cloudflare.com and
   github.com on 2026-12-04.
-
+- The handshake socket is wrapped so every read inside `complete_io` is bounded by the one overall deadline (found by the automated security review; regression-tested with a drip-feeding server).

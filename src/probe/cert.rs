@@ -3,6 +3,8 @@
 //! the verifier accepts any chain and signature, because the point is to inventory what
 //! the server presents, including expired, self-signed and weak certificates.
 
+use std::io::{Read, Write};
+use std::net::TcpStream;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -52,6 +54,28 @@ impl ServerCertVerifier for AcceptAny {
     }
 }
 
+/// A socket whose every read is bounded by one overall deadline, so `complete_io`, which
+/// may read several times per call, cannot be stretched by a server dripping bytes.
+struct DeadlineStream {
+    sock: TcpStream,
+    deadline: Instant,
+}
+
+impl Read for DeadlineStream {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        super::read_by(&mut self.sock, self.deadline, buf)
+    }
+}
+
+impl Write for DeadlineStream {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.sock.write(buf)
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.sock.flush()
+    }
+}
+
 fn config() -> Result<ClientConfig, String> {
     // Classical groups are enough to complete a handshake and read the chain. The deprecation
     // is about offering post-quantum groups, which this client does not need to; a server that
@@ -80,20 +104,14 @@ pub fn fetch(
 ) -> Result<Vec<Vec<u8>>, ProbeError> {
     let fail = |why: String| ProbeError::Unreachable(why);
     let deadline = Instant::now() + timeout;
-    let mut sock = super::connect(target, timeout, starttls, deadline)?;
+    let sock = super::connect(target, timeout, starttls, deadline)?;
+    let mut sock = DeadlineStream { sock, deadline };
     let name = ServerName::try_from(target.host.clone())
         .map_err(|e| fail(format!("invalid server name: {e}")))?;
     let mut conn = ClientConnection::new(Arc::new(config().map_err(fail)?), name)
         .map_err(|e| fail(e.to_string()))?;
-    for _ in 0..64 {
-        if !conn.is_handshaking() {
-            break;
-        }
-        let left = deadline.saturating_duration_since(Instant::now());
-        if left.is_zero() {
-            return Err(fail("handshake timed out".into()));
-        }
-        let _ = sock.set_read_timeout(Some(left));
+    while conn.is_handshaking() {
+        // Every read inside complete_io is bounded by the deadline, so this ends.
         conn.complete_io(&mut sock)
             .map_err(|e| fail(format!("handshake failed: {e}")))?;
     }
@@ -286,6 +304,41 @@ mod tests {
                 )
             })
             .collect()
+    }
+
+    #[test]
+    fn a_server_dripping_bytes_cannot_stretch_the_handshake() {
+        use std::net::TcpListener;
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = l.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let (mut s, _) = l.accept().unwrap();
+            // A plausible record header, then one byte at a time, each inside any per-read timeout.
+            for b in [0x16u8, 3, 3, 0x40, 0x00]
+                .into_iter()
+                .chain(std::iter::repeat_n(0, 60))
+            {
+                if s.write_all(&[b]).is_err() {
+                    return;
+                }
+                std::thread::sleep(Duration::from_millis(80));
+            }
+        });
+        let start = Instant::now();
+        let r = fetch(
+            &Target {
+                host: "127.0.0.1".into(),
+                port,
+            },
+            Duration::from_millis(400),
+            None,
+        );
+        assert!(r.is_err());
+        assert!(
+            start.elapsed() < Duration::from_millis(1500),
+            "{:?}",
+            start.elapsed()
+        );
     }
 
     #[test]
