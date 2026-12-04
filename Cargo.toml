@@ -6,6 +6,12 @@ description = "Inventory quantum-vulnerable cryptography in code and endpoints; 
 license = "Apache-2.0"
 repository = "https://github.com/damndeepesh/vantage"
 rust-version = "1.88"
+readme = "README.md"
+homepage = "https://github.com/damndeepesh/vantage"
+keywords = ["cryptography", "post-quantum", "cbom", "sarif", "security"]
+categories = ["command-line-utilities", "cryptography", "development-tools"]
+# Benchmark corpora, labels and repo-local agent files are large or irrelevant to users.
+exclude = [".agent/", ".claude/", ".github/", "site/", "bench/.cache/", "bench/blind/", "bench/labels/", "bench/python/", "bench/tools/", "scripts/bench-fetch.sh"]
 publish = false
 
 [lib]
