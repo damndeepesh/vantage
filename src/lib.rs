@@ -1,5 +1,6 @@
 //! Vantage core: finding model, registry, policy, scan pipeline and output.
 
+pub mod baseline;
 pub mod bench;
 pub mod cli;
 pub mod detector;
@@ -8,4 +9,5 @@ pub mod finding;
 pub mod output;
 pub mod policy;
 pub mod registry;
+pub mod suppress;
 pub mod walk;

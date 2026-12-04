@@ -123,6 +123,7 @@ fn synthetic_report_covering_all_variants_validates() {
             message: "skipped: too large".into(),
         }],
         files_scanned: 3,
+        ..Default::default()
     };
     let text = vantage::output::cbom::render(&report, Registry::embedded());
     let doc: serde_json::Value = serde_json::from_str(&text).unwrap();

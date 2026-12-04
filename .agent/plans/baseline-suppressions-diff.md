@@ -19,12 +19,12 @@ reviewed, expiring suppressions. Without this the scanner is a report, not a gat
 - Test-path classification already lowers confidence; no change.
 
 ## Steps (each ends with make check + wip commit)
-1. [ ] `src/baseline.rs`: baseline model, ordinal assignment, load/save, validation, stable ordering. Tests: line churn, file move, duplicate fingerprints, corrupt file.
-2. [ ] `src/diff.rs`: new / fixed / unchanged sets from baseline vs current. Tests incl. ordinal edge cases.
-3. [ ] CLI: `--baseline-write`, `--baseline`, `--fail-on`, exit code 4; JSON gains `diff` block. Integration tests on a temp git-less dir.
-4. [ ] `src/suppress.rs`: inline comment parser (Go `//` comments, via the detector's comment nodes, not regex over source) + `.vantage.toml`; expiry with injectable clock. Tests: missing reason, expired, wrong rule, string literal containing the marker.
-5. [ ] Writers: JSON `suppressed`, SARIF `suppressions`; schema-validation tests still green.
-6. [ ] Docs: README usage, SPEC, D-015, CHANGELOG; run on 3 corpus repos twice (determinism) and on a real before/after commit pair.
+1. [x] `src/baseline.rs`: baseline model, ordinal assignment, load/save, validation, stable ordering. Tests: line churn, file move, duplicate fingerprints, corrupt file.
+2. [x] `src/diff.rs`: new / fixed / unchanged sets from baseline vs current. Tests incl. ordinal edge cases.
+3. [x] CLI: `--baseline-write`, `--baseline`, `--fail-on`, exit code 4; JSON gains `diff` block. Integration tests on a temp git-less dir.
+4. [x] `src/suppress.rs`: inline comment parser (Go `//` comments, via the detector's comment nodes, not regex over source) + `.vantage.toml`; expiry with injectable clock. Tests: missing reason, expired, wrong rule, string literal containing the marker.
+5. [x] Writers: JSON `suppressed`, SARIF `suppressions`; schema-validation tests still green.
+6. [x] Docs: README usage, SPEC, D-015, CHANGELOG; run on 3 corpus repos twice (determinism) and on a real before/after commit pair.
 
 ## Reuse
 Finding::fingerprint, QuantumExposure ordering, output writers, accuracy corpus for determinism checks.

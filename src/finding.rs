@@ -195,6 +195,9 @@ pub struct Finding {
     pub symbol: Option<String>,
     /// Hash of the normalized evidence snippet; the snippet is never stored.
     pub evidence_hash: Option<String>,
+    /// Set when a suppression applies; the finding stays in the report.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suppression: Option<crate::suppress::Suppression>,
 }
 
 impl Finding {
@@ -217,6 +220,7 @@ impl Finding {
             location,
             symbol: None,
             evidence_hash: None,
+            suppression: None,
         }
     }
 

@@ -95,6 +95,19 @@ pub fn render(report: &ScanReport, registry: &Registry) -> String {
                 "disallowedAfter": t.disallowed_after,
             });
         }
+        if let Some(s) = &finding.suppression {
+            // SARIF 2.1.0 3.35: inSource for a comment, external for a config file.
+            let kind = if s.source == "inline" {
+                "inSource"
+            } else {
+                "external"
+            };
+            result["suppressions"] = json!([{
+                "kind": kind,
+                "status": "accepted",
+                "justification": s.reason,
+            }]);
+        }
         results.push(result);
     }
 
@@ -166,6 +179,7 @@ mod tests {
             findings,
             issues: vec![],
             files_scanned: 1,
+            ..Default::default()
         }
     }
 

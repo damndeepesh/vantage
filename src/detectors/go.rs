@@ -59,6 +59,16 @@ impl Detector for GoDetector {
         }
 
         for_each_node(root, |node| {
+            if node.kind() == "comment" {
+                let line = u32::try_from(node.start_position().row + 1).unwrap_or(u32::MAX);
+                match crate::suppress::parse_comment(file.text(node), line) {
+                    Some(Ok(directive)) => detection.directives.push(directive),
+                    Some(Err(why)) => detection
+                        .warnings
+                        .push(format!("line {line}: invalid vantage:ignore: {why}")),
+                    None => {}
+                }
+            }
             if node.kind() == "selector_expression" {
                 if let Some(finding) = file.finding_for(node, path, low_confidence) {
                     detection.findings.push(finding);

@@ -104,3 +104,21 @@ call is skipped, since the callee's rule already reads it; reporting it too woul
 Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 (`*rsa.PrivateKey` in a type switch) stay uncovered on purpose: a type is not a use.
 
+## D-015 Baseline identity, suppressions, `--fail-on` (2026-12-04)
+
+- Baseline entries are fingerprint + ordinal among identical fingerprints, taken in the scan's
+  deterministic order. Path and line are stored for humans only, so line churn and file moves are
+  not "new". Cost: two identical uses in different files are interchangeable; removing one reports
+  the later one as fixed.
+- The baseline records every finding, suppressed or not, so an expiring suppression surfaces as
+  new instead of silently passing.
+- Suppression comments are read from the parser's comment nodes, never by regex over source, so a
+  marker inside a string suppresses nothing. A directive without a reason is an invalid-file
+  warning, which makes the scan partial (exit 3): a typo must not quietly fail open.
+- Suppressed findings are kept and marked (JSON `suppression`, SARIF `suppressions`); the CBOM
+  omits them because it lists what is in use. `--fail-on` ignores suppressed findings.
+- `.vantage.toml` uses the `toml` crate (parse + serde only, no default features), the Rust
+  convention and easier for people to review than JSON. Unknown keys are rejected.
+- Exit 4 is new; 0, 1, 2, 3 are unchanged. `--fail-on` requires `--baseline`.
+- Not yet: Java/Python comment syntax, glob paths in `.vantage.toml`, a PR comment.
+

@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/blind-benchmark
-task: "Cipher-suite + elliptic curve rules done: blind overall recall 38.1% (164 TP, 0 FP, 266 known gaps). Next: JOSE strings/constants (decide scope), re-measure on fresh repos, then baseline/suppressions/Action, TLS probe"
-status: planned_awaiting_approval
+task: "Baseline/diff/--fail-on/suppressions built and tested (D-015, 12 e2e tests, make check green) on feature/baseline-diff. Next: GitHub Action + real SARIF upload test, TLS probe, fresh-repo recall measure, second language"
+status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - baseline + diff + --fail-on (exit 4) + suppressions (inline comments via parser nodes, .vantage.toml, mandatory reason, expiry) + SARIF suppressions + JSON diff/notes; D-015; src/baseline.rs, src/suppress.rs, tests/workflow.rs
   - fix: Go 1.26 new(expr) parse fallback (199 -> 1 corpus files); feat: crypto/x509 constants and key helpers (620 new findings, labelled mechanically); wip: src/bench/blind.rs, holdout split (cosign, dex, coredns, grpc-go, openbao, go-crypto), bench/blind/sample.json (72 files, seeds 20261204/20261205)
   - code-review (high) of accuracy branch: 4 important fixed (unlabelled findings now scored as FP, baseline/gate refuse a partial corpus, label param names validated, RESULTS banner UNAUDITED), shadowing made scope-aware (found 4 hidden real findings), shared package_call helper, `want:` ignored inside strings, uncovered.py regex; README/DESIGN_DECISIONS state test split is not fully held out
   - accuracy harness steps 3-7: 12 pinned repos (8 dev/4 test), 12 label files (919 findings, 81 predicted misses), `make bench-corpus` gate + baseline + RESULTS.md, docs/COVERAGE.md; fixed shadowing FP, added ML-DSA/ParseUncompressedPublicKey/elliptic.GenerateKey rules, perf regression in shadow check (D-011, D-012)
@@ -19,7 +20,6 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - Plan written (.agent/plans/baseline-suppressions-diff.md), awaiting owner agreement; open question: .vantage.toml needs the `toml` crate (recommend TOML) or use JSON
 
   - DONE blind scoring clean (0 unruled/stale); numbers in bench/README, D-013. Next: cover gaps in order cipher suites, curve constants, JOSE strings/constants, type assertions; then fresh holdout repos. (old note:) blind adjudications written (bench/blind/*.json: rulings labeller_wrong / known_gap by rule, see scratchpad tools/adjudicate.py); KnownGap ruling added; next: read the --blind result, write numbers into bench/README + RESULTS + D-012, then add rules for known gaps (TLS cipher suites, tls.Curve*/elliptic.P*, JOSE) -- note holdout repos then become tuned
   - blind labelling: scratchpad blind_out/batch0-4.json all 6 batches done and merged into bench/blind/*.json (72 files, 459 uses; batch3 tls_test.go was grepped, not fully read); scoring with --blind in progress (slow: use --release), adjudications still to write; run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012

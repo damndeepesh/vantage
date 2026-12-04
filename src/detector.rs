@@ -10,9 +10,11 @@ use std::path::Path;
 
 use serde::Serialize;
 
+use crate::baseline::DiffSummary;
 use crate::finding::{Finding, sort_findings};
 use crate::policy;
 use crate::registry::Registry;
+use crate::suppress::Directive;
 use crate::walk::{self, SkipReason, WalkError, WalkOptions};
 
 /// A detector failed on one file; the scan continues and reports it.
@@ -33,6 +35,8 @@ impl std::error::Error for DetectError {}
 pub struct Detection {
     pub findings: Vec<Finding>,
     pub warnings: Vec<String>,
+    /// `vantage:ignore` comments found in the file.
+    pub directives: Vec<Directive>,
 }
 
 pub trait Detector {
@@ -57,6 +61,12 @@ pub struct ScanReport {
     pub findings: Vec<Finding>,
     pub issues: Vec<ScanIssue>,
     pub files_scanned: usize,
+    /// Suppression directives with the file they came from.
+    pub directives: Vec<(String, Directive)>,
+    /// Things worth saying that do not make the scan partial (expired or unused suppressions).
+    pub notes: Vec<String>,
+    /// Present when compared with a baseline.
+    pub diff: Option<DiffSummary>,
 }
 
 impl ScanReport {
@@ -125,6 +135,12 @@ pub fn scan(
             match detector.detect(&file.relative, &source) {
                 Ok(detection) => {
                     report.findings.extend(detection.findings);
+                    report.directives.extend(
+                        detection
+                            .directives
+                            .into_iter()
+                            .map(|d| (file.relative.clone(), d)),
+                    );
                     report
                         .issues
                         .extend(detection.warnings.into_iter().map(|message| ScanIssue {
@@ -187,7 +203,11 @@ mod tests {
                     )
                 })
                 .collect();
-            Ok(Detection { findings, warnings })
+            Ok(Detection {
+                findings,
+                warnings,
+                ..Default::default()
+            })
         }
     }
 

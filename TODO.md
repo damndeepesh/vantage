@@ -2,7 +2,7 @@
 
 ## MVP
 - [x] Finding model: parameters (key size, curve, mode), confidence, replacement advice
-- [ ] Suppressions (reason + expiry) and test-path classification
+- [x] Suppressions (reason + expiry; inline and .vantage.toml, D-015)
 - [ ] Partial-scan semantics: per-file timeout (size limit, skipped-file issues and exit code 3 done)
 - [x] Walker with .gitignore support
 - [x] JSON writer
@@ -11,7 +11,7 @@
 - [x] First-language detector (Go, tree-sitter) + fixtures; coverage gaps in bench/README.md
 - [x] Labelled corpus + precision/recall harness (synthetic + 12 pinned repos, gate in `make bench-corpus`; owner spot-check of labels and an independent recall sample still open)
 - [ ] TLS/SSH probe with PQ group detection (confirm codepoints in RFC 10024)
-- [ ] Baseline + PR diff
+- [x] Baseline + diff + --fail-on (D-015); PR comment comes with the GitHub Action
 - [ ] Policy pack v1 (EO 14412 / M-26-15)
 - [ ] GitHub composite Action
 

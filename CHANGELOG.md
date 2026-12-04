@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `--baseline-write`, `--baseline`, `--fail-on` (exit 4), inline `// vantage:ignore` and `.vantage.toml` suppressions with mandatory reasons and optional expiry; SARIF `suppressions`; JSON `diff` and `notes`
 - Go detector: `crypto/tls` cipher-suite constants (one finding per named algorithm) and `elliptic.P224/P256/P384/P521()` curve values; blind-benchmark overall recall 24.3% -> 38.1%
 - Blind benchmark: independent labels for 72 sampled files across 18 repos (6 fresh holdout repos), `--blind` scoring, `known_gap` ruling; first run 100% in-scope recall, 24.3% overall recall
 - Real-repository accuracy benchmark: 12 pinned Go repositories, hand-reviewed labels, regression gate (`make bench-corpus`), generated `bench/RESULTS.md`, `docs/COVERAGE.md`

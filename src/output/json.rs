@@ -34,6 +34,10 @@ struct Document<'a> {
     files_scanned: usize,
     findings: Vec<FindingView<'a>>,
     issues: &'a [ScanIssue],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    diff: Option<&'a crate::baseline::DiffSummary>,
+    #[serde(skip_serializing_if = "<[String]>::is_empty")]
+    notes: &'a [String],
 }
 
 /// Render a report as pretty JSON with a trailing newline.
@@ -62,6 +66,8 @@ pub fn render(report: &ScanReport, registry: &Registry) -> String {
         files_scanned: report.files_scanned,
         findings,
         issues: &report.issues,
+        diff: report.diff.as_ref(),
+        notes: &report.notes,
     };
     let mut out = serde_json::to_string_pretty(&document).expect("report serializes to JSON");
     out.push('\n');
@@ -88,6 +94,7 @@ mod tests {
             findings: vec![f],
             issues: vec![],
             files_scanned: 1,
+            ..Default::default()
         }
     }
 

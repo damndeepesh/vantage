@@ -230,7 +230,8 @@ fn component(key: &Key, members: &[&Finding], registry: &Registry) -> Value {
 /// Render a report as a CycloneDX 1.6 BOM with a trailing newline.
 pub fn render(report: &ScanReport, registry: &Registry) -> String {
     let mut groups: BTreeMap<Key, Vec<&Finding>> = BTreeMap::new();
-    for finding in &report.findings {
+    // Suppressed findings stay in JSON and SARIF; an inventory lists what is in use.
+    for finding in report.findings.iter().filter(|f| f.suppression.is_none()) {
         groups
             .entry(key(finding, registry))
             .or_default()
@@ -294,6 +295,7 @@ mod tests {
             findings,
             issues: vec![],
             files_scanned: 2,
+            ..Default::default()
         };
         serde_json::from_str(&render(&r, Registry::embedded())).unwrap()
     }
@@ -451,6 +453,7 @@ mod tests {
                 message: "too large".into(),
             }],
             files_scanned: 0,
+            ..Default::default()
         };
         let d: Value = serde_json::from_str(&render(&r, Registry::embedded())).unwrap();
         let props = d["metadata"]["properties"].as_array().unwrap();
