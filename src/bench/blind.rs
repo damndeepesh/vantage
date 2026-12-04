@@ -130,37 +130,57 @@ pub struct Disagreement {
 
 /// Pair up labelled uses and findings of one file; return what is left on each side.
 pub fn compare(file: &str, findings: &[(u32, String)], uses: &[Use]) -> (u32, Vec<Disagreement>) {
-    let mut free: Vec<bool> = vec![true; findings.len()];
-    let mut agreed = 0;
-    let mut out = Vec::new();
     // A use is a (line, algorithm) pair: a call and a string literal on one line are one use.
     let mut ordered: Vec<&Use> = uses.iter().collect();
     ordered.sort_by(|a, b| (a.line, &a.algorithm).cmp(&(b.line, &b.algorithm)));
     ordered.dedup_by(|a, b| a.line == b.line && a.algorithm == b.algorithm);
-    for u in ordered {
-        let best = findings
-            .iter()
-            .enumerate()
-            .filter(|(i, (line, algo))| {
-                free[*i] && algo == &u.algorithm && line.abs_diff(u.line) <= LINE_TOLERANCE
-            })
-            .min_by_key(|(_, (line, _))| line.abs_diff(u.line))
-            .map(|(i, _)| i);
-        match best {
-            Some(i) => {
-                free[i] = false;
-                agreed += 1;
+
+    // Maximum matching, so a nearby use cannot steal another use's finding.
+    let compatible =
+        |u: &Use, f: &(u32, String)| f.1 == u.algorithm && f.0.abs_diff(u.line) <= LINE_TOLERANCE;
+    let mut owner: Vec<Option<usize>> = vec![None; findings.len()];
+    fn augment(
+        u: usize,
+        ordered: &[&Use],
+        findings: &[(u32, String)],
+        compatible: &dyn Fn(&Use, &(u32, String)) -> bool,
+        owner: &mut Vec<Option<usize>>,
+        seen: &mut Vec<bool>,
+    ) -> bool {
+        for (i, f) in findings.iter().enumerate() {
+            if seen[i] || !compatible(ordered[u], f) {
+                continue;
             }
-            None => out.push(Disagreement {
+            seen[i] = true;
+            if owner[i].is_none_or(|o| augment(o, ordered, findings, compatible, owner, seen)) {
+                owner[i] = Some(u);
+                return true;
+            }
+        }
+        false
+    }
+    let mut matched = vec![false; ordered.len()];
+    for u in 0..ordered.len() {
+        let mut seen = vec![false; findings.len()];
+        augment(u, &ordered, findings, &compatible, &mut owner, &mut seen);
+    }
+    for o in owner.iter().flatten() {
+        matched[*o] = true;
+    }
+    let agreed = matched.iter().filter(|m| **m).count() as u32;
+    let mut out = Vec::new();
+    for (u, m) in ordered.iter().zip(&matched) {
+        if !m {
+            out.push(Disagreement {
                 file: file.to_string(),
                 line: u.line,
                 algorithm: u.algorithm.clone(),
                 side: Side::LabellerOnly,
-            }),
+            });
         }
     }
     for (i, (line, algo)) in findings.iter().enumerate() {
-        if free[i] {
+        if owner[i].is_none() {
             out.push(Disagreement {
                 file: file.to_string(),
                 line: *line,
@@ -324,6 +344,18 @@ mod tests {
     fn the_same_line_and_algorithm_listed_twice_is_one_use() {
         let (agreed, left) = compare("a.go", &[f(5, "rsa")], &[u(5, "rsa"), u(5, "rsa")]);
         assert_eq!((agreed, left.len()), (1, 0));
+    }
+
+    #[test]
+    fn a_nearby_use_cannot_steal_another_uses_finding() {
+        // Uses at 200 and 201 compete for findings at 201 and 203; only a maximum matching pairs both.
+        let (agreed, left) = compare(
+            "a.go",
+            &[f(201, "rsa"), f(203, "rsa")],
+            &[u(200, "rsa"), u(203, "rsa"), u(201, "rsa")],
+        );
+        assert_eq!(agreed, 2);
+        assert_eq!(left.len(), 1);
     }
 
     #[test]
