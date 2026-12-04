@@ -83,6 +83,9 @@ After the TLS cipher-suite rules (same files, so no longer unseen): 152 agreed u
 positives, 277 known-gap uses, **overall recall 35.4%**. The 48 cipher-suite rulings became stale
 and were removed. This is a tuned number; only fresh repos give an untuned one.
 
+After the `elliptic.P*` curve-value rule (also tuned on these files): 164 agreed uses, 0 false
+positives, 266 known-gap uses, **overall recall 38.1%**.
+
 Read the first-run table this way: what the detector reports is accurate, and what it covers it finds, but it
 covers about a quarter of what a reader would call crypto use. The gaps are TLS cipher suites
 (63), algorithm-name strings (28), library constants and curve constants such as JOSE algorithm

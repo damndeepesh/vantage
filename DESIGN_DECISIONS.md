@@ -94,3 +94,13 @@ steal a finding. Consequence: gap rules (TLS cipher suites, curve constants, JOS
 and then re-measured on fresh repos, because these files stop being a holdout.
 
 Update 2026-12-04: after the `crypto/tls` cipher-suite rules, overall recall on the same sample is 35.4% (152 agreed, 277 known gaps). Remaining gaps: curve and JOSE constants, algorithm-name strings, type assertions, aliased wrappers.
+
+## D-014 Curve values are reported as ECDSA, only when not a call argument
+
+`elliptic.P256()` names a curve, not an algorithm: ECDSA and ECDH both use it. It is reported as
+`ecdsa` (usage `other`, curve known) because both share one quantum exposure and one replacement
+path, and the labellers split between the two for the same reason. A curve passed straight into a
+call is skipped, since the callee's rule already reads it; reporting it too would double count.
+Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
+(`*rsa.PrivateKey` in a type switch) stay uncovered on purpose: a type is not a use.
+

@@ -838,14 +838,6 @@
     },
     {
       "file": "asymmetric.go",
-      "line": 575,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "asymmetric.go",
       "line": 578,
       "algorithm": "ecdsa",
       "side": "labeller_only",
@@ -854,23 +846,7 @@
     },
     {
       "file": "asymmetric.go",
-      "line": 581,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "asymmetric.go",
       "line": 584,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "asymmetric.go",
-      "line": 587,
       "algorithm": "ecdsa",
       "side": "labeller_only",
       "ruling": "known_gap",

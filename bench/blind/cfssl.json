@@ -201,30 +201,6 @@
     },
     {
       "file": "ubiquity/ubiquity_crypto.go",
-      "line": 71,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "labeller_wrong",
-      "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
-    },
-    {
-      "file": "ubiquity/ubiquity_crypto.go",
-      "line": 73,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "ubiquity/ubiquity_crypto.go",
-      "line": 75,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "ubiquity/ubiquity_crypto.go",
       "line": 54,
       "algorithm": "ecdsa",
       "side": "detector_only",
