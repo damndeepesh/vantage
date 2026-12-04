@@ -3,7 +3,7 @@
 Open-source CLI that inventories quantum-vulnerable cryptography in source code and live TLS/SSH endpoints, for security and PKI teams.
 
 ## Stack
-- Rust 2024 (MSRV 1.85) · no DB · cargo test · rustfmt + clippy (`-D warnings`)
+- Rust 2024 (MSRV 1.88) · no DB · cargo test · rustfmt + clippy (`-D warnings`)
 - crate `vantage-crypto`, binary `vantage`, Apache-2.0, open-core
 
 ## Commands

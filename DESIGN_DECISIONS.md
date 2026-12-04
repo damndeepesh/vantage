@@ -178,3 +178,17 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   for rate-limited mail servers); the SMTP STARTTLS keyword and reply codes are matched strictly;
   `[::1]443` is rejected instead of silently dropping the port. RSASSA-PSS hashes are a documented gap.
 
+## D-018 GitHub Action and release pipeline (2026-12-04)
+
+- Composite action (`action.yml`) over a Docker or JS action: no runtime to maintain, the logic is two
+  shellchecked scripts (`scripts/action-install.sh`, `action-run.sh`) that take inputs from the
+  environment, never interpolated into a shell.
+- `version` must be an exact tag and the tarball's SHA-256 is verified: a CI gate that changes under
+  people's feet, or runs an unverified binary, is worse than none.
+- Every third-party action in our workflows is pinned to a commit SHA. Releases build four targets
+  on tags, publish checksums, and attach build provenance (`attest-build-provenance`).
+- CI gained `cargo deny` + `cargo audit`. First run found RUSTSEC-2026-0009 in `time` (via the
+  certificate parser, not reachable for us, but free to fix): lockfile bumped, MSRV raised 1.85 -> 1.88
+  because the patched `time` needs it.
+- Not verified: a real release, provenance verification, and SARIF upload on GitHub (needs a remote).
+

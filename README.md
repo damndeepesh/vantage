@@ -45,6 +45,23 @@ A suppression without a reason makes the scan incomplete (exit 3). An expired or
 reported on stderr and in the JSON `notes`. Suppressed findings stay in JSON and SARIF, marked;
 the CBOM leaves them out.
 
+## GitHub Action
+
+```yaml
+permissions: {contents: read, security-events: write}
+steps:
+  - uses: actions/checkout@v7
+  - uses: damndeepesh/vantage@v0.1.0   # pin a full commit SHA in production
+    with:
+      version: v0.1.0                  # exact release tag, never "latest"
+      baseline: vantage-baseline.json
+      fail-on: vulnerable
+```
+
+It downloads that release, verifies its SHA-256, scans, uploads SARIF to code scanning and fails
+the job (exit 4) on new findings. Status: the scripts are tested locally and by a self-test
+workflow; no release has been published yet and the SARIF upload has not run against GitHub.
+
 ## Probing live endpoints
 
 ```sh
