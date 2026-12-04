@@ -5,6 +5,7 @@ task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP ST
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - policy: is_weak parameter-aware, --fail-on weak, tests/weak.rs (D-020); CNSA 2.0 still excluded
   - MCP server `vantage mcp` (src/mcp.rs, tests/mcp.rs 8 e2e + unit), integrations/agent-skill/SKILL.md, D-019; root-confined scans, probe only with allow-list
   - GitHub Action (action.yml, scripts/action-{install,run}.sh), release.yml, action-selftest, cargo deny/audit in CI, actions pinned to SHAs, time bumped + MSRV 1.88 (D-018); unverified on GitHub
   - code-review (high) of probe-certs: fixed deadline starts after connect, multi-address connect, write deadlines, partial results kept on mid-run failure (failed_exchanges note), strict SMTP keyword/codes, [::1]443 rejected; PSS hash gap documented; 238 tests green

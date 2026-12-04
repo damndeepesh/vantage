@@ -23,7 +23,8 @@ vantage scan . --baseline vantage-baseline.json --fail-on vulnerable   # on ever
 
 Only findings that are new since the baseline are reported. Identity ignores file and line, so
 moving or reformatting code does not make old findings new. Exit codes: 0 ok, 1 error,
-3 incomplete scan, 4 new findings matched `--fail-on` (`vulnerable` or `any`).
+3 incomplete scan, 4 new findings matched `--fail-on` (`vulnerable`, `weak` or `any`).
+`weak` is broken or disallowed today regardless of quantum computers: MD5, SHA-1, DES, RC4, RSA, DH or DSA with a known key below 2048 bits, EC curves below 224 bits. An unknown size is never counted as weak.
 
 Suppress a finding with a reason, and optionally an expiry:
 

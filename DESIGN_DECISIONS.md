@@ -205,3 +205,13 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Exit codes 0, 3 and 4 return a report with `exit_code`; any other is a tool error.
 - Not done: MCP resources/prompts, HTTP transport, auth (stdio only, runs as the user).
 
+## D-020 Weakness is parameter-aware; `--fail-on weak` (2026-12-04)
+
+- "Policy pack v1" is kept to what a gate needs and what is defensible: the registry already carries
+  NIST IR 8547 dates; `policy::is_weak` adds known-parameter floors from SP 800-131A Rev. 2 (RSA, DH,
+  DSA modulus < 2048) and SP 800-186 (curves < 224 bits). Unknown parameters are never weak.
+- It drives SARIF level `error`, the JSON `classically_weak` flag, the CBOM property and the new
+  `--fail-on weak`, so one definition is used everywhere.
+- Not done: user-defined policy files, CNSA 2.0 dates (source unreadable by automated fetch, so
+  excluded rather than guessed). Add them when a buyer asks for a named profile.
+

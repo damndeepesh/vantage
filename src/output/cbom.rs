@@ -186,7 +186,7 @@ fn component(key: &Key, members: &[&Finding], registry: &Registry) -> Value {
     let class = policy::classify(registry, &first.algorithm);
     let mut properties = vec![
         json!({ "name": "vantage:quantum-exposure", "value": serde_json::to_value(key.exposure).expect("serializes") }),
-        json!({ "name": "vantage:classically-weak", "value": class.classically_weak.to_string() }),
+        json!({ "name": "vantage:classically-weak", "value": members.iter().any(|f| policy::is_weak(registry, f)).to_string() }),
     ];
     if let Some(m) = key.mode.as_deref().filter(|m| mode(m) == "other") {
         // The schema enum cannot hold it; keep the real mode so components stay distinguishable.

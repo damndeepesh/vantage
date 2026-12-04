@@ -51,7 +51,7 @@ pub fn render(report: &ScanReport, registry: &Registry) -> String {
                 finding,
                 fingerprint: finding.fingerprint(),
                 nist_quantum_level: policy::nist_quantum_level(registry, finding),
-                classically_weak: class.classically_weak,
+                classically_weak: crate::policy::is_weak(registry, finding),
                 transition: class.transition,
             }
         })

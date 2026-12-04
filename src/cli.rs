@@ -10,6 +10,7 @@ use crate::detector;
 use crate::detectors;
 use crate::finding::QuantumExposure;
 use crate::output::{cbom, json, sarif};
+use crate::policy;
 use crate::probe;
 use crate::registry::Registry;
 use crate::suppress;
@@ -91,6 +92,8 @@ pub struct Reporting {
 pub enum FailOn {
     /// Quantum-vulnerable ones.
     Vulnerable,
+    /// Broken or disallowed today, quantum aside: MD5, SHA-1, DES, RC4, RSA/DH below 2048 bits.
+    Weak,
     /// Any new finding.
     Any,
 }
@@ -243,6 +246,7 @@ fn finish(
                 && match rule {
                     FailOn::Any => true,
                     FailOn::Vulnerable => f.exposure == QuantumExposure::Vulnerable,
+                    FailOn::Weak => policy::is_weak(registry, f),
                 }
         })
     });

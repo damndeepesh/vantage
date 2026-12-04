@@ -79,7 +79,7 @@ pub fn render(report: &ScanReport, registry: &Registry) -> String {
         });
         let mut result = json!({
             "ruleId": finding.rule_id,
-            "level": level(finding, class.classically_weak),
+            "level": level(finding, crate::policy::is_weak(registry, finding)),
             "message": { "text": message(finding) },
             "locations": [{
                 "physicalLocation": {

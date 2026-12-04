@@ -86,6 +86,36 @@ pub fn nist_quantum_level(registry: &Registry, finding: &Finding) -> Option<u8> 
         .and_then(|f| f.nist_quantum_level)
 }
 
+/// Smallest public-key size NIST still allows for RSA, DH and DSA (SP 800-131A Rev. 2).
+const MIN_FINITE_FIELD_BITS: u32 = 2048;
+/// Elliptic curves below 224 bits are not approved (SP 800-186); these names are the ones seen.
+const WEAK_CURVES: [&str; 6] = [
+    "P-192",
+    "P-160",
+    "secp160r1",
+    "secp192r1",
+    "secp192k1",
+    "prime192v1",
+];
+
+/// Broken or disallowed *today*, independent of quantum computers: the family is weak
+/// (MD5, SHA-1, DES, RC4 ...), or a known parameter is below NIST's floor. An unknown
+/// parameter never counts: that would be a guess.
+pub fn is_weak(registry: &Registry, finding: &Finding) -> bool {
+    if classify(registry, &finding.algorithm).classically_weak {
+        return true;
+    }
+    let small_modulus =
+        matches!(&finding.params.key_bits, Param::Known(bits) if *bits < MIN_FINITE_FIELD_BITS);
+    match finding.algorithm {
+        Algorithm::Rsa | Algorithm::Dh | Algorithm::Dsa => small_modulus,
+        Algorithm::Ecdsa | Algorithm::Ecdh => {
+            matches!(&finding.params.curve, Param::Known(c) if WEAK_CURVES.iter().any(|w| w.eq_ignore_ascii_case(c)))
+        }
+        _ => false,
+    }
+}
+
 /// Set the finding's exposure from the registry.
 pub fn apply(registry: &Registry, finding: &mut Finding) {
     finding.exposure = classify(registry, &finding.algorithm).exposure;
@@ -128,6 +158,22 @@ mod tests {
         }
         let rsa = classify(reg(), &Algorithm::Rsa);
         assert_eq!(rsa.transition.unwrap().disallowed_after, 2035);
+    }
+
+    #[test]
+    fn weakness_follows_known_parameters_and_never_guesses() {
+        let mut rsa = finding(Algorithm::Rsa);
+        assert!(!is_weak(reg(), &rsa), "unknown size is not weak");
+        rsa.params.key_bits = Param::Known(1024);
+        assert!(is_weak(reg(), &rsa));
+        rsa.params.key_bits = Param::Known(2048);
+        assert!(!is_weak(reg(), &rsa));
+        let mut ec = finding(Algorithm::Ecdsa);
+        ec.params.curve = Param::Known("P-192".into());
+        assert!(is_weak(reg(), &ec));
+        ec.params.curve = Param::Known("P-256".into());
+        assert!(!is_weak(reg(), &ec));
+        assert!(is_weak(reg(), &finding(Algorithm::Md5)));
     }
 
     #[test]

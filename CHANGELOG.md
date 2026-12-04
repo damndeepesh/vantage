@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `--fail-on weak` and parameter-aware weakness (RSA/DH/DSA < 2048 bits, curves < 224 bits)
 - `vantage mcp`: MCP server (scan, and probe when an allow-list is given) and an agent skill
 - GitHub Action (`action.yml`), release workflow with checksums and provenance, `cargo deny`/`audit` in CI, pinned workflow actions
 - `probe`: server certificate chains (key algorithm and size or curve, signature algorithm, SHA-1/MD5 flagged), STARTTLS for `smtp://` and `imap://`, `--allow-file`
