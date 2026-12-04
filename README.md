@@ -67,9 +67,22 @@ automatically; set your organisation's floors here instead.
 
 - **Go**: measured. 0 false positives and 82.1% in-scope recall on five repositories it had never seen
   (bench/README.md), with the remaining gaps listed in `docs/COVERAGE.md`.
-- **Python** (experimental): `cryptography`, PyCryptodome, `hashlib`, `paramiko` and PyJWT. Not yet
-  measured against a labelled corpus; a hand check of the findings in paramiko and PyJWT found no false
-  positives, which is a sample, not a number. Suppress with `# vantage:ignore <rule> reason="..."`.
+- **Python** (experimental): `cryptography`, PyCryptodome, `hashlib`, `paramiko` and PyJWT. Measured on 4
+  repositories (36 files hand-labelled blind, bench/python/): 0 false positives but only 17.5% in-scope
+  recall (44 found, 208 missed) and 11.3% overall. Treat it as a partial inventory, not a complete one.
+  Suppress with `# vantage:ignore <rule> reason="..."`.
+
+## Known limits
+
+- Python recall is low (above). Go recall is 53.3% overall on repositories it was tuned on and 45.1% on
+  repositories it had never seen; the gaps are listed in `docs/COVERAGE.md`.
+- Third-party crypto libraries are covered only where a rule exists (age, nkeys, nacl/box, go-jose,
+  golang-jwt, x/crypto/ssh). Algorithm names in strings are matched only when a whole literal is an
+  exact SSH or JOSE name, at low confidence.
+- IKEv2/IPsec endpoints are not probed.
+- `probe` reports what a server supports. For TLS 1.2 it also says whether the server or client chooses the
+  suite; it does not show what your particular client would negotiate.
+- There is no built-in CNSA 2.0 profile; use the policy file for your own rules.
 
 ## GitHub Action
 

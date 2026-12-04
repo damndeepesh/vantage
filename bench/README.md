@@ -151,3 +151,14 @@ name are not matched. Rules were added for `filippo.io/age`, NATS `nkeys` and `n
 tuned; the only untuned figure remains the fresh-repository snapshot above. The corpus labels for the new rules
 were added mechanically after checking that the literal or identifier is on the line.
 
+## Python (experimental), first measurement
+
+4 repositories (paramiko, PyJWT, certbot, cryptography), 12 random crypto-importing files each, labelled
+blind by Sonnet subagents (`bench/python/blind.json`; scorer `bench/tools/score_python.py`). One file
+(`test_hpke.py`, 234 labels) was excluded because its labeller generated labels with a regex rather than
+reading it. Result: 44 TP, 0 FP, 208 misses, 136 known gaps (string and key-loading cases), 63 out of scope
+(labeller unsure). In-scope recall 17.5%, overall 11.3%. Misses are mostly DSA and ML-DSA calls in the
+cryptography test suite, paramiko key classes, and certbot constants. Not tuned against this sample yet,
+so it is a fair first number. Of 473 labels, 430 were unmatched at first; every disagreement was ruled by me
+from the labeller's note, not re-read line by line, so the rulings are not independently audited.
+

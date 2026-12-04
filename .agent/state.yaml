@@ -5,6 +5,7 @@ task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, cove
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - probe TLS1.2 cipher preference (D-025); Python measured blind: 44 TP 0 FP 208 FN, in-scope recall 17.5% (bench/python); README Known limits; crate metadata added, publish still false
   - policy file (D-023), string-literal names + age/nkeys/box rules (D-024), go_only benchmarks; 23 blind repos 315 TP 0 FP 0 FN overall 53.3% (tuned)
   - security review (Opus) of mcp/action/python: fixed Python shadow-check DoS (per-function binding cache + test), attestation verify in install script, docs-drift pinned/permissions, actionlint via go install; MCP TOCTOU documented in SECURITY.md
   - Python detector (src/detectors/python{,_rules}.rs, tests/python.rs, 10 unit); experimental, hand-checked on paramiko/pyjwt/certbot; IKEv2 deliberately not built (D-022)
