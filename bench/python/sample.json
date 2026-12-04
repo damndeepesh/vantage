@@ -1,0 +1,73 @@
+{
+  "seed": 20261211,
+  "repos": [
+    {
+      "repo": "paramiko",
+      "files": [
+        "paramiko/channel.py",
+        "paramiko/config.py",
+        "paramiko/ecdsakey.py",
+        "paramiko/kex_curve25519.py",
+        "paramiko/kex_mlkem.py",
+        "paramiko/server.py",
+        "paramiko/sftp.py",
+        "paramiko/sftp_handle.py",
+        "tests/auth.py",
+        "tests/conftest.py",
+        "tests/test_config.py",
+        "tests/test_sftp_big.py"
+      ]
+    },
+    {
+      "repo": "pyjwt",
+      "files": [
+        "jwt/algorithms.py",
+        "jwt/help.py",
+        "jwt/jwks_client.py",
+        "jwt/utils.py",
+        "tests/test_advisory.py",
+        "tests/test_api_jwk.py",
+        "tests/test_api_jws.py",
+        "tests/test_api_jwt.py",
+        "tests/test_exceptions.py",
+        "tests/test_jwks_client.py",
+        "tests/test_jwt.py",
+        "tests/utils.py"
+      ]
+    },
+    {
+      "repo": "certbot",
+      "files": [
+        "acme/src/acme/_internal/tests/client_test.py",
+        "acme/src/acme/client.py",
+        "certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py",
+        "certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py",
+        "certbot-ci/src/certbot_integration_tests/utils/misc.py",
+        "certbot/src/certbot/_internal/main.py",
+        "certbot/src/certbot/_internal/tests/main_test.py",
+        "certbot/src/certbot/_internal/tests/ocsp_test.py",
+        "certbot/src/certbot/_internal/tests/renewal_test.py",
+        "certbot/src/certbot/_internal/tests/san_test.py",
+        "certbot/src/certbot/crypto_util.py",
+        "certbot/src/certbot/tests/util.py"
+      ]
+    },
+    {
+      "repo": "cryptography",
+      "files": [
+        "src/cryptography/hazmat/primitives/asymmetric/types.py",
+        "src/cryptography/hazmat/primitives/ciphers/aead.py",
+        "src/cryptography/hazmat/primitives/kdf/concatkdf.py",
+        "src/cryptography/x509/oid.py",
+        "tests/hazmat/primitives/decrepit/test_rc2.py",
+        "tests/hazmat/primitives/fixtures_rsa.py",
+        "tests/hazmat/primitives/test_dsa.py",
+        "tests/hazmat/primitives/test_hpke.py",
+        "tests/hazmat/primitives/test_kbkdf.py",
+        "tests/hazmat/primitives/test_mldsa.py",
+        "tests/wycheproof/test_cobblestone.py",
+        "tests/wycheproof/test_hmac.py"
+      ]
+    }
+  ]
+}
