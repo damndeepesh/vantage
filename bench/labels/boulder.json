@@ -370,6 +370,36 @@
       }
     },
     {
+      "file": "cmd/ceremony/main.go",
+      "line": 131,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "cmd/ceremony/main.go",
+      "line": 132,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "cmd/ceremony/main.go",
+      "line": 133,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
       "file": "cmd/ceremony/main_test.go",
       "line": 29,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -394,6 +424,16 @@
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/ceremony/mldsa_test.go",
+      "line": 158,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
       }
     },
     {
@@ -587,6 +627,16 @@
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
+      "file": "csr/csr.go",
+      "line": 32,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
       "file": "csr/csr_test.go",
       "line": 49,
       "rule_id": "go.rsa.GenerateKey",
@@ -640,6 +690,16 @@
       "rule_id": "go.x509.SHA256WithRSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 223,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
     },
     {
       "file": "goodkey/good_key.go",
@@ -984,6 +1044,40 @@
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "issuance/issuer.go",
+      "line": 58,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "issuance/issuer.go",
+      "line": 311,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "issuance/issuer.go",
+      "line": 312,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "issuance/issuer.go",
+      "line": 312,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
       }
     },
     {
@@ -1806,6 +1900,13 @@
     },
     {
       "file": "test/integration/errors_test.go",
+      "line": 184,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "test/integration/errors_test.go",
       "line": 267,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -2016,6 +2117,26 @@
     },
     {
       "file": "test/load-generator/state.go",
+      "line": 81,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/load-generator/state.go",
+      "line": 120,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/load-generator/state.go",
       "line": 215,
       "rule_id": "go.x509.MarshalECPrivateKey",
       "verdict": "tp",
@@ -2152,6 +2273,104 @@
       }
     },
     {
+      "file": "wfe2/verify.go",
+      "line": 45,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 49,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 51,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 53,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 57,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 76,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 77,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "wfe2/verify.go",
+      "line": 78,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 129,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 160,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "wfe2/verify_test.go",
       "line": 351,
       "rule_id": "go.elliptic.P256",
@@ -2166,6 +2385,13 @@
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
+      "file": "wfe2/verify_test.go",
+      "line": 1089,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "wfe2/wfe_test.go",
       "line": 328,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -2178,6 +2404,13 @@
       "rule_id": "go.x509.ParseECPrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "wfe2/wfe_test.go",
+      "line": 1370,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "wfe2/wfe_test.go",

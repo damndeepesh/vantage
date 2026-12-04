@@ -314,94 +314,6 @@
   ],
   "adjudications": [
     {
-      "file": "command/certificate/fingerprint.go",
-      "line": 171,
-      "algorithm": "sha1",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 292,
-      "algorithm": "rsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 293,
-      "algorithm": "dsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 294,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 295,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 296,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "command/crypto/key/format.go",
-      "line": 297,
-      "algorithm": "ed25519",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "internal/crlutil/signature_algorithms.go",
-      "line": 48,
-      "algorithm": "md5",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "internal/crlutil/signature_algorithms.go",
-      "line": 49,
-      "algorithm": "sha1",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "internal/crlutil/signature_algorithms.go",
-      "line": 56,
-      "algorithm": "sha1",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "internal/crlutil/signature_algorithms.go",
-      "line": 58,
-      "algorithm": "sha1",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
       "file": "internal/sshutil/sshutil_test.go",
       "line": 17,
       "algorithm": "ecdsa",
@@ -550,24 +462,24 @@
       "line": 449,
       "algorithm": "ml-dsa",
       "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
     },
     {
       "file": "utils/cautils/acmeutils.go",
       "line": 451,
       "algorithm": "ml-dsa",
       "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
     },
     {
       "file": "utils/cautils/acmeutils.go",
       "line": 453,
       "algorithm": "ml-dsa",
       "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "ruling": "known_gap",
+      "reason": "third-party package go.step.sm/crypto/mldsa, not the standard crypto/mldsa: documented gap (docs/COVERAGE.md)"
     }
   ]
 }

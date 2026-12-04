@@ -25,6 +25,13 @@
     },
     {
       "file": "acme/challenge.go",
+      "line": 1146,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "acme/challenge.go",
       "line": 1796,
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
@@ -1153,6 +1160,20 @@
       }
     },
     {
+      "file": "authority/provisioner/sign_ssh_options.go",
+      "line": 363,
+      "rule_id": "go.ssh.KeyAlgoRSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "authority/provisioner/sign_ssh_options.go",
+      "line": 377,
+      "rule_id": "go.ssh.InsecureKeyAlgoDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "authority/provisioner/utils_test.go",
       "line": 434,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -1850,6 +1871,41 @@
       "rule_id": "go.x509.SHA1WithRSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 189,
+      "rule_id": "go.crypto.MD5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 190,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 191,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 198,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 200,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "test/integration/scep/internal/x509/x509.go",

@@ -124,3 +124,20 @@ were labelled blind by five Sonnet subagents using the same rubric as before, th
 - After this snapshot the misses are being fixed, so these repositories stop being untuned. Quote the
   numbers above, not any later run on these repositories.
 
+### After the fixes (same day)
+
+The 15 misses and the cheapest known gaps were then fixed, so the five repositories above are no
+longer untuned and these numbers must not be quoted as generalisation:
+
+- new rules: `crypto.SHA1` / `crypto.MD5` constants, `x509.MLDSA*`, standalone `mldsa.MLDSA44/65/87()`,
+  `golang.org/x/crypto/ssh` key and certificate algorithm constants, go-jose and golang-jwt algorithm
+  constants (any major version);
+- a real bug found on the way: an unaliased import of a `/vN` path (`github.com/golang-jwt/jwt/v5`)
+  bound the name `v5` instead of `jwt`, so every such use was invisible.
+- all 18 earlier blind-labelled repositories plus the five: 274 TP, 0 FP, 0 detector misses,
+  313 known gaps; overall recall 46.7% (was 38.1% before this session's work). Still-uncovered
+  categories: other third-party libraries (age, openbao, nkeys, hpke), string-literal algorithm names,
+  method calls on values.
+- the corpus labels for the new rules were added mechanically after checking that the line contains the
+  identifier the rule matches (the import path is resolved by the detector); they are not independent labels.
+

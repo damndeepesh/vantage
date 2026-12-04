@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Rules: `crypto.SHA1`/`MD5`, ML-DSA x509 constants, x/crypto/ssh algorithm constants, go-jose and golang-jwt algorithms
+
+### Fixed
+- Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use
+
+### Added
 - `--fail-on weak` and parameter-aware weakness (RSA/DH/DSA < 2048 bits, curves < 224 bits)
 - `vantage mcp`: MCP server (scan, and probe when an allow-list is given) and an agent skill
 - GitHub Action (`action.yml`), release workflow with checksums and provenance, `cargo deny`/`audit` in CI, pinned workflow actions

@@ -123,14 +123,6 @@
   ],
   "adjudications": [
     {
-      "file": "pkg/ca/common.go",
-      "line": 105,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
       "file": "pkg/ca/ephemeralca/ephemeral_test.go",
       "line": 55,
       "algorithm": "ml-dsa",
@@ -139,28 +131,20 @@
       "reason": "a project helper function name, not a use of the algorithm itself"
     },
     {
-      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
-      "line": 67,
+      "file": "pkg/ca/common.go",
+      "line": 105,
       "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line (a case list); the labeller listed the line once and the detector reports each constant"
     },
     {
-      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
-      "line": 70,
+      "file": "pkg/ca/common.go",
+      "line": 105,
       "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "pkg/certmaker/template.go",
-      "line": 196,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line (a case list); the labeller listed the line once and the detector reports each constant"
     }
   ]
 }

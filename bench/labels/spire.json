@@ -47,6 +47,26 @@
       "verdict": "tp"
     },
     {
+      "file": "cmd/spire-server/cli/jwt/mint_test.go",
+      "line": 75,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/jwt/mint_test.go",
+      "line": 460,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "cmd/spire-server/cli/run/run_test.go",
       "line": 1944,
       "rule_id": "go.tls.X25519",
@@ -87,6 +107,26 @@
       "line": 2019,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 74,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cmd/spire-server/cli/wit/mint_test.go",
+      "line": 528,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "cmd/spire-server/cli/x509/mint.go",
@@ -287,6 +327,36 @@
     },
     {
       "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 332,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 334,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 336,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
       "line": 346,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -319,6 +389,36 @@
       "verdict": "tp",
       "params": {
         "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 121,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 122,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 123,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
       }
     },
     {
@@ -370,6 +470,36 @@
       "rule_id": "go.elliptic.P384",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 59,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 61,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
@@ -435,10 +565,54 @@
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 151,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 152,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 153,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
       "file": "pkg/agent/plugin/nodeattestor/awsiid/iid_test.go",
       "line": 174,
       "rule_id": "go.rsa.SignPKCS1v15",
       "verdict": "tp"
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/gcpiit/iit_test.go",
+      "line": 180,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/agent/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 160,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "pkg/agent/plugin/svidstore/gcpsecretmanager/gcloud.go",
@@ -480,6 +654,150 @@
       }
     },
     {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 77,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 78,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/agent/workloadkey/workloadkey_test.go",
+      "line": 79,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 47,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 52,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 54,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 62,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys.go",
+      "line": 64,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 25,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 29,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 33,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 39,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 40,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/common/cryptoutil/keys_test.go",
+      "line": 41,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
       "file": "pkg/common/cryptoutil/keys_test.go",
       "line": 58,
       "rule_id": "go.rsa.GenerateKey",
@@ -503,6 +821,118 @@
       "rule_id": "go.x509.MarshalECPrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 6,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 7,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 8,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 9,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 10,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 11,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 12,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 13,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/signature.go",
+      "line": 14,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 110,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 128,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 148,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/common/jwtsvid/validate_test.go",
+      "line": 161,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "pkg/common/pemutil/block.go",
@@ -531,6 +961,13 @@
       "rule_id": "go.x509.MarshalECPrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "pkg/common/plugin/k8s/utils_test.go",
+      "line": 19,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "pkg/common/plugin/sshpop/handshake_test.go",
@@ -1335,6 +1772,26 @@
       }
     },
     {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 677,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/ca/ca_test.go",
+      "line": 696,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
       "file": "pkg/server/common/vault/testdata/generate.go",
       "line": 56,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -1348,6 +1805,16 @@
       "line": 1361,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/credvalidator/validator_test.go",
+      "line": 507,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
       "params": {
         "curve": "P-256"
       }
@@ -1369,6 +1836,78 @@
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 73,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 74,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 76,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 77,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 78,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 79,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 80,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 81,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
@@ -1618,6 +2157,36 @@
     },
     {
       "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 332,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 334,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 336,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
       "line": 346,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -1650,6 +2219,36 @@
       "verdict": "tp",
       "params": {
         "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 121,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 122,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase_test.go",
+      "line": 123,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
       }
     },
     {
@@ -1883,6 +2482,36 @@
     },
     {
       "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 59,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 60,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 61,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
       "line": 126,
       "rule_id": "go.x509.SHA256WithRSA",
       "verdict": "tp",
@@ -1945,6 +2574,36 @@
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 151,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 152,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 153,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
       "file": "pkg/server/plugin/nodeattestor/awsiid/iid.go",
       "line": 547,
       "rule_id": "go.rsa.VerifyPKCS1v15",
@@ -1961,6 +2620,208 @@
       "line": 1252,
       "rule_id": "go.rsa.SignPKCS1v15",
       "verdict": "tp"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 33,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 34,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 35,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 36,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 38,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 39,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 40,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azureimds/utils.go",
+      "line": 41,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 57,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 58,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 59,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 60,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 61,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 62,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 63,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 64,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi.go",
+      "line": 65,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi_test.go",
+      "line": 154,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/azuremsi/msi_test.go",
+      "line": 656,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/gcpiit/iit.go",
+      "line": 38,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/gcpiit/iit_test.go",
+      "line": 454,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 69,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 76,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "pkg/server/plugin/nodeattestor/k8spsat/psat_test.go",
+      "line": 83,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "pkg/server/plugin/nodeattestor/sshpop/sshpop_test.go",
@@ -2204,6 +3065,16 @@
       "line": 94,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "test/testca/ca.go",
+      "line": 98,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
       "params": {
         "curve": "P-256"
       }

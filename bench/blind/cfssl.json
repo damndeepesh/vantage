@@ -160,30 +160,6 @@
   ],
   "adjudications": [
     {
-      "file": "selfsign/mldsa_test.go",
-      "line": 24,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "call, function value, alias or type reference outside the rule table"
-    },
-    {
-      "file": "selfsign/mldsa_test.go",
-      "line": 25,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "call, function value, alias or type reference outside the rule table"
-    },
-    {
-      "file": "selfsign/mldsa_test.go",
-      "line": 26,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "call, function value, alias or type reference outside the rule table"
-    },
-    {
       "file": "ubiquity/ubiquity_crypto.go",
       "line": 52,
       "algorithm": "sha1",

@@ -9,11 +9,11 @@ constants, so read them as "API surface we do not look at", not as missed findin
 |---:|---|---|
 | 7,594 | `crypto/x509` | Certificate and CSR creation and parsing: signature algorithm and key type of every certificate (`x509.SHA256WithRSA`, `CreateCertificate`, `ParsePKCS1PrivateKey`). The largest single gap. |
 | 2,425 | `crypto/tls` | Cipher-suite constants (`TLS_ECDHE_RSA_WITH_...`), versions, `Config` choices. Only key-exchange groups are covered. |
-| 1,186 | `golang.org/x/crypto/ssh` | SSH host and user key types, signers. |
+| 1,186 | `golang.org/x/crypto/ssh` | Key and certificate algorithm constants are now covered; signers, key exchange and cipher lists are not. |
 | 589 | `crypto/elliptic` | Curve references outside the covered calls (`elliptic.P256()` passed through variables or config). |
 | 355 | `crypto/sha256` and friends | Hash choices; not quantum-vulnerable, but part of an inventory. |
 | 65 | `crypto/cipher`, `crypto/aes`, `crypto/hmac` | Symmetric and MAC primitives. |
-| n/a | third-party libraries | JOSE/JWT, `certmagic`, TPM and cloud KMS SDKs. |
+| n/a | third-party libraries | go-jose and golang-jwt algorithm constants are covered; `certmagic`, TPM and cloud KMS SDKs, age, nkeys, hpke are not. |
 | n/a | method calls | `key.Sign(...)`, `priv.Decrypt(...)` on values: needs type information, which single-file tree-sitter analysis does not have. |
 
 The headline number is the first row: **the detector sees key generation and signing calls, not
@@ -27,6 +27,10 @@ work, ahead of a second language.
   added, reading the parameter set from `mldsa.MLDSA44()/65()/87()`.
 - `ecdsa.ParseUncompressedPublicKey` and `elliptic.GenerateKey` were missing.
 - A locally shadowed import (`rsa := ring{}; rsa.GenerateKey()`) produced a false positive.
+
+- Rules added after the fresh-repository run: `crypto.SHA1`/`crypto.MD5`, `x509.MLDSA*`, standalone
+  `mldsa.MLDSA*()`, x/crypto/ssh algorithm constants, go-jose/golang-jwt constants.
+- An unaliased import of a `/vN` path bound `v5` instead of the package name; fixed.
 
 ## Known limitations
 

@@ -475,27 +475,11 @@
     },
     {
       "file": "connector/oidc/oidc_test.go",
-      "line": 1319,
-      "algorithm": "rsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
-    },
-    {
-      "file": "connector/oidc/oidc_test.go",
       "line": 1613,
       "algorithm": "rsa",
       "side": "labeller_only",
       "ruling": "labeller_wrong",
       "reason": "not an additional use: the same use is already reported within two lines (labeller also lists the surrounding constant or alias)"
-    },
-    {
-      "file": "storage/conformance/conformance.go",
-      "line": 101,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "library constants and curve/parameter constants outside the rule table (JOSE, OpenPGP, tls.Curve*, elliptic.P*)"
     }
   ]
 }

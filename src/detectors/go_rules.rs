@@ -81,6 +81,12 @@ const MLKEM: &str = "crypto/mlkem";
 const MLDSA: &str = "crypto/mldsa";
 const ELLIPTIC: &str = "crypto/elliptic";
 const X509: &str = "crypto/x509";
+const CRYPTO: &str = "crypto";
+/// Canonical name for go-jose in every major version and import path.
+const JOSE: &str = "go-jose";
+/// Canonical name for golang-jwt in every major version and import path.
+const JWT: &str = "golang-jwt";
+const SSH: &str = "golang.org/x/crypto/ssh";
 const TLS: &str = "crypto/tls";
 const X_CURVE25519: &str = "golang.org/x/crypto/curve25519";
 
@@ -293,6 +299,403 @@ static RULES: &[Rule] = &[
         Plain(Algorithm::Ecdh),
         U::KeyGeneration,
         P::CurveArg(0),
+    ),
+    // golang.org/x/crypto/ssh key and certificate algorithm constants
+    rule(
+        SSH,
+        "KeyAlgoRSA",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "KeyAlgoRSASHA256",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "KeyAlgoRSASHA512",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "SigAlgoRSA",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "SigAlgoRSASHA2256",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "SigAlgoRSASHA2512",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "KeyAlgoDSA",
+        Plain(Algorithm::Dsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "InsecureKeyAlgoDSA",
+        Plain(Algorithm::Dsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "KeyAlgoECDSA256",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        SSH,
+        "KeyAlgoSKECDSA256",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        SSH,
+        "KeyAlgoECDSA384",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-384"),
+    ),
+    rule(
+        SSH,
+        "KeyAlgoECDSA521",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-521"),
+    ),
+    rule(
+        SSH,
+        "KeyAlgoED25519",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "KeyAlgoSKED25519",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoRSAv01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoRSASHA256v01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoRSASHA512v01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertSigAlgoRSAv01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertSigAlgoRSASHA2256v01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertSigAlgoRSASHA2512v01",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoDSAv01",
+        Plain(Algorithm::Dsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoECDSA256v01",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        SSH,
+        "CertAlgoSKECDSA256v01",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        SSH,
+        "CertAlgoECDSA384v01",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-384"),
+    ),
+    rule(
+        SSH,
+        "CertAlgoECDSA521v01",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-521"),
+    ),
+    rule(
+        SSH,
+        "CertAlgoED25519v01",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        SSH,
+        "CertAlgoSKED25519v01",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    // JOSE and JWT signing and key-management algorithms (HMAC is out of scope)
+    rule(JOSE, "RS256", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(JOSE, "RS384", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(JOSE, "RS512", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(JOSE, "PS256", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(JOSE, "PS384", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(JOSE, "PS512", Plain(Algorithm::Rsa), U::Signature, P::None),
+    rule(
+        JOSE,
+        "ES256",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        JOSE,
+        "ES384",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-384"),
+    ),
+    rule(
+        JOSE,
+        "ES512",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-521"),
+    ),
+    rule(
+        JOSE,
+        "EdDSA",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "RSA1_5",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "RSA_OAEP",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "RSA_OAEP_256",
+        Plain(Algorithm::Rsa),
+        U::Encryption,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "ECDH_ES",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "ECDH_ES_A128KW",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "ECDH_ES_A192KW",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        JOSE,
+        "ECDH_ES_A256KW",
+        Plain(Algorithm::Ecdh),
+        U::KeyExchange,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodRS256",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodRS384",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodRS512",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodPS256",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodPS384",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodPS512",
+        Plain(Algorithm::Rsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        JWT,
+        "SigningMethodES256",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-256"),
+    ),
+    rule(
+        JWT,
+        "SigningMethodES384",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-384"),
+    ),
+    rule(
+        JWT,
+        "SigningMethodES512",
+        Plain(Algorithm::Ecdsa),
+        U::Signature,
+        P::Curve("P-521"),
+    ),
+    rule(
+        JWT,
+        "SigningMethodEdDSA",
+        Plain(Algorithm::Ed25519),
+        U::Signature,
+        P::None,
+    ),
+    // crypto.Hash constants that select a broken hash (SHA-2 and SHA-3 are out of scope)
+    rule(CRYPTO, "MD5", Plain(Algorithm::Md5), U::Hash, P::None),
+    rule(CRYPTO, "SHA1", Plain(Algorithm::Sha1), U::Hash, P::None),
+    // ML-DSA parameter sets and signature-algorithm constants
+    rule(
+        MLDSA,
+        "MLDSA44",
+        Plain(Algorithm::MlDsa),
+        U::Other,
+        P::Set("ML-DSA-44"),
+    ),
+    rule(
+        MLDSA,
+        "MLDSA65",
+        Plain(Algorithm::MlDsa),
+        U::Other,
+        P::Set("ML-DSA-65"),
+    ),
+    rule(
+        MLDSA,
+        "MLDSA87",
+        Plain(Algorithm::MlDsa),
+        U::Other,
+        P::Set("ML-DSA-87"),
+    ),
+    rule(
+        X509,
+        "MLDSA",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::None,
+    ),
+    rule(
+        X509,
+        "MLDSA44",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::Set("ML-DSA-44"),
+    ),
+    rule(
+        X509,
+        "MLDSA65",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::Set("ML-DSA-65"),
+    ),
+    rule(
+        X509,
+        "MLDSA87",
+        Plain(Algorithm::MlDsa),
+        U::Signature,
+        P::Set("ML-DSA-87"),
     ),
     // crypto/x509: the algorithm named by certificate and key helpers
     rule(
@@ -647,9 +1050,42 @@ static RULES: &[Rule] = &[
 
 /// Look up the rule for `package.function`.
 pub fn find(package: &str, function: &str) -> Option<&'static Rule> {
+    let package = canonical_package(package);
     RULES
         .iter()
         .find(|r| r.package == package && r.function == function)
+}
+
+/// Libraries that ship under several import paths (one per major version, plus a forked
+/// gopkg.in path) are matched under one name.
+fn canonical_package(path: &str) -> &str {
+    let major = |rest: &str| {
+        rest.is_empty()
+            || rest
+                .strip_prefix("/v")
+                .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+    };
+    if let Some(rest) = path.strip_prefix("github.com/go-jose/go-jose")
+        && major(rest)
+    {
+        return JOSE;
+    }
+    if let Some(rest) = path.strip_prefix("github.com/square/go-jose")
+        && major(rest)
+    {
+        return JOSE;
+    }
+    if path.starts_with("gopkg.in/square/go-jose.v")
+        || path.starts_with("gopkg.in/go-jose/go-jose.v")
+    {
+        return JOSE;
+    }
+    if let Some(rest) = path.strip_prefix("github.com/golang-jwt/jwt")
+        && major(rest)
+    {
+        return JWT;
+    }
+    path
 }
 
 /// The public-key and weak-cipher algorithms named by a `crypto/tls` cipher-suite

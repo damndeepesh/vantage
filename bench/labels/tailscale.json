@@ -185,6 +185,27 @@
     },
     {
       "file": "cmd/tsidp/tsidp.go",
+      "line": 1027,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1084,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
+      "line": 1151,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp.go",
       "line": 1390,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -208,12 +229,26 @@
     },
     {
       "file": "cmd/tsidp/tsidp_test.go",
+      "line": 101,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cmd/tsidp/tsidp_test.go",
       "line": 124,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "cmd/tsidp/tsidp_test.go",
+      "line": 682,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "cmd/tta/wgserver_linux.go",
@@ -544,6 +579,30 @@
       "verdict": "tp"
     },
     {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 720,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 721,
+      "rule_id": "go.ssh.KeyAlgoECDSA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "ssh/tailssh/tailssh_integration_lifetime_test.go",
+      "line": 722,
+      "rule_id": "go.ssh.KeyAlgoED25519",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "ssh/tailssh/tailssh_integration_test.go",
       "line": 1046,
       "rule_id": "go.rsa.GenerateKey",
@@ -634,6 +693,55 @@
       "verdict": "tp"
     },
     {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 46,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 79,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/cipher_test.go",
+      "line": 206,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 97,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/common.go",
+      "line": 100,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 180,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 180,
+      "rule_id": "go.ssh.KeyAlgoRSASHA512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "tempfork/sshtest/ssh/example_test.go",
       "line": 369,
       "rule_id": "go.rsa.GenerateKey",
@@ -650,6 +758,13 @@
       "params": {
         "key_bits": "3072"
       }
+    },
+    {
+      "file": "tempfork/sshtest/ssh/example_test.go",
+      "line": 385,
+      "rule_id": "go.ssh.KeyAlgoRSASHA256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/kex.go",
@@ -671,6 +786,20 @@
     },
     {
       "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 412,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 427,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
       "line": 445,
       "rule_id": "go.elliptic.P521",
       "verdict": "tp",
@@ -689,6 +818,13 @@
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 450,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "tempfork/sshtest/ssh/kex.go",

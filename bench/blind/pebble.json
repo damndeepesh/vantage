@@ -253,14 +253,6 @@
     {
       "file": "wfe/jose.go",
       "line": 19,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "wfe/jose.go",
-      "line": 19,
       "algorithm": "ml-dsa",
       "side": "labeller_only",
       "ruling": "known_gap",
@@ -269,66 +261,18 @@
     {
       "file": "wfe/jose.go",
       "line": 19,
-      "algorithm": "rsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "wfe/jose.go",
-      "line": 25,
-      "algorithm": "rsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "wfe/jose.go",
-      "line": 29,
       "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line; the labeller listed the line once and the detector reports each constant"
     },
     {
       "file": "wfe/jose.go",
-      "line": 31,
+      "line": 19,
       "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "wfe/jose.go",
-      "line": 33,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
-    },
-    {
-      "file": "wfe/wfe_mldsa.go",
-      "line": 13,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "wfe/wfe_mldsa.go",
-      "line": 14,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
-    },
-    {
-      "file": "wfe/wfe_mldsa.go",
-      "line": 15,
-      "algorithm": "ml-dsa",
-      "side": "labeller_only",
-      "ruling": "detector_wrong",
-      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+      "side": "detector_only",
+      "ruling": "labeller_wrong",
+      "reason": "several constants of one algorithm on one line; the labeller listed the line once and the detector reports each constant"
     }
   ]
 }

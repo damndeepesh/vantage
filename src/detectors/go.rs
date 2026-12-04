@@ -105,6 +105,30 @@ fn rewrite_new_calls(source: &str) -> Option<String> {
     changed.then(|| String::from_utf8(out).expect("ASCII edit keeps UTF-8"))
 }
 
+/// The name an unaliased import binds. Go uses the package clause, which by convention is the
+/// last path element, except that a major-version suffix (`/v5`, `.v2`) is skipped and a
+/// `go-` prefix or `-go` suffix is dropped (`github.com/go-jose/go-jose/v4` is `jose`).
+fn default_package_name(path: &str) -> &str {
+    let mut elements = path.rsplit('/');
+    let mut last = elements.next().unwrap_or(path);
+    let is_major = |e: &str| {
+        e.strip_prefix('v')
+            .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+    };
+    if is_major(last)
+        && let Some(previous) = elements.next()
+    {
+        last = previous;
+    }
+    if let Some((name, version)) = last.rsplit_once(".v")
+        && version.bytes().all(|b| b.is_ascii_digit())
+    {
+        last = name;
+    }
+    let last = last.strip_prefix("go-").unwrap_or(last);
+    last.strip_suffix("-go").unwrap_or(last)
+}
+
 /// Vendored dependencies are not the project's own crypto choices.
 fn is_vendored(path: &str) -> bool {
     path.starts_with("vendor/") || path.contains("/vendor/")
@@ -153,7 +177,7 @@ impl<'s> FileContext<'s> {
         }
         let alias = match spec.child_by_field_name("name") {
             Some(name) => self.text(name),
-            None => path.rsplit('/').next().unwrap_or(path),
+            None => default_package_name(path),
         };
         // Dot and blank imports expose no `pkg.Func` selector to match.
         if alias != "." && alias != "_" {
@@ -305,6 +329,14 @@ impl<'s> FileContext<'s> {
         let (package, function, rule) = self.resolve_selector(selector)?;
         let call = enclosing_call(selector);
         let anchor = call.unwrap_or(selector);
+        // `mldsa.MLDSA65()` handed straight to another call is that call's parameter, which its
+        // own rule already reads; reporting it too would count one use twice.
+        if package == "crypto/mldsa"
+            && function.starts_with("MLDSA")
+            && anchor.parent().is_some_and(|p| p.kind() == "argument_list")
+        {
+            return None;
+        }
 
         let confidence = if low_confidence {
             Confidence::Low
@@ -313,7 +345,7 @@ impl<'s> FileContext<'s> {
         } else {
             Confidence::Medium
         };
-        let short = package.rsplit('/').next().unwrap_or(package);
+        let short = rule.package.rsplit('/').next().unwrap_or(rule.package);
 
         Some(self.build_finding(
             &format!("go.{short}.{function}"),
@@ -623,6 +655,20 @@ mod tests {
 
     fn findings(src: &str) -> Vec<Finding> {
         detect("main.go", src).findings
+    }
+
+    #[test]
+    fn unaliased_imports_bind_the_package_name_not_the_version_suffix() {
+        for (path, name) in [
+            ("crypto/rsa", "rsa"),
+            ("github.com/golang-jwt/jwt/v5", "jwt"),
+            ("github.com/go-jose/go-jose/v4", "jose"),
+            ("gopkg.in/square/go-jose.v2", "jose"),
+            ("golang.org/x/crypto/ssh", "ssh"),
+            ("github.com/x/foo-go", "foo"),
+        ] {
+            assert_eq!(default_package_name(path), name, "{path}");
+        }
     }
 
     #[test]

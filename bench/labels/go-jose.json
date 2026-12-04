@@ -244,10 +244,27 @@
     },
     {
       "file": "cryptosigner/cryptosigner.go",
+      "line": 57,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
       "line": 60,
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 61,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
     },
     {
       "file": "cryptosigner/cryptosigner.go",
@@ -258,10 +275,406 @@
     },
     {
       "file": "cryptosigner/cryptosigner.go",
+      "line": 63,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
       "line": 64,
       "rule_id": "go.elliptic.P521",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 65,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 70,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 82,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 84,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 84,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 84,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 86,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 86,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 86,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 88,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 88,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 88,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 108,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 116,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 116,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 116,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 119,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 121,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 123,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 148,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 148,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 148,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 150,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 150,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner.go",
+      "line": 150,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa.go",
+      "line": 38,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa.go",
+      "line": 40,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa.go",
+      "line": 42,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa_test.go",
+      "line": 33,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa_test.go",
+      "line": 34,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_mldsa_test.go",
+      "line": 35,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 37,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 118,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
@@ -271,11 +684,63 @@
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 120,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
       "line": 121,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 124,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
       }
     },
     {
@@ -289,11 +754,31 @@
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
+      "line": 128,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
       "line": 129,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 132,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
       }
     },
     {
@@ -358,12 +843,112 @@
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
+      "line": 192,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 193,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 194,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 195,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 196,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
       "line": 216,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
       }
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 224,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 225,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "cryptosigner/cryptosigner_test.go",
+      "line": 226,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "cryptosigner/cryptosigner_test.go",
@@ -390,12 +975,404 @@
       }
     },
     {
+      "file": "fuzz/jwe_test.go",
+      "line": 10,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 10,
+      "rule_id": "go.go-jose.RSA_OAEP",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 10,
+      "rule_id": "go.go-jose.RSA_OAEP_256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ECDH_ES",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ECDH_ES_A128KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ECDH_ES_A192KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jwe_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ECDH_ES_A256KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 10,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 12,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 12,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 12,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 13,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 14,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 14,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "fuzz/jws_test.go",
+      "line": 14,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 29,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 30,
+      "rule_id": "go.go-jose.RSA_OAEP",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 31,
+      "rule_id": "go.go-jose.RSA_OAEP_256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 36,
+      "rule_id": "go.go-jose.ECDH_ES",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ECDH_ES_A128KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 38,
+      "rule_id": "go.go-jose.ECDH_ES_A192KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 39,
+      "rule_id": "go.go-jose.ECDH_ES_A256KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 49,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 53,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 54,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 55,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 56,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 57,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 58,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 59,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 60,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/crypto.go",
+      "line": 61,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 35,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 35,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 35,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 35,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 37,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 38,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 39,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 40,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 45,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 54,
+      "rule_id": "go.go-jose.ES256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-256"
+      }
+    },
+    {
       "file": "jose-util/generator/generate.go",
       "line": 55,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "curve": "P-256"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 60,
+      "rule_id": "go.go-jose.ES384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-384"
       }
     },
     {
@@ -409,6 +1386,16 @@
     },
     {
       "file": "jose-util/generator/generate.go",
+      "line": 66,
+      "rule_id": "go.go-jose.ES512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "curve": "P-521"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
       "line": 67,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -418,9 +1405,58 @@
     },
     {
       "file": "jose-util/generator/generate.go",
+      "line": 72,
+      "rule_id": "go.go-jose.EdDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
       "line": 73,
       "rule_id": "go.ed25519.GenerateKey",
       "verdict": "tp"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.PS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.PS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.PS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS384",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 75,
+      "rule_id": "go.go-jose.RS512",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "jose-util/generator/generate.go",
@@ -433,12 +1469,61 @@
     },
     {
       "file": "jose-util/generator/generate.go",
+      "line": 92,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 92,
+      "rule_id": "go.go-jose.RSA_OAEP",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 92,
+      "rule_id": "go.go-jose.RSA_OAEP_256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
       "line": 99,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "key_bits": "unknown"
       }
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 104,
+      "rule_id": "go.go-jose.ECDH_ES",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 104,
+      "rule_id": "go.go-jose.ECDH_ES_A128KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 104,
+      "rule_id": "go.go-jose.ECDH_ES_A192KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jose-util/generator/generate.go",
+      "line": 104,
+      "rule_id": "go.go-jose.ECDH_ES_A256KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "jose-util/generator/generate.go",
@@ -468,6 +1553,36 @@
       "verdict": "tp",
       "params": {
         "curve": "unknown"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate_mldsa.go",
+      "line": 37,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate_mldsa.go",
+      "line": 39,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "jose-util/generator/generate_mldsa.go",
+      "line": 41,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
       }
     },
     {
@@ -596,6 +1711,335 @@
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 103,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 116,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 136,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 172,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 187,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 203,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 218,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 277,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 298,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 327,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 339,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 346,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/builder_test.go",
+      "line": 482,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/example_test.go",
+      "line": 78,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/example_test.go",
+      "line": 368,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 115,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 116,
+      "rule_id": "go.go-jose.RSA_OAEP",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 117,
+      "rule_id": "go.go-jose.RSA_OAEP_256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 118,
+      "rule_id": "go.go-jose.ECDH_ES",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 119,
+      "rule_id": "go.go-jose.ECDH_ES_A128KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 120,
+      "rule_id": "go.go-jose.ECDH_ES_A192KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt.go",
+      "line": 121,
+      "rule_id": "go.go-jose.ECDH_ES_A256KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 95,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 127,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 135,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 157,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 187,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 199,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 201,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 208,
+      "rule_id": "go.go-jose.RS256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 259,
+      "rule_id": "go.go-jose.RSA1_5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 259,
+      "rule_id": "go.go-jose.RSA_OAEP",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 259,
+      "rule_id": "go.go-jose.RSA_OAEP_256",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 260,
+      "rule_id": "go.go-jose.ECDH_ES",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 260,
+      "rule_id": "go.go-jose.ECDH_ES_A128KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 260,
+      "rule_id": "go.go-jose.ECDH_ES_A192KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "jwt/jwt_test.go",
+      "line": 260,
+      "rule_id": "go.go-jose.ECDH_ES_A256KW",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "mldsa.go",
+      "line": 35,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "mldsa.go",
+      "line": 37,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "mldsa.go",
+      "line": 39,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "mldsa.go",
+      "line": 50,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "mldsa.go",
+      "line": 52,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "mldsa.go",
+      "line": 54,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "mldsa_test.go",
+      "line": 577,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
     },
     {
       "file": "opaque_test.go",

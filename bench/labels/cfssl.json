@@ -26,6 +26,20 @@
       "verdict": "tp"
     },
     {
+      "file": "api/ocsp/ocspsign.go",
+      "line": 46,
+      "rule_id": "go.crypto.MD5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "api/ocsp/ocspsign.go",
+      "line": 47,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "api/revoke/revoke_test.go",
       "line": 129,
       "rule_id": "go.rsa.GenerateKey",
@@ -61,6 +75,43 @@
       "rule_id": "go.x509.Ed25519",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "bundler/bundle.go",
+      "line": 116,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "bundler/bundle.go",
+      "line": 119,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "bundler/bundle.go",
+      "line": 121,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "bundler/bundle.go",
+      "line": 123,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "bundler/bundle.go",
@@ -108,6 +159,13 @@
     },
     {
       "file": "bundler/bundler.go",
+      "line": 612,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "bundler/bundler.go",
       "line": 625,
       "rule_id": "go.x509.RSA",
       "verdict": "tp",
@@ -126,6 +184,20 @@
       "rule_id": "go.x509.Ed25519",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "bundler/bundler.go",
+      "line": 628,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "bundler/bundler.go",
+      "line": 774,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "bundler/bundler.go",
@@ -220,6 +292,66 @@
     },
     {
       "file": "bundler/mldsa_test.go",
+      "line": 31,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
+      "line": 31,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
+      "line": 32,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
+      "line": 32,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
+      "line": 33,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
+      "line": 33,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "bundler/mldsa_test.go",
       "line": 127,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -252,6 +384,36 @@
       "verdict": "tp",
       "params": {
         "key_bits": "2048"
+      }
+    },
+    {
+      "file": "crl/crl_test.go",
+      "line": 88,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "crl/crl_test.go",
+      "line": 89,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "crl/crl_test.go",
+      "line": 90,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
       }
     },
     {
@@ -364,6 +526,36 @@
     },
     {
       "file": "csr/csr.go",
+      "line": 144,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "csr/csr.go",
+      "line": 146,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "csr/csr.go",
+      "line": 148,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "csr/csr.go",
       "line": 267,
       "rule_id": "go.x509.MarshalPKCS1PrivateKey",
       "verdict": "tp",
@@ -396,6 +588,73 @@
       "rule_id": "go.elliptic.P521",
       "verdict": "tp",
       "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 345,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 345,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 346,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 346,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 347,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 347,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 443,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "csr/csr_test.go",
@@ -437,6 +696,46 @@
       "line": 131,
       "rule_id": "go.ed25519.NewKeyFromSeed",
       "verdict": "tp"
+    },
+    {
+      "file": "helpers/derhelpers/ed25519_test.go",
+      "line": 125,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/derhelpers/ed25519_test.go",
+      "line": 150,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/derhelpers/ed25519_test.go",
+      "line": 151,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/derhelpers/ed25519_test.go",
+      "line": 152,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "helpers/helpers.go",
@@ -531,6 +830,36 @@
     },
     {
       "file": "helpers/helpers.go",
+      "line": 164,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 166,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 168,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
       "line": 179,
       "rule_id": "go.x509.MD2WithRSA",
       "verdict": "tp",
@@ -622,6 +951,36 @@
     },
     {
       "file": "helpers/helpers.go",
+      "line": 205,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 207,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 209,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
       "line": 556,
       "rule_id": "go.x509.SHA512WithRSA",
       "verdict": "tp",
@@ -703,6 +1062,66 @@
       "rule_id": "go.x509.PureEd25519",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 579,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 580,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 581,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 582,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 583,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 584,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "helpers/helpers_test.go",
@@ -912,6 +1331,96 @@
     },
     {
       "file": "helpers/helpers_test.go",
+      "line": 295,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 296,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 297,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 735,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 735,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 736,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 736,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 737,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
+      "line": 737,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "helpers/helpers_test.go",
       "line": 755,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -963,6 +1472,80 @@
       "rule_id": "go.x509.Ed25519",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "initca/initca.go",
+      "line": 253,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 413,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 413,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 414,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 414,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 415,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 415,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "initca/initca_test.go",
+      "line": 450,
+      "rule_id": "go.x509.MLDSA",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "initca/unsigned_test.go",
@@ -1064,6 +1647,20 @@
       }
     },
     {
+      "file": "ocsp/responder.go",
+      "line": 237,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "revoke/revoke.go",
+      "line": 225,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "scan/crypto/md5/example_test.go",
       "line": 14,
       "rule_id": "go.md5.New",
@@ -1076,6 +1673,27 @@
       "verdict": "tp"
     },
     {
+      "file": "scan/crypto/md5/md5.go",
+      "line": 16,
+      "rule_id": "go.crypto.MD5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/rsa/pkcs1v15.go",
+      "line": 208,
+      "rule_id": "go.crypto.MD5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/rsa/pkcs1v15.go",
+      "line": 209,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "scan/crypto/rsa/pkcs1v15_test.go",
       "line": 197,
       "rule_id": "go.sha1.New",
@@ -1083,9 +1701,23 @@
     },
     {
       "file": "scan/crypto/rsa/pkcs1v15_test.go",
+      "line": 201,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/rsa/pkcs1v15_test.go",
       "line": 215,
       "rule_id": "go.sha1.New",
       "verdict": "tp"
+    },
+    {
+      "file": "scan/crypto/rsa/pkcs1v15_test.go",
+      "line": 221,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "scan/crypto/rsa/pss_test.go",
@@ -1104,6 +1736,20 @@
       "line": 72,
       "rule_id": "go.sha1.New",
       "verdict": "tp"
+    },
+    {
+      "file": "scan/crypto/rsa/pss_test.go",
+      "line": 130,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/rsa/pss_test.go",
+      "line": 214,
+      "rule_id": "go.crypto.MD5",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "scan/crypto/rsa/rsa_test.go",
@@ -1130,6 +1776,13 @@
       "line": 23,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "scan/crypto/sha1/sha1.go",
+      "line": 14,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
     },
     {
       "file": "scan/crypto/tls/cipher_suites.go",
@@ -1288,6 +1941,13 @@
     },
     {
       "file": "scan/crypto/tls/key_agreement.go",
+      "line": 130,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/tls/key_agreement.go",
       "line": 161,
       "rule_id": "go.elliptic.P256",
       "verdict": "tp",
@@ -1345,6 +2005,13 @@
     },
     {
       "file": "scan/crypto/tls/prf.go",
+      "line": 187,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
+      "file": "scan/crypto/tls/prf.go",
       "line": 208,
       "rule_id": "go.md5.New",
       "verdict": "tp"
@@ -1380,6 +2047,13 @@
       "verdict": "tp"
     },
     {
+      "file": "scan/crypto/tls/prf.go",
+      "line": 358,
+      "rule_id": "go.crypto.SHA1",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line"
+    },
+    {
       "file": "scan/crypto/tls/tls.go",
       "line": 282,
       "rule_id": "go.x509.ParsePKCS1PrivateKey",
@@ -1406,6 +2080,36 @@
       "rule_id": "go.x509.SHA1WithRSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "selfsign/mldsa_test.go",
+      "line": 24,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "selfsign/mldsa_test.go",
+      "line": 25,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "selfsign/mldsa_test.go",
+      "line": 26,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "selfsign/selfsign.go",
@@ -1534,6 +2238,16 @@
       }
     },
     {
+      "file": "signer/local/local_test.go",
+      "line": 2032,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
       "file": "signer/local/rawsubject_test.go",
       "line": 42,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -1635,9 +2349,159 @@
     },
     {
       "file": "signer/signer.go",
+      "line": 181,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 182,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 183,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 184,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 185,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 186,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "signer/signer.go",
       "line": 411,
       "rule_id": "go.sha1.Sum",
       "verdict": "tp"
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 200,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 200,
+      "rule_id": "go.x509.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 201,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 201,
+      "rule_id": "go.x509.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 202,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 202,
+      "rule_id": "go.x509.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 273,
+      "rule_id": "go.mldsa.MLDSA44",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-44"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 273,
+      "rule_id": "go.mldsa.MLDSA65",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-65"
+      }
+    },
+    {
+      "file": "signer/signer_test.go",
+      "line": 273,
+      "rule_id": "go.mldsa.MLDSA87",
+      "verdict": "tp",
+      "note": "added with rule; identifier verified on the line",
+      "params": {
+        "parameter_set": "ML-DSA-87"
+      }
     },
     {
       "file": "signer/signer_test.go",

@@ -215,3 +215,14 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Not done: user-defined policy files, CNSA 2.0 dates (source unreadable by automated fetch, so
   excluded rather than guessed). Add them when a buyer asks for a named profile.
 
+## D-021 Fresh-repository measurement and the coverage fixes it drove (2026-12-04)
+
+- Measured on five repositories never used before, with the sample committed before labelling and the
+  detector frozen: 0 false positives, 82.1% in-scope and 45.1% overall recall (bench/README). That is
+  the number to quote; everything after is tuned on those repositories.
+- Fixed what it found: hash constants, ML-DSA constants, x/crypto/ssh constants, JOSE/JWT constants and
+  a real import-name bug for `/vN` module paths. Package aliases for libraries that ship under several
+  import paths are normalized in one place (`canonical_package`).
+- Deliberately not covered: other third-party libraries and string-literal names. Each would be a new
+  rule per library with a precision risk and no demand evidence; revisit after buyer interviews.
+
