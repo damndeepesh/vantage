@@ -10,8 +10,7 @@ readme = "README.md"
 keywords = ["cryptography", "post-quantum", "cbom", "sarif", "security"]
 categories = ["command-line-utilities", "cryptography", "development-tools"]
 # Benchmark corpora, labels and repo-local agent files are large or irrelevant to users.
-exclude = [".agent/", ".claude/", ".github/", "site/", "bench/.cache/", "bench/blind/", "bench/labels/", "bench/python/", "bench/tools/", "scripts/bench-fetch.sh"]
-publish = false
+exclude = [".agent/", ".claude/", ".github/", "site/", "bench/.cache/", "bench/blind/", "bench/labels/", "bench/python/", "bench/tools/", "scripts/bench-fetch.sh", "scripts/ci-smoke.sh"]
 
 [lib]
 name = "vantage"
