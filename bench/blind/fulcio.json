@@ -1,0 +1,166 @@
+{
+  "repo": "fulcio",
+  "commit": "47982a1e6b46cdc9161e07d2d740a146d13397ff",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "pkg/ca/baseca/baseca.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/ca/common.go",
+      "uses": [
+        {
+          "line": 105,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA44/MLDSA65/MLDSA87"
+        }
+      ]
+    },
+    {
+      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
+      "uses": [
+        {
+          "line": 55,
+          "algorithm": "ml-dsa",
+          "note": "[call] NewEphemeralMLDSACA"
+        },
+        {
+          "line": 67,
+          "algorithm": "ml-dsa",
+          "note": "[call] mldsa.MLDSA65()"
+        },
+        {
+          "line": 70,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA65"
+        }
+      ]
+    },
+    {
+      "file": "pkg/ca/fileca/fileca_test.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/certificate/extensions.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/certmaker/template.go",
+      "uses": [
+        {
+          "line": 190,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA"
+        },
+        {
+          "line": 192,
+          "algorithm": "rsa",
+          "note": "[constant] x509.RSA"
+        },
+        {
+          "line": 194,
+          "algorithm": "ed25519",
+          "note": "[constant] x509.Ed25519"
+        },
+        {
+          "line": 196,
+          "algorithm": "ml-dsa",
+          "note": "[constant] x509.MLDSA"
+        },
+        {
+          "line": 198,
+          "algorithm": "ecdsa",
+          "note": "[constant] x509.ECDSA default"
+        }
+      ]
+    },
+    {
+      "file": "pkg/identity/ciprovider/principal.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/identity/kubernetes/principal.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/identity/spiffe/principal.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/identity/spiffe/principal_test.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/identity/uri/principal_test.go",
+      "uses": []
+    },
+    {
+      "file": "pkg/test/cert_utils.go",
+      "uses": [
+        {
+          "line": 77,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 127,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        },
+        {
+          "line": 172,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P224"
+        },
+        {
+          "line": 202,
+          "algorithm": "ecdsa",
+          "note": "[call] ecdsa.GenerateKey P256"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "pkg/ca/common.go",
+      "line": 105,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "detector_wrong",
+      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+    },
+    {
+      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
+      "line": 55,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "labeller_wrong",
+      "reason": "a project helper function name, not a use of the algorithm itself"
+    },
+    {
+      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
+      "line": 67,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "detector_wrong",
+      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+    },
+    {
+      "file": "pkg/ca/ephemeralca/ephemeral_test.go",
+      "line": 70,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "detector_wrong",
+      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+    },
+    {
+      "file": "pkg/certmaker/template.go",
+      "line": 196,
+      "algorithm": "ml-dsa",
+      "side": "labeller_only",
+      "ruling": "detector_wrong",
+      "reason": "in-scope algorithm constant or parameter-set call that no rule covers"
+    }
+  ]
+}

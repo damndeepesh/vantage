@@ -1,0 +1,739 @@
+{
+  "repo": "age",
+  "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+  "labelled_by": "blind AI labeller (Claude Sonnet subagent): saw only the listed source files and the scope rubric, never the detector, its rules, labels or results",
+  "files": [
+    {
+      "file": "age.go",
+      "uses": []
+    },
+    {
+      "file": "agessh/agessh.go",
+      "uses": [
+        {
+          "line": 59,
+          "algorithm": "rsa",
+          "note": "[ssh] pk.Type() != \"ssh-rsa\""
+        },
+        {
+          "line": 93,
+          "algorithm": "rsa",
+          "note": "[ssh] Stanza Type \"ssh-rsa\""
+        },
+        {
+          "line": 96,
+          "algorithm": "rsa",
+          "note": "[call] rsa.EncryptOAEP"
+        },
+        {
+          "line": 136,
+          "algorithm": "rsa",
+          "note": "[ssh] block.Type != \"ssh-rsa\""
+        },
+        {
+          "line": 147,
+          "algorithm": "rsa",
+          "note": "[call] rsa.DecryptOAEP"
+        },
+        {
+          "line": 170,
+          "algorithm": "ed25519",
+          "note": "[ssh] pk.Type() != \"ssh-ed25519\""
+        },
+        {
+          "line": 212,
+          "algorithm": "rsa",
+          "note": "[ssh] case \"ssh-rsa\""
+        },
+        {
+          "line": 214,
+          "algorithm": "ed25519",
+          "note": "[ssh] case \"ssh-ed25519\""
+        },
+        {
+          "line": 229,
+          "algorithm": "ed25519",
+          "note": "[call] edwards25519 Point.SetBytes (unsure)"
+        },
+        {
+          "line": 243,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 basepoint"
+        },
+        {
+          "line": 248,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 shared secret"
+        },
+        {
+          "line": 258,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 tweak"
+        },
+        {
+          "line": 261,
+          "algorithm": "ed25519",
+          "note": "[ssh] Stanza Type \"ssh-ed25519\""
+        },
+        {
+          "line": 300,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519"
+        },
+        {
+          "line": 342,
+          "algorithm": "ed25519",
+          "note": "[ssh] block.Type != \"ssh-ed25519\""
+        },
+        {
+          "line": 360,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519"
+        },
+        {
+          "line": 370,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 tweak"
+        }
+      ]
+    },
+    {
+      "file": "armor/armor_test.go",
+      "uses": [
+        {
+          "line": 31,
+          "algorithm": "hybrid",
+          "note": "[call] age.GenerateHybridIdentity"
+        },
+        {
+          "line": 39,
+          "algorithm": "hybrid",
+          "note": "[call] age.ParseHybridRecipient"
+        },
+        {
+          "line": 81,
+          "algorithm": "x25519",
+          "note": "[call] age.ParseX25519Identity"
+        }
+      ]
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "uses": [
+        {
+          "line": 42,
+          "algorithm": "hybrid",
+          "note": "[call] age.ParseHybridRecipient"
+        },
+        {
+          "line": 47,
+          "algorithm": "x25519",
+          "note": "[call] age.ParseX25519Recipient"
+        },
+        {
+          "line": 141,
+          "algorithm": "ed25519",
+          "note": "[string] case \"ssh-ed25519\""
+        },
+        {
+          "line": 143,
+          "algorithm": "rsa",
+          "note": "[string] case \"ssh-rsa\""
+        },
+        {
+          "line": 247,
+          "algorithm": "x25519",
+          "note": "[call] age.ParseX25519Identity"
+        },
+        {
+          "line": 249,
+          "algorithm": "hybrid",
+          "note": "[call] age.ParseHybridIdentity"
+        }
+      ]
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "uses": [
+        {
+          "line": 141,
+          "algorithm": "x25519",
+          "note": "[string] \"X25519\" stanza type"
+        },
+        {
+          "line": 141,
+          "algorithm": "ed25519",
+          "note": "[string] \"ssh-ed25519\""
+        },
+        {
+          "line": 142,
+          "algorithm": "rsa",
+          "note": "[string] \"ssh-rsa\""
+        },
+        {
+          "line": 143,
+          "algorithm": "ecdh",
+          "note": "[string] \"p256tagv2\" (unsure)"
+        },
+        {
+          "line": 144,
+          "algorithm": "ecdh",
+          "note": "[string] \"p256tag\" (unsure)"
+        },
+        {
+          "line": 145,
+          "algorithm": "ecdh",
+          "note": "[string] \"piv-p256\" (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "internal/stream/stream_test.go",
+      "uses": []
+    },
+    {
+      "file": "primitives.go",
+      "uses": []
+    },
+    {
+      "file": "recipients_test.go",
+      "uses": [
+        {
+          "line": 17,
+          "algorithm": "x25519",
+          "note": "[call] age.GenerateX25519Identity"
+        },
+        {
+          "line": 23,
+          "algorithm": "x25519",
+          "note": "[call] age.ParseX25519Recipient"
+        },
+        {
+          "line": 28,
+          "algorithm": "x25519",
+          "note": "[call] age.ParseX25519Identity"
+        },
+        {
+          "line": 54,
+          "algorithm": "hybrid",
+          "note": "[call] age.GenerateHybridIdentity"
+        },
+        {
+          "line": 60,
+          "algorithm": "hybrid",
+          "note": "[call] age.ParseHybridRecipient"
+        },
+        {
+          "line": 65,
+          "algorithm": "hybrid",
+          "note": "[call] age.ParseHybridIdentity"
+        },
+        {
+          "line": 91,
+          "algorithm": "x25519",
+          "note": "[call] age.GenerateX25519Identity"
+        },
+        {
+          "line": 95,
+          "algorithm": "hybrid",
+          "note": "[call] age.GenerateHybridIdentity"
+        }
+      ]
+    },
+    {
+      "file": "tag/internal/tagtest/tagtest.go",
+      "uses": [
+        {
+          "line": 26,
+          "algorithm": "ecdh",
+          "note": "[call] hpke.DHKEM(ecdh.P256()).DeriveKeyPair"
+        },
+        {
+          "line": 35,
+          "algorithm": "ecdh",
+          "note": "[call] nistec.NewP256Point().SetBytes (unsure)"
+        },
+        {
+          "line": 108,
+          "algorithm": "hybrid",
+          "note": "[call] hpke.MLKEM768P256().DeriveKeyPair"
+        }
+      ]
+    },
+    {
+      "file": "tag/tag.go",
+      "uses": [
+        {
+          "line": 94,
+          "algorithm": "ecdh",
+          "note": "[call] nistec.NewP256Point().SetBytes (unsure)"
+        },
+        {
+          "line": 98,
+          "algorithm": "ecdh",
+          "note": "[call] hpke.DHKEM(ecdh.P256()).NewPublicKey"
+        },
+        {
+          "line": 108,
+          "algorithm": "hybrid",
+          "note": "[call] hpke.MLKEM768P256().NewPublicKey"
+        },
+        {
+          "line": 117,
+          "algorithm": "hybrid",
+          "note": "[call] hpke.MLKEM768P256().ID"
+        },
+        {
+          "line": 150,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem.EncapsulationKeySize768"
+        },
+        {
+          "line": 159,
+          "algorithm": "ml-kem",
+          "note": "[constant] mlkem.CiphertextSize768"
+        },
+        {
+          "line": 219,
+          "algorithm": "ecdh",
+          "note": "[call] nistec.NewP256Point().SetBytes (unsure)"
+        }
+      ]
+    },
+    {
+      "file": "tag/tag_test.go",
+      "uses": [
+        {
+          "line": 198,
+          "algorithm": "x25519",
+          "note": "[call] age.GenerateX25519Identity"
+        },
+        {
+          "line": 205,
+          "algorithm": "hybrid",
+          "note": "[call] age.GenerateHybridIdentity"
+        },
+        {
+          "line": 268,
+          "algorithm": "hybrid",
+          "note": "[call] hpke.MLKEM768P256().NewPublicKey"
+        },
+        {
+          "line": 274,
+          "algorithm": "ecdh",
+          "note": "[call] nistec.NewP256Point().SetBytes (unsure)"
+        },
+        {
+          "line": 278,
+          "algorithm": "ecdh",
+          "note": "[call] hpke.DHKEM(ecdh.P256()).NewPublicKey"
+        }
+      ]
+    },
+    {
+      "file": "x25519.go",
+      "uses": [
+        {
+          "line": 73,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 basepoint"
+        },
+        {
+          "line": 78,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 shared secret"
+        },
+        {
+          "line": 84,
+          "algorithm": "x25519",
+          "note": "[string] Stanza type X25519"
+        },
+        {
+          "line": 130,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 basepoint"
+        },
+        {
+          "line": 168,
+          "algorithm": "x25519",
+          "note": "[string] stanza type check X25519"
+        },
+        {
+          "line": 182,
+          "algorithm": "x25519",
+          "note": "[call] curve25519.X25519 shared secret"
+        }
+      ]
+    }
+  ],
+  "adjudications": [
+    {
+      "file": "agessh/agessh.go",
+      "line": 59,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 93,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 136,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 170,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 212,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 214,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 229,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 261,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "agessh/agessh.go",
+      "line": 342,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "armor/armor_test.go",
+      "line": 31,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "armor/armor_test.go",
+      "line": 39,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "armor/armor_test.go",
+      "line": 81,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 42,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 47,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 141,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 143,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 247,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/parse.go",
+      "line": 249,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 141,
+      "algorithm": "ed25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 141,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 142,
+      "algorithm": "rsa",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 143,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 144,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "cmd/age/pqc.go",
+      "line": 145,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 17,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 23,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 28,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 54,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 60,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 65,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 91,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "recipients_test.go",
+      "line": 95,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/internal/tagtest/tagtest.go",
+      "line": 35,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "tag/internal/tagtest/tagtest.go",
+      "line": 108,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 94,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 108,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 117,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 150,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 159,
+      "algorithm": "ml-kem",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag.go",
+      "line": 219,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "tag/tag_test.go",
+      "line": 198,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag_test.go",
+      "line": 205,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag_test.go",
+      "line": 268,
+      "algorithm": "hybrid",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "third-party or internal library API outside the rule table: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "tag/tag_test.go",
+      "line": 274,
+      "algorithm": "ecdh",
+      "side": "labeller_only",
+      "ruling": "out_of_scope",
+      "reason": "labeller itself marked it unsure; not a clear use of an in-scope algorithm"
+    },
+    {
+      "file": "x25519.go",
+      "line": 84,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    },
+    {
+      "file": "x25519.go",
+      "line": 168,
+      "algorithm": "x25519",
+      "side": "labeller_only",
+      "ruling": "known_gap",
+      "reason": "algorithm named by a string literal or x/crypto/ssh constant: documented gap (docs/COVERAGE.md)"
+    }
+  ]
+}

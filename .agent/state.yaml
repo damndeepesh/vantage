@@ -5,6 +5,7 @@ task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP ST
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - fresh-repo untuned recall measured on 5 new repos (age, fulcio, pebble, step-cli, nats-server): 0 FP, 82.1% in-scope, 45.1% overall; rulings by rule from labeller notes; bench/README snapshot. Next: fix the 15 misses + string/ssh gaps (step 5)
   - policy: is_weak parameter-aware, --fail-on weak, tests/weak.rs (D-020); CNSA 2.0 still excluded
   - MCP server `vantage mcp` (src/mcp.rs, tests/mcp.rs 8 e2e + unit), integrations/agent-skill/SKILL.md, D-019; root-confined scans, probe only with allow-list
   - GitHub Action (action.yml, scripts/action-{install,run}.sh), release.yml, action-selftest, cargo deny/audit in CI, actions pinned to SHAs, time bumped + MSRV 1.88 (D-018); unverified on GitHub

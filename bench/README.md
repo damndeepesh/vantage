@@ -101,3 +101,26 @@ Limits, stated plainly:
 - 104 agreed uses give a precision lower bound of roughly 97% (rule of three), not "100%".
 - Once rules are added for the gaps, these 72 files are no longer unseen. Fresh holdout
   repos are needed for the next honest number.
+
+## Fresh-repository snapshot (2026-12-04, detector frozen at 99088c8)
+
+Five repositories the detector had never been run on or tuned for (age, fulcio, pebble, step-cli,
+nats-server; `holdout` split, 59 files sampled with seed 20261210 and committed before labelling)
+were labelled blind by five Sonnet subagents using the same rubric as before, then scored:
+
+| | TP | FP | detector misses | known gaps | in-scope recall | overall recall |
+|---|---|---|---|---|---|---|
+| 5 fresh repos | 69 | 0 | 15 | 69 | 82.1% | 45.1% |
+
+- The 15 misses are real in-scope gaps: `crypto.SHA1` / `crypto.MD5` constants, `x509.MLDSA*`
+  constants and `mldsa.MLDSA44/65/87()` parameter-set calls.
+- The 69 known gaps are string-literal algorithm names (`"ssh-rsa"`, `case "rsa"`), `x/crypto/ssh`
+  constants and third-party or internal library APIs (age, jose, nkeys, hpke, nistec): the documented gaps.
+- 0 false positives means no detector finding lacked a labeller entry; precision of an
+  identifier-based detector is high by construction (see limits above).
+- Rulings on the 104 disagreements were applied by rule from the labeller's own note
+  (`bench/blind/*.json` reasons), not use by use by a human; the `[string]`/`[ssh]` notes became
+  known gaps, unsure items out of scope, same-use duplicates labeller errors.
+- After this snapshot the misses are being fixed, so these repositories stop being untuned. Quote the
+  numbers above, not any later run on these repositories.
+
