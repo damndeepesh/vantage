@@ -5,6 +5,7 @@ task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, cove
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - release notes drafted at docs/releases/v0.1.0.md (not yet applied to the live GitHub release; apply with gh release edit --notes-file on owner OK)
   - RELEASED 2026-12-04: vantage-crypto 0.1.0 on crates.io, tag v0.1.0 pushed (release workflow running), PR #1 and #4 merged, dev == main; README rewritten; CI has msrv/docs/smoke/accuracy. Marketplace listing is a manual owner step (action.yml branding.color gray may need gray-dark -> v0.1.1). Mistake: closed dependabot PR #2 by number
   - PR #1 merged to main, dev branch created; PR #4 (chore/publish-crate, publish=false removed, dry run ok) waiting on macOS CI rerun; then merge, tag v0.1.0, cargo publish vantage-crypto (owner approved public repo + publish)
   - repo public at github.com/damndeepesh/vantage; PR #1 open (stack); CI fixed (toolchain input); README rewritten, docs/USAGE.md, CI adds msrv/docs/smoke/accuracy; dev branch next; cargo publish still pending (publish=false)
