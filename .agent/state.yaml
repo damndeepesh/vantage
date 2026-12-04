@@ -1,7 +1,7 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/blind-benchmark
-task: "Fixing the 4 weak points: new(expr) fallback done, x509 rules done, blind-label infra + 6 holdout repos committed. Blind labellers (5 Sonnet subagents, batches 0-4) were resumed after a rate limit; batch5 output exists. Next: merge, score, adjudicate"
+task: "Blind benchmark first run done (72 files, 18 repos, 6 holdout). 102 agreed uses, 0 FP/FN ruled, but 357 labeller-only + 2 detector-only disagreements are UNADJUDICATED. Do not quote 100% recall."
 status: in_progress
 plan: null
 done:
@@ -19,6 +19,7 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
+  - adjudicate the 359 disagreements in scratchpad blind_res.txt (rerun `cargo run --release --example accuracy -- --blind`, slow). Categories: constants 186, calls 76, cipher-suite 63, strings 35. Biggest files: go-crypto openpgp/packet/public_key.go 137 (own PGP algo constants), go-jose asymmetric.go/jwk.go 82 (JOSE alg strings, elliptic.P256/ecdh constants), dex serve_test.go 36 + grpc advancedtls_test.go 18 (TLS cipher suites). Many are labeller double entries (call+string on the same line) -> LabellerWrong; real gaps: TLS cipher suites, tls.CurveP*/elliptic.P* constants, JOSE strings, x/crypto/openpgp. Detector-only: advancedtls_test.go:881 ecdh, :905 x25519 (check)
   - blind labelling: scratchpad blind_out/batch0-4.json all 6 batches done and merged into bench/blind/*.json (72 files, 459 uses; batch3 tls_test.go was grepped, not fully read); scoring with --blind in progress (slow: use --release), adjudications still to write; run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012
   - TLS cipher suites and x/crypto/ssh rules still open
   - owner: spot-check ~10% of bench/labels (fill `spot_check`); labels were seeded from detector output so treat precision as unaudited
