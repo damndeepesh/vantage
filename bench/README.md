@@ -79,7 +79,11 @@ First run (2026-12-04, 459 labelled uses):
 | **Overall recall including gaps** | **24.3%** |
 | In-scope recall | 100% (104 of 104) |
 
-Read it this way: what the detector reports is accurate, and what it covers it finds, but it
+After the TLS cipher-suite rules (same files, so no longer unseen): 152 agreed uses, 0 false
+positives, 277 known-gap uses, **overall recall 35.4%**. The 48 cipher-suite rulings became stale
+and were removed. This is a tuned number; only fresh repos give an untuned one.
+
+Read the first-run table this way: what the detector reports is accurate, and what it covers it finds, but it
 covers about a quarter of what a reader would call crypto use. The gaps are TLS cipher suites
 (63), algorithm-name strings (28), library constants and curve constants such as JOSE algorithm
 names, `tls.CurveP256`, `elliptic.P256` and OpenPGP (about 176), type assertions, aliased

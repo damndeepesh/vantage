@@ -93,3 +93,4 @@ have hidden one or the other. Matching is maximum bipartite, not greedy, so a ne
 steal a finding. Consequence: gap rules (TLS cipher suites, curve constants, JOSE) must be added
 and then re-measured on fresh repos, because these files stop being a holdout.
 
+Update 2026-12-04: after the `crypto/tls` cipher-suite rules, overall recall on the same sample is 35.4% (152 agreed, 277 known gaps). Remaining gaps: curve and JOSE constants, algorithm-name strings, type assertions, aliased wrappers.
