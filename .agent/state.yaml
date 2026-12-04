@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/endpoint-probe
-task: "Endpoint probe built (TLS versions/groups/suites incl. PQ hybrids, SSH KEXINIT), D-016, tests/probe.rs, manual check on cloudflare.com + github.com ok. Next: certificates (rustls ring + x509-parser), thin MCP/skill wrapper, GitHub Action, buyer interviews, fresh-repo recall measure"
+branch: feature/probe-certs
+task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP STARTTLS, --allow-file (D-017); real-stack tests on rustls loopback; checked on cloudflare.com + github.com. Next: one code-review pass, then thin MCP/skill wrapper, GitHub Action, buyer interviews, fresh-repo recall measure, IKEv2"
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - probe certs/STARTTLS/allow-list: src/probe/{cert,starttls,allow}.rs, tests/probe_tls.rs (rustls loopback server: versions, groups, suites, RSA/P-256/P-384/Ed25519 certs, SMTP STARTTLS, allow-list), fixtures tests/fixtures/certs (throwaway)
   - endpoint probe (src/probe/{wire,tls,ssh,mod}.rs): hand-built ClientHello + HRR group probing, SSH KEXINIT reader, deadline-bounded reads (security review finding fixed), 19 unit + 6 e2e tests, SARIF/CBOM schema-valid; sntrup classified as PQ component
   - baseline + diff + --fail-on (exit 4) + suppressions (inline comments via parser nodes, .vantage.toml, mandatory reason, expiry) + SARIF suppressions + JSON diff/notes; D-015; src/baseline.rs, src/suppress.rs, tests/workflow.rs
   - fix: Go 1.26 new(expr) parse fallback (199 -> 1 corpus files); feat: crypto/x509 constants and key helpers (620 new findings, labelled mechanically); wip: src/bench/blind.rs, holdout split (cosign, dex, coredns, grpc-go, openbao, go-crypto), bench/blind/sample.json (72 files, seeds 20261204/20261205)

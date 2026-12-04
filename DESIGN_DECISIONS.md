@@ -142,5 +142,32 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   is not a NIST standard. Pure ML-KEM TLS groups (0x0200-0x0202) are still a draft.
 - Observed 2026-12-04 on public hosts: cloudflare.com offers `X25519MLKEM768`; github.com SSH
   offers `mlkem768x25519-sha256` and `sntrup761x25519-sha512`.
-- Not yet: certificates (needs a real TLS stack for TLS 1.3), IKEv2, STARTTLS, host allow-list file.
+- Certificates, STARTTLS and the allow-list: see D-017. Still not covered: IKEv2.
+
+## D-017 Certificates via rustls, STARTTLS, allow-list (2026-12-04)
+
+- TLS 1.3 encrypts the Certificate message, so certificates come from a real handshake with
+  `rustls` (ring provider, TLS 1.2/1.3) and are parsed with `x509-parser`. Both are dependencies
+  of the library; enumeration still uses hand-built hellos (D-016).
+- The verifier accepts any chain and any handshake signature on purpose: this tool inventories
+  what a server presents, including expired, self-signed and weak certificates. It makes no trust
+  decision and the docs say so.
+- ring's default provider is flagged by rustls as lacking post-quantum groups. A certificate read
+  needs only a completed handshake, which classical groups give; the deprecation is allowed with
+  a comment, and a PQ-only server is reported as "certificate not collected", not hidden. Moving
+  to aws-lc-rs would add a C toolchain requirement for little gain here.
+- Each certificate in the chain yields `tls.cert.public_key` (RSA size, EC curve, Ed25519, ML-DSA
+  set, DSA), `tls.cert.signature`, and `tls.cert.signature_hash` when the hash is SHA-1 or MD5.
+  The symbol is `host:port#leaf` or `#chain[N]` so identical certificates on two hosts stay
+  distinct in a baseline. An unparsable certificate or unmodelled algorithm is a note.
+- A certificate that could not be collected from an otherwise answering server is a note, not an
+  issue: servers that demand client certificates would otherwise make every run partial forever.
+- STARTTLS for SMTP and IMAP runs before each probe connection and before the certificate
+  handshake, with the same deadline and a 2 KiB, 64-line bound. A server that does not offer it
+  is an unreachable target (exit 3).
+- `--allow-file`: entries `host`, `host:port`, `[v6]:port`, `*.domain` (any subdomain, never the
+  apex). All targets are checked before the first connection.
+- Tested against a real TLS implementation (rustls on loopback) for versions, groups, suites and
+  certificates of four key types, plus SMTP STARTTLS, and by hand against cloudflare.com and
+  github.com on 2026-12-04.
 

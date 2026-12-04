@@ -8,7 +8,7 @@ post-quantum key exchange, and feeds the same findings/writers/baseline/suppress
 2. [x] `src/probe/tls.rs`: versions, per-group support via HelloRetryRequest, TLS 1.2 suite enumeration; loopback tests with a fake server.
 3. [x] `src/probe/ssh.rs`: banner + KEXINIT name-list reader; classify kex, host-key, legacy ciphers.
 4. [x] CLI `probe` (targets, timeout, delay, shared baseline/fail-on/suppress via a common `finish`), findings located at `tls://host:port` / `ssh://host:port`.
-5. [ ] Certificates (3b): rustls (ring) handshake with a verifier that accepts everything (inventory, not trust) + x509-parser; leaf and chain key/signature algorithms.
+5. [x] Certificates (3b): rustls (ring) handshake with a verifier that accepts everything (inventory, not trust) + x509-parser; leaf and chain key/signature algorithms.
 6. [x] Docs, D-016, manual check against a public PQ host and one classical host.
 
 ## Safety

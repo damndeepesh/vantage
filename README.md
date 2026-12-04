@@ -48,21 +48,36 @@ the CBOM leaves them out.
 ## Probing live endpoints
 
 ```sh
-vantage probe example.com ssh://git.example.com --format sarif
+vantage probe example.com ssh://git.example.com smtp://mail.example.com --format sarif
 ```
 
-Targets are `host[:port]`, `tls://host[:port]` or `ssh://host[:port]` (default ports 443 and 22).
-For TLS it reports the protocol versions, which key-exchange groups the server accepts
-(including the post-quantum hybrids `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`
-and the draft pure ML-KEM groups) and which TLS 1.2 cipher suites it accepts. For SSH it reads the
-server's key-exchange, host-key and legacy cipher lists. Baselines, `--fail-on`, suppressions and
-all output formats work as for `scan`.
+Targets are `host[:port]`, `tls://`, `ssh://`, `smtp://` or `imap://` (default ports 443, 22, 587
+and 143; SMTP and IMAP are upgraded with STARTTLS first). For TLS it reports:
+
+- the protocol versions, and which key-exchange groups the server accepts, including the
+  post-quantum hybrids (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) and the
+  draft pure ML-KEM groups;
+- which TLS 1.2 cipher suites it accepts;
+- the certificate chain it sends: public-key algorithm and size or curve, signature algorithm,
+  and a separate finding when a SHA-1 or MD5 signature is used.
+
+For SSH it reads the server's key-exchange, host-key and legacy cipher lists. Baselines,
+`--fail-on`, suppressions and all output formats work as for `scan`.
 
 Only probe hosts you are authorized to test. There are no ranges or port scans (at most 64
-explicit targets), connections are sequential with a pause (`--delay-ms`) and a timeout
-(`--timeout-ms`), and no application data is sent. Not covered yet: server certificates (TLS 1.3
-encrypts them, so they need a full handshake), IKEv2 and other protocols. An SSH or TLS server
-lists what it supports, not what a particular client would negotiate.
+explicit targets), connections are sequential with a pause (`--delay-ms`) and one overall deadline
+per connection (`--timeout-ms`), and no application data is sent. `--allow-file FILE` lists the
+hosts a run may touch (`host`, `host:port`, `*.domain`, `#` comments); any other target stops the
+run before a connection is made.
+
+Limits, stated plainly:
+- A server lists what it supports, not what a particular client would negotiate.
+- The certificate is read with a client that offers classical key-exchange groups only. A server
+  that accepts only post-quantum key exchange yields no certificate; the run says so in `notes`.
+  Servers that require a client certificate, and endpoints that speak only TLS 1.0 or 1.1, are
+  reported the same way.
+- Certificates are not validated (an inventory must see expired, self-signed and weak ones).
+- IKEv2 (UDP), other STARTTLS protocols and ports are not covered.
 
 ## Features (planned, see ROADMAP.md)
 - Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs

@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `probe`: server certificate chains (key algorithm and size or curve, signature algorithm, SHA-1/MD5 flagged), STARTTLS for `smtp://` and `imap://`, `--allow-file`
 - `vantage probe`: live TLS (versions, key-exchange groups incl. post-quantum hybrids, TLS 1.2 suites) and SSH (KEXINIT kex, host-key, legacy ciphers) inventory, with the same baseline, suppression and output formats as `scan`
 - `--baseline-write`, `--baseline`, `--fail-on` (exit 4), inline `// vantage:ignore` and `.vantage.toml` suppressions with mandatory reasons and optional expiry; SARIF `suppressions`; JSON `diff` and `notes`
 - Go detector: `crypto/tls` cipher-suite constants (one finding per named algorithm) and `elliptic.P224/P256/P384/P521()` curve values; blind-benchmark overall recall 24.3% -> 38.1%
