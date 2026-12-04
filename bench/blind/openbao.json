@@ -147,54 +147,6 @@
       "reason": "algorithm names in string literals are not covered"
     },
     {
-      "file": "internal/vault/core.go",
-      "line": 1020,
-      "algorithm": "ecdh",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
-      "file": "internal/vault/core.go",
-      "line": 1020,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
-      "file": "internal/vault/core.go",
-      "line": 1021,
-      "algorithm": "ecdh",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
-      "file": "internal/vault/core.go",
-      "line": 1021,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
-      "file": "internal/vault/core.go",
-      "line": 1022,
-      "algorithm": "ecdh",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
-      "file": "internal/vault/core.go",
-      "line": 1022,
-      "algorithm": "ecdsa",
-      "side": "labeller_only",
-      "ruling": "known_gap",
-      "reason": "TLS cipher-suite constants are not covered yet (roadmap)"
-    },
-    {
       "file": "internal/vault/identity/store_oidc_provider.go",
       "line": 2660,
       "algorithm": "rsa",

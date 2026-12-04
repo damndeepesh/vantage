@@ -652,6 +652,37 @@ pub fn find(package: &str, function: &str) -> Option<&'static Rule> {
         .find(|r| r.package == package && r.function == function)
 }
 
+/// The public-key and weak-cipher algorithms named by a `crypto/tls` cipher-suite
+/// constant such as `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`: key exchange, the
+/// certificate signature, and a legacy bulk cipher (3DES, RC4). TLS 1.3 suites
+/// (`TLS_AES_128_GCM_SHA256`) and signalling values name none.
+pub fn cipher_suite_algorithms(name: &str) -> Vec<(Algorithm, Usage)> {
+    let Some((exchange, bulk)) = name
+        .strip_prefix("TLS_")
+        .and_then(|n| n.split_once("_WITH_"))
+    else {
+        return Vec::new();
+    };
+    let mut out = match exchange {
+        "RSA" => vec![(Algorithm::Rsa, Usage::KeyExchange)],
+        "ECDHE_RSA" => vec![
+            (Algorithm::Ecdh, Usage::KeyExchange),
+            (Algorithm::Rsa, Usage::Signature),
+        ],
+        "ECDHE_ECDSA" => vec![
+            (Algorithm::Ecdh, Usage::KeyExchange),
+            (Algorithm::Ecdsa, Usage::Signature),
+        ],
+        _ => Vec::new(),
+    };
+    if bulk.starts_with("3DES_EDE") {
+        out.push((Algorithm::TripleDes, Usage::Encryption));
+    } else if bulk.starts_with("RC4_128") {
+        out.push((Algorithm::Rc4, Usage::Encryption));
+    }
+    out
+}
+
 /// Map an ML-DSA parameter constructor in `crypto/mldsa` to its parameter set.
 pub fn mldsa_parameter_set(function: &str) -> Option<&'static str> {
     match function {
@@ -689,6 +720,34 @@ mod tests {
                 r.function
             );
         }
+    }
+
+    #[test]
+    fn cipher_suites_name_their_algorithms() {
+        let names = |n: &str| -> Vec<Algorithm> {
+            cipher_suite_algorithms(n)
+                .into_iter()
+                .map(|(a, _)| a)
+                .collect()
+        };
+        assert_eq!(
+            names("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"),
+            [Algorithm::Ecdh, Algorithm::Rsa]
+        );
+        assert_eq!(
+            names("TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"),
+            [Algorithm::Ecdh, Algorithm::Ecdsa]
+        );
+        assert_eq!(
+            names("TLS_RSA_WITH_3DES_EDE_CBC_SHA"),
+            [Algorithm::Rsa, Algorithm::TripleDes]
+        );
+        assert_eq!(
+            names("TLS_ECDHE_RSA_WITH_RC4_128_SHA"),
+            [Algorithm::Ecdh, Algorithm::Rsa, Algorithm::Rc4]
+        );
+        assert!(names("TLS_AES_128_GCM_SHA256").is_empty());
+        assert!(names("TLS_FALLBACK_SCSV").is_empty());
     }
 
     #[test]

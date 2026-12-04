@@ -12,7 +12,9 @@ use tree_sitter::{Node, Parser};
 
 use super::go_rules::{self, ParamSource, Rule};
 use crate::detector::{DetectError, Detection, Detector};
-use crate::finding::{Confidence, Finding, Location, Param, Params, evidence_hash};
+use crate::finding::{
+    Algorithm, Confidence, Finding, Location, Param, Params, Usage, evidence_hash,
+};
 
 pub struct GoDetector;
 
@@ -61,6 +63,9 @@ impl Detector for GoDetector {
                 if let Some(finding) = file.finding_for(node, path, low_confidence) {
                     detection.findings.push(finding);
                 }
+                detection
+                    .findings
+                    .extend(file.cipher_suite_findings(node, path, low_confidence));
             }
         });
         Ok(detection)
@@ -296,22 +301,90 @@ impl<'s> FileContext<'s> {
         } else {
             Confidence::Medium
         };
-        let position = anchor.start_position();
-        let line = u32::try_from(position.row + 1).unwrap_or(u32::MAX);
-        let column = u32::try_from(position.column + 1).unwrap_or(u32::MAX);
         let short = package.rsplit('/').next().unwrap_or(package);
 
-        let mut finding = Finding::new(
+        Some(self.build_finding(
             &format!("go.{short}.{function}"),
             rule.algorithm.to_algorithm(),
             rule.usage,
             self.resolve_params(rule, call),
             confidence,
+            selector,
+            anchor,
+            path,
+        ))
+    }
+
+    /// Findings for a `tls.TLS_*` cipher-suite constant: one per algorithm the name contains.
+    fn cipher_suite_findings(
+        &self,
+        selector: Node<'_>,
+        path: &str,
+        low_confidence: bool,
+    ) -> Vec<Finding> {
+        let (Some(operand), Some(field)) = (
+            selector.child_by_field_name("operand"),
+            selector.child_by_field_name("field"),
+        ) else {
+            return Vec::new();
+        };
+        let name = self.text(field);
+        if !name.starts_with("TLS_") || self.package_of(operand) != Some("crypto/tls") {
+            return Vec::new();
+        }
+        let algorithms = go_rules::cipher_suite_algorithms(name);
+        if algorithms.is_empty() || self.is_shadowed(operand) {
+            return Vec::new();
+        }
+        let confidence = if low_confidence {
+            Confidence::Low
+        } else {
+            Confidence::Medium
+        };
+        // Anchored at the constant itself: it usually sits in a list, not in a call.
+        algorithms
+            .into_iter()
+            .map(|(algorithm, usage)| {
+                self.build_finding(
+                    &format!("go.tls.{name}"),
+                    algorithm,
+                    usage,
+                    Params::unknown(),
+                    confidence,
+                    selector,
+                    selector,
+                    path,
+                )
+            })
+            .collect()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn build_finding(
+        &self,
+        rule_id: &str,
+        algorithm: Algorithm,
+        usage: Usage,
+        params: Params,
+        confidence: Confidence,
+        selector: Node<'_>,
+        anchor: Node<'_>,
+        path: &str,
+    ) -> Finding {
+        let position = anchor.start_position();
+        let line = u32::try_from(position.row + 1).unwrap_or(u32::MAX);
+        let column = u32::try_from(position.column + 1).unwrap_or(u32::MAX);
+        let mut finding = Finding::new(
+            rule_id,
+            algorithm,
+            usage,
+            params,
+            confidence,
             Location::new(path, line, Some(column)),
         );
         finding.symbol = enclosing_symbol(selector, self);
         finding.evidence_hash = Some(evidence_hash(self.text(anchor)));
-        Some(finding)
+        finding
     }
 
     fn resolve_params(&self, rule: &Rule, call: Option<Node<'_>>) -> Params {
@@ -605,6 +678,32 @@ mod tests {
     fn a_shadowed_parameter_set_helper_is_not_resolved() {
         let src = "package p\nimport \"crypto/mldsa\"\nfunc f(mldsa cfg) {\n}\nfunc g() {\n\tmldsa := cfg{}\n\tmldsa.GenerateKey(mldsa.MLDSA65())\n}\n";
         assert!(findings(src).is_empty());
+    }
+
+    #[test]
+    fn a_cipher_suite_constant_yields_one_finding_per_named_algorithm() {
+        let src = "package p\nimport \"crypto/tls\"\nvar s = []uint16{\n\ttls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,\n\ttls.TLS_AES_128_GCM_SHA256,\n\ttls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,\n}\n";
+        let d = detect("a.go", src);
+        let got: Vec<(u32, String)> = d
+            .findings
+            .iter()
+            .map(|f| (f.location.line, f.algorithm.name()))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                (4, "ecdh".to_string()),
+                (4, "rsa".to_string()),
+                (6, "rsa".to_string()),
+                (6, "3des".to_string())
+            ]
+        );
+    }
+
+    #[test]
+    fn a_shadowed_tls_package_has_no_cipher_suite_findings() {
+        let src = "package p\nimport \"crypto/tls\"\nfunc f(tls struct{ TLS_RSA_WITH_RC4_128_SHA int }) { _ = tls.TLS_RSA_WITH_RC4_128_SHA }\nvar _ = tls.Config{}\n";
+        assert!(detect("a.go", src).findings.is_empty());
     }
 
     #[test]
