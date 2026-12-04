@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Release notes for v0.1.0 in docs/releases/
 - Published to crates.io as `vantage-crypto` (binary `vantage`)
 - CI: MSRV, rustdoc, release-binary smoke test and a nightly real-repo accuracy gate; `dev` branch
 - README rewritten; reference material moved to docs/USAGE.md
