@@ -8,6 +8,7 @@ pub mod detectors;
 pub mod finding;
 pub mod output;
 pub mod policy;
+pub mod probe;
 pub mod registry;
 pub mod suppress;
 pub mod walk;
