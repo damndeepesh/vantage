@@ -46,6 +46,23 @@ A suppression without a reason makes the scan incomplete (exit 3). An expired or
 reported on stderr and in the JSON `notes`. Suppressed findings stay in JSON and SARIF, marked;
 the CBOM leaves them out.
 
+## Policy file
+
+`.vantage.toml` at the scan root can carry your own rules next to the suppressions:
+
+```toml
+[policy]
+fail_on = "weak"          # default gate: vulnerable | weak | any (the --fail-on flag wins; needs a baseline)
+min_key_bits = 3072       # raise the RSA/DH/DSA floor above NIST's 2048
+deny = ["sha1", "3des"]   # algorithms this repository forbids outright
+```
+
+Denied algorithms and keys below the floor count as `weak`: SARIF level `error`, `classically_weak` in
+JSON, and `--fail-on weak`. An unknown key size is never treated as below the floor. A bad value is an
+error, not ignored. There is deliberately no built-in CNSA 2.0 profile: its dates apply to product
+categories, which a code finding cannot be mapped to, and NSA's own page could not be fetched
+automatically; set your organisation's floors here instead.
+
 ## Languages
 
 - **Go**: measured. 0 false positives and 82.1% in-scope recall on five repositories it had never seen

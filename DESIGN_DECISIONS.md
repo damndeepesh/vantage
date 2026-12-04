@@ -242,3 +242,13 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   became trustworthy once a real rustls server exercised it. Shipping unverified wire code is worse than
   a documented gap. Revisit when a strongSwan instance is available for a test.
 
+## D-023 Policy file, and no built-in CNSA 2.0 profile (2026-12-04)
+
+- `[policy]` in `.vantage.toml`: `fail_on` (default gate), `min_key_bits` (floor for RSA/DH/DSA),
+  `deny` (algorithm names). They set `Finding.policy_weak`, which is neither serialized nor part of the
+  fingerprint, so baselines stay stable when a policy changes; `is_weak` ORs it in, so SARIF, JSON,
+  CBOM and the gate all agree.
+- CNSA 2.0 dates (checked 2026-12-04 via secondary sources only: vendor blogs agree on 2025-2033 by product
+  category) are per product category, not per algorithm; a code finding does not know its category, so a
+  built-in profile would be a guess. The policy file lets an organisation encode its own dates instead.
+

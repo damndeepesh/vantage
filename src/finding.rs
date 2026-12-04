@@ -198,6 +198,9 @@ pub struct Finding {
     /// Set when a suppression applies; the finding stays in the report.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub suppression: Option<crate::suppress::Suppression>,
+    /// Set from the repository's policy file (`.vantage.toml`); never serialized or fingerprinted.
+    #[serde(skip)]
+    pub policy_weak: bool,
 }
 
 impl Finding {
@@ -221,6 +224,7 @@ impl Finding {
             symbol: None,
             evidence_hash: None,
             suppression: None,
+            policy_weak: false,
         }
     }
 

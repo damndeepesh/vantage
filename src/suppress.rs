@@ -126,6 +126,8 @@ fn civil(days: i64) -> String {
 struct ConfigFile {
     #[serde(default)]
     suppress: Vec<ConfigRule>,
+    #[serde(default)]
+    policy: crate::policy::PolicyConfig,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -142,6 +144,7 @@ struct ConfigRule {
 #[derive(Debug, Default)]
 pub struct Config {
     rules: Vec<ConfigRule>,
+    pub policy: crate::policy::PolicyConfig,
 }
 
 impl Config {
@@ -156,8 +159,10 @@ impl Config {
                 checked_date(d).map_err(|e| format!("suppression for `{}`: {e}", r.rule))?;
             }
         }
+        file.policy.validate()?;
         Ok(Config {
             rules: file.suppress,
+            policy: file.policy,
         })
     }
 

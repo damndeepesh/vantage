@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `[policy]` in `.vantage.toml`: default gate, key-size floor and denied algorithms
 - Python detector (experimental): cryptography, PyCryptodome, hashlib, paramiko, PyJWT
 - Rules: `crypto.SHA1`/`MD5`, ML-DSA x509 constants, x/crypto/ssh algorithm constants, go-jose and golang-jwt algorithms
 - `--fail-on weak` and parameter-aware weakness (RSA/DH/DSA < 2048 bits, curves < 224 bits)

@@ -190,6 +190,22 @@ fn finish(
         }
     };
     suppress::apply(&mut report, &config, &suppress::today());
+    config.policy.apply(&mut report.findings);
+    // The command line wins over the policy file's default gate.
+    let gate = opts.fail_on.or_else(|| {
+        config
+            .policy
+            .fail_on
+            .as_deref()
+            .and_then(|v| FailOn::from_str(v, true).ok())
+    });
+    if gate.is_some() && opts.fail_on.is_none() && opts.baseline.is_none() {
+        let _ = writeln!(
+            err,
+            "vantage: note: policy.fail_on is set but no --baseline was given; \
+             without a baseline \"new\" is undefined, so nothing can fail"
+        );
+    }
 
     // The baseline records every finding, suppressed or not, so a
     // suppression expiring later shows up as new, not silently.
@@ -240,16 +256,19 @@ fn finish(
         );
         return EXIT_PARTIAL;
     }
-    let failing = opts.fail_on.is_some_and(|rule| {
-        report.findings.iter().any(|f| {
-            f.suppression.is_none()
-                && match rule {
-                    FailOn::Any => true,
-                    FailOn::Vulnerable => f.exposure == QuantumExposure::Vulnerable,
-                    FailOn::Weak => policy::is_weak(registry, f),
-                }
-        })
-    });
+    let failing = (opts.baseline.is_some() || opts.fail_on.is_some())
+        .then_some(gate)
+        .flatten()
+        .is_some_and(|rule| {
+            report.findings.iter().any(|f| {
+                f.suppression.is_none()
+                    && match rule {
+                        FailOn::Any => true,
+                        FailOn::Vulnerable => f.exposure == QuantumExposure::Vulnerable,
+                        FailOn::Weak => policy::is_weak(registry, f),
+                    }
+            })
+        });
     if failing {
         let _ = writeln!(err, "vantage: new findings match --fail-on");
         return EXIT_POLICY;

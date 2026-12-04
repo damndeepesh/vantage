@@ -86,6 +86,57 @@ pub fn nist_quantum_level(registry: &Registry, finding: &Finding) -> Option<u8> 
         .and_then(|f| f.nist_quantum_level)
 }
 
+/// The `[policy]` table of `.vantage.toml`: a repository's own rules on top of the built-in ones.
+#[derive(Debug, Default, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PolicyConfig {
+    /// Default gate (`vulnerable`, `weak` or `any`); the command line wins. Needs a baseline.
+    pub fail_on: Option<String>,
+    /// Raise the floor for RSA, DH and DSA key sizes above NIST's 2048 (for example 3072).
+    pub min_key_bits: Option<u32>,
+    /// Algorithms this repository forbids outright, by name (`sha1`, `rsa`, `3des` ...).
+    #[serde(default)]
+    pub deny: Vec<String>,
+}
+
+impl PolicyConfig {
+    /// Reject values that cannot mean what the author intended.
+    pub fn validate(&self) -> Result<(), String> {
+        if let Some(rule) = &self.fail_on
+            && !["vulnerable", "weak", "any"].contains(&rule.as_str())
+        {
+            return Err(format!(
+                "policy.fail_on must be vulnerable, weak or any, got `{rule}`"
+            ));
+        }
+        if let Some(bits) = self.min_key_bits
+            && !(1024..=16384).contains(&bits)
+        {
+            return Err(format!(
+                "policy.min_key_bits {bits} is outside 1024..=16384"
+            ));
+        }
+        for name in &self.deny {
+            if name.trim().is_empty() || *name != name.to_ascii_lowercase() {
+                return Err(format!(
+                    "policy.deny entries are lowercase algorithm names, got `{name}`"
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// Mark findings this policy forbids; they then count as weak everywhere.
+    pub fn apply(&self, findings: &mut [Finding]) {
+        for f in findings {
+            let denied = self.deny.iter().any(|d| *d == f.algorithm.name());
+            let small = matches!(f.algorithm, Algorithm::Rsa | Algorithm::Dh | Algorithm::Dsa)
+                && matches!(&f.params.key_bits, Param::Known(b) if self.min_key_bits.is_some_and(|min| *b < min));
+            f.policy_weak = denied || small;
+        }
+    }
+}
+
 /// Smallest public-key size NIST still allows for RSA, DH and DSA (SP 800-131A Rev. 2).
 const MIN_FINITE_FIELD_BITS: u32 = 2048;
 /// Elliptic curves below 224 bits are not approved (SP 800-186); these names are the ones seen.
@@ -102,7 +153,7 @@ const WEAK_CURVES: [&str; 6] = [
 /// (MD5, SHA-1, DES, RC4 ...), or a known parameter is below NIST's floor. An unknown
 /// parameter never counts: that would be a guess.
 pub fn is_weak(registry: &Registry, finding: &Finding) -> bool {
-    if classify(registry, &finding.algorithm).classically_weak {
+    if finding.policy_weak || classify(registry, &finding.algorithm).classically_weak {
         return true;
     }
     let small_modulus =
@@ -174,6 +225,36 @@ mod tests {
         ec.params.curve = Param::Known("P-256".into());
         assert!(!is_weak(reg(), &ec));
         assert!(is_weak(reg(), &finding(Algorithm::Md5)));
+    }
+
+    #[test]
+    fn a_policy_file_can_raise_the_floor_and_deny_algorithms() {
+        let policy: PolicyConfig =
+            toml::from_str("min_key_bits = 3072\ndeny = [\"sha1\"]\nfail_on = \"weak\"").unwrap();
+        policy.validate().unwrap();
+        let mut rsa = finding(Algorithm::Rsa);
+        rsa.params.key_bits = Param::Known(2048);
+        let unknown = finding(Algorithm::Rsa);
+        let sha1 = finding(Algorithm::Sha1);
+        let mut aes = finding(Algorithm::Aes);
+        aes.params.key_bits = Param::Known(128);
+        let mut all = [rsa, unknown, sha1, aes];
+        policy.apply(&mut all);
+        let weak: Vec<_> = all.iter().map(|f| is_weak(reg(), f)).collect();
+        assert_eq!(
+            weak,
+            [true, false, true, false],
+            "unknown sizes are never guessed weak"
+        );
+        for bad in [
+            "fail_on = \"sometimes\"",
+            "min_key_bits = 10",
+            "deny = [\"SHA1\"]",
+            "nope = 1",
+        ] {
+            let parsed: Result<PolicyConfig, _> = toml::from_str(bad);
+            assert!(parsed.map_or(true, |p| p.validate().is_err()), "{bad}");
+        }
     }
 
     #[test]
