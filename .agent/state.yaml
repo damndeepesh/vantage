@@ -19,7 +19,7 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - blind labelling: scratchpad blind_out/batch0-4.json pending (agents resumed); run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012
+  - blind labelling: scratchpad blind_out/batch0-4.json batch0,1,4,5 done; batch2,3 pending; run scratchpad/tools/merge_blind.py, then `cargo run --example accuracy -- --blind`, adjudicate every UNRULED disagreement (a person/me, not the labeller), fix real misses, document numbers in bench/README + RESULTS + D-012
   - TLS cipher suites and x/crypto/ssh rules still open
   - owner: spot-check ~10% of bench/labels (fill `spot_check`); labels were seeded from detector output so treat precision as unaudited
   - a fresh untouched repo set for generalisation numbers (test split is not clean)
