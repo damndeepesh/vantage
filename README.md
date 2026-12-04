@@ -1,90 +1,88 @@
-# Vantage
+<h1 align="center">Vantage</h1>
 
-Find the cryptography a quantum computer could break, in your code and on your servers, and track the fix.
+<p align="center">
+  Find the cryptography a quantum computer could break, in your code and on your servers, and track the fix.
+</p>
+
+<p align="center">
+  <a href="https://github.com/damndeepesh/vantage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/damndeepesh/vantage/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <img alt="MSRV 1.88" src="https://img.shields.io/badge/rustc-1.88%2B-orange.svg">
+</p>
+
+Vantage is a command-line tool that builds a **cryptographic inventory**: which algorithms, key sizes and
+curves your source code and live endpoints use, and which of them are vulnerable to a future quantum
+computer or already weak today. It writes **JSON**, **SARIF 2.1.0** (GitHub code scanning) and a
+**CycloneDX 1.6 CBOM**.
+
+It reports only what it can resolve. A key size it cannot determine is `unknown`, never a guess, and its
+accuracy is measured and published rather than claimed.
 
 ## Why
-- Mandates are dated (US EO 14412: 2030/2031) but most teams have no inventory
-- Existing open scanners miss post-quantum algorithms and publish no accuracy
-- Vantage reports only what it can resolve and publishes its precision/recall
 
-## Quickstart
-Early build: the scan pipeline and JSON output work; language detectors land next (Go first). Build and run:
-```bash
-make build && ./target/release/vantage scan .
-```
-Exit codes: 0 complete, 1 failure, 3 partial scan (some files skipped; see `issues`).
+- Post-quantum migration deadlines are set (NIST IR 8547 deprecates RSA, ECDSA, ECDH and DH by 2030 and
+  disallows them by 2035), but most teams have no inventory to plan from.
+- General code scanners do not recognise post-quantum algorithms or hybrid key exchange, and rarely publish
+  how often they are wrong.
+- Vantage is built to run in CI: baselines, a PR gate, suppressions that need a reason, and machine-readable
+  output.
 
-## Using it in CI
+## Install
 
 ```sh
-vantage scan . --baseline-write vantage-baseline.json     # once, on the main branch
-vantage scan . --baseline vantage-baseline.json --fail-on vulnerable   # on every PR
+cargo install vantage-crypto          # installs the `vantage` binary
 ```
 
-Only findings that are new since the baseline are reported. Identity ignores file and line, so
-moving or reformatting code does not make old findings new. Exit codes: 0 ok, 1 error,
-3 incomplete scan, 4 new findings matched `--fail-on` (`vulnerable`, `weak` or `any`).
-`weak` is broken or disallowed today regardless of quantum computers: MD5, SHA-1, DES, RC4, RSA, DH or DSA with a known key below 2048 bits, EC curves below 224 bits. An unknown size is never counted as weak.
+Or build from source (Rust 1.88+):
 
-Suppress a finding with a reason, and optionally an expiry:
+```sh
+git clone https://github.com/damndeepesh/vantage && cd vantage
+make build && ./target/release/vantage --help
+```
+
+## Quickstart
+
+```sh
+vantage scan .                         # JSON to stdout
+vantage scan . --format sarif > vantage.sarif
+vantage scan . --format cbom  > cbom.json
+vantage probe example.com ssh://git.example.com --format sarif
+```
+
+Exit codes: `0` ok, `1` error, `2` usage, `3` incomplete scan (some files skipped; see `issues`),
+`4` new findings matched `--fail-on`.
+
+## What it finds
+
+| Source | Coverage | Measured accuracy |
+| --- | --- | --- |
+| **Go** | `crypto/*`, `x/crypto` (incl. ssh), go-jose, golang-jwt, age, nkeys, nacl/box, ML-KEM / ML-DSA, TLS cipher suites and curves, whole-literal SSH/JOSE names | 0 false positives; 82.1% in-scope recall on 5 repositories it had never seen (45.1% counting known gaps) |
+| **Python** (experimental) | `cryptography`, PyCryptodome, `hashlib`, `paramiko`, PyJWT | 0 false positives; **17.5% in-scope recall** on 4 repositories, so treat it as a partial inventory |
+| **TLS** | protocol versions, key-exchange groups incl. `X25519MLKEM768`, TLS 1.2 suites and server/client cipher preference, certificate chain | tested against real rustls servers |
+| **SSH** | key-exchange, host-key and legacy cipher lists | unit and loopback tests |
+| **SMTP / IMAP** | the same as TLS, after STARTTLS | loopback tests |
+
+Method, repositories and every ruling are in [`bench/README.md`](bench/README.md); what is not covered is in
+[`docs/COVERAGE.md`](docs/COVERAGE.md).
+
+## Use it in CI
+
+```sh
+vantage scan . --baseline-write vantage-baseline.json                    # once, on main
+vantage scan . --baseline vantage-baseline.json --fail-on vulnerable     # on every PR
+```
+
+Only findings that are new since the baseline are reported, and moving or reformatting code does not make
+old findings new. Suppress with a reason (and optional expiry) in code or in `.vantage.toml`:
 
 ```go
 // vantage:ignore go.rsa.GenerateKey reason="legacy HSM, ticket 42" expires=2027-03-01
 ```
 
-or in `.vantage.toml` at the scan root:
+Your own rules live in the same file (`[policy]`: `fail_on`, `min_key_bits`, `deny`). See
+[`docs/USAGE.md`](docs/USAGE.md).
 
-```toml
-[[suppress]]
-rule = "go.rsa.GenerateKey"
-path = "legacy/"            # a file, or a directory prefix ending in /
-reason = "vendored code"
-expires = "2027-03-01"
-```
-
-A suppression without a reason makes the scan incomplete (exit 3). An expired or unused one is
-reported on stderr and in the JSON `notes`. Suppressed findings stay in JSON and SARIF, marked;
-the CBOM leaves them out.
-
-## Policy file
-
-`.vantage.toml` at the scan root can carry your own rules next to the suppressions:
-
-```toml
-[policy]
-fail_on = "weak"          # default gate: vulnerable | weak | any (the --fail-on flag wins; needs a baseline)
-min_key_bits = 3072       # raise the RSA/DH/DSA floor above NIST's 2048
-deny = ["sha1", "3des"]   # algorithms this repository forbids outright
-```
-
-Denied algorithms and keys below the floor count as `weak`: SARIF level `error`, `classically_weak` in
-JSON, and `--fail-on weak`. An unknown key size is never treated as below the floor. A bad value is an
-error, not ignored. There is deliberately no built-in CNSA 2.0 profile: its dates apply to product
-categories, which a code finding cannot be mapped to, and NSA's own page could not be fetched
-automatically; set your organisation's floors here instead.
-
-## Languages
-
-- **Go**: measured. 0 false positives and 82.1% in-scope recall on five repositories it had never seen
-  (bench/README.md), with the remaining gaps listed in `docs/COVERAGE.md`.
-- **Python** (experimental): `cryptography`, PyCryptodome, `hashlib`, `paramiko` and PyJWT. Measured on 4
-  repositories (36 files hand-labelled blind, bench/python/): 0 false positives but only 17.5% in-scope
-  recall (44 found, 208 missed) and 11.3% overall. Treat it as a partial inventory, not a complete one.
-  Suppress with `# vantage:ignore <rule> reason="..."`.
-
-## Known limits
-
-- Python recall is low (above). Go recall is 53.3% overall on repositories it was tuned on and 45.1% on
-  repositories it had never seen; the gaps are listed in `docs/COVERAGE.md`.
-- Third-party crypto libraries are covered only where a rule exists (age, nkeys, nacl/box, go-jose,
-  golang-jwt, x/crypto/ssh). Algorithm names in strings are matched only when a whole literal is an
-  exact SSH or JOSE name, at low confidence.
-- IKEv2/IPsec endpoints are not probed.
-- `probe` reports what a server supports. For TLS 1.2 it also says whether the server or client chooses the
-  suite; it does not show what your particular client would negotiate.
-- There is no built-in CNSA 2.0 profile; use the policy file for your own rules.
-
-## GitHub Action
+### GitHub Action
 
 ```yaml
 permissions: {contents: read, security-events: write}
@@ -97,69 +95,46 @@ steps:
       fail-on: vulnerable
 ```
 
-It downloads that release, verifies its SHA-256, scans, uploads SARIF to code scanning and fails
-the job (exit 4) on new findings. Status: the scripts are tested locally and by a self-test
-workflow; no release has been published yet and the SARIF upload has not run against GitHub.
-
-## Use from AI agents (MCP)
-
-```sh
-claude mcp add vantage -- vantage mcp --root .                    # scan tool only
-claude mcp add vantage -- vantage mcp --root . --allow-file hosts.txt   # plus the probe tool
-```
-
-`vantage mcp` speaks the Model Context Protocol over stdio and runs the same engine as the CLI, so
-an agent gets deterministic findings instead of guessing from source. Scans cannot leave `--root`
-(`..` and symlinks included), results are capped at 200 findings with counts, and the probe tool
-does not exist unless you pass an allow-list. `integrations/agent-skill/SKILL.md` is a ready
-skill that tells an agent when and how to use it.
+It downloads that release, verifies its SHA-256 (and build attestation when `gh` is present), scans,
+uploads SARIF to code scanning and fails the job on new findings.
 
 ## Probing live endpoints
 
 ```sh
-vantage probe example.com ssh://git.example.com smtp://mail.example.com --format sarif
+vantage probe example.com ssh://git.example.com smtp://mail.example.com
 ```
 
-Targets are `host[:port]`, `tls://`, `ssh://`, `smtp://` or `imap://` (default ports 443, 22, 587
-and 143; SMTP and IMAP are upgraded with STARTTLS first). For TLS it reports:
+Only probe hosts you are authorised to test. There are no ranges or port scans, at most 64 explicit targets,
+sequential connections with a pause, one deadline per connection, and no application data sent.
+`--allow-file` restricts a run to listed hosts. A probe reports what a **server supports**, not what your
+client would negotiate. Full details and limits: [`docs/USAGE.md`](docs/USAGE.md).
 
-- the protocol versions, and which key-exchange groups the server accepts, including the
-  post-quantum hybrids (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) and the
-  draft pure ML-KEM groups;
-- which TLS 1.2 cipher suites it accepts;
-- the certificate chain it sends: public-key algorithm and size or curve, signature algorithm,
-  and a separate finding when a SHA-1 or MD5 signature is used.
+## Use from AI agents (MCP)
 
-For SSH it reads the server's key-exchange, host-key and legacy cipher lists. Baselines,
-`--fail-on`, suppressions and all output formats work as for `scan`.
+```sh
+claude mcp add vantage -- vantage mcp --root .
+```
 
-Only probe hosts you are authorized to test. There are no ranges or port scans (at most 64
-explicit targets), connections are sequential with a pause (`--delay-ms`) and one overall deadline
-per connection (`--timeout-ms`), and no application data is sent. `--allow-file FILE` lists the
-hosts a run may touch (`host`, `host:port`, `*.domain`, `#` comments); any other target stops the
-run before a connection is made.
+`vantage mcp` serves the same engine over the Model Context Protocol (stdio), so an agent gets
+deterministic findings instead of guessing from source. Scans cannot leave `--root`, results are capped,
+and the probe tool exists only with an allow-list. A ready skill is in
+[`integrations/agent-skill/SKILL.md`](integrations/agent-skill/SKILL.md).
 
-Limits, stated plainly:
-- A server lists what it supports, not what a particular client would negotiate. For TLS 1.2 the probe
-  does measure whether the server or the client decides between acceptable suites (stderr note, and the
-  server's first choice); it does not do this for TLS 1.3 groups or SSH.
-- The certificate is read with a client that offers classical key-exchange groups only. A server
-  that accepts only post-quantum key exchange yields no certificate; the run says so in `notes`.
-  Servers that require a client certificate, and endpoints that speak only TLS 1.0 or 1.1, are
-  reported the same way.
-- Certificates are not validated (an inventory must see expired, self-signed and weak ones).
-  RSASSA-PSS signatures are reported as RSA without decoding their hash, so a SHA-1 PSS
-  signature is not flagged.
-- A mail server is probed over roughly 35 short connections (STARTTLS is repeated for each); a
-  server that rate-limits mid-run keeps what was learned and the run says it may be incomplete.
-- IKEv2 (UDP), other STARTTLS protocols and ports are not covered.
+## Known limits
 
-## Features (planned, see ROADMAP.md)
-- Source detection, TLS/SSH endpoint probe, CBOM (CycloneDX) + SARIF output, PR diff, policy packs
+- Python recall is low (above). Go recall is 53.3% overall on repositories it was tuned on.
+- Third-party libraries are covered only where a rule exists. Algorithm names in strings are matched only
+  when the whole literal is an exact SSH or JOSE name, at low confidence.
+- IKEv2/IPsec endpoints are not probed.
+- No built-in CNSA 2.0 profile; set your own floors in the policy file.
+- Vantage never claims code is "quantum-safe". It produces an inventory and evidence.
 
-## Docs
-- Architecture: ARCHITECTURE.md
-- Contributing: CONTRIBUTING.md
+## Documentation
+
+[Usage](docs/USAGE.md) · [Architecture](ARCHITECTURE.md) · [Coverage](docs/COVERAGE.md) ·
+[Benchmarks](bench/README.md) · [Design decisions](DESIGN_DECISIONS.md) · [Security policy](SECURITY.md) ·
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## License
-Apache-2.0 © 2026 Deepesh Gupta
+
+Apache-2.0. See [LICENSE](LICENSE).
