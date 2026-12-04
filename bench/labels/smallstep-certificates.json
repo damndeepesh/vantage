@@ -25,6 +25,13 @@
     },
     {
       "file": "acme/challenge.go",
+      "line": 1796,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "acme/challenge.go",
       "line": 1800,
       "rule_id": "go.ecdsa.VerifyASN1",
       "verdict": "tp"
@@ -1892,6 +1899,34 @@
       "rule_id": "go.x509.Ed25519",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 358,
+      "rule_id": "go.elliptic.P224",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 360,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 362,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "test/integration/scep/internal/x509/x509.go",
+      "line": 364,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "test/integration/scep/windows_go1.23_test.go",

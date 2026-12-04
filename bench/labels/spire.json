@@ -273,6 +273,20 @@
     },
     {
       "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 320,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
+      "line": 322,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/base/keymanagerbase.go",
       "line": 346,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -342,6 +356,20 @@
       "params": {
         "key_bits": "4096"
       }
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 54,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
+      "line": 55,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "pkg/agent/plugin/keymanager/test/keymanagertest.go",
@@ -1268,6 +1296,27 @@
       "verdict": "tp"
     },
     {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 774,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 778,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/api/svid/v1/service.go",
+      "line": 782,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "pkg/server/api/svid/v1/service_test.go",
       "line": 1094,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -1555,6 +1604,20 @@
     },
     {
       "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 320,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
+      "line": 322,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/base/keymanagerbase.go",
       "line": 346,
       "rule_id": "go.rsa.GenerateKey",
       "verdict": "tp",
@@ -1783,12 +1846,40 @@
     },
     {
       "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1977,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
+      "line": 1979,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/kmip/kmip_test.go",
       "line": 1981,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
       "params": {
         "curve": "unknown"
       }
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 48,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",
+      "line": 49,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "pkg/server/plugin/keymanager/test/keymanagertest.go",

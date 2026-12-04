@@ -265,6 +265,27 @@
     },
     {
       "file": "csr/csr.go",
+      "line": 89,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr.go",
+      "line": 91,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr.go",
+      "line": 93,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr.go",
       "line": 97,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -354,6 +375,27 @@
       "rule_id": "go.x509.MarshalECPrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 293,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 295,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "csr/csr_test.go",
+      "line": 297,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "csr/csr_test.go",
@@ -608,6 +650,13 @@
     },
     {
       "file": "helpers/helpers.go",
+      "line": 566,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "helpers/helpers.go",
       "line": 567,
       "rule_id": "go.x509.ECDSAWithSHA512",
       "verdict": "tp",
@@ -615,10 +664,24 @@
     },
     {
       "file": "helpers/helpers.go",
+      "line": 568,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "helpers/helpers.go",
       "line": 569,
       "rule_id": "go.x509.ECDSAWithSHA384",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "helpers/helpers.go",
+      "line": 570,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "helpers/helpers.go",
@@ -1199,6 +1262,13 @@
       "verdict": "tp"
     },
     {
+      "file": "scan/crypto/tls/handshake_server_test.go",
+      "line": 1054,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "scan/crypto/tls/key_agreement.go",
       "line": 76,
       "rule_id": "go.rsa.EncryptPKCS1v15",
@@ -1215,6 +1285,27 @@
       "line": 101,
       "rule_id": "go.md5.New",
       "verdict": "tp"
+    },
+    {
+      "file": "scan/crypto/tls/key_agreement.go",
+      "line": 161,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "scan/crypto/tls/key_agreement.go",
+      "line": 163,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "scan/crypto/tls/key_agreement.go",
+      "line": 165,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "scan/crypto/tls/key_agreement.go",
@@ -1488,6 +1579,13 @@
     },
     {
       "file": "signer/signer.go",
+      "line": 168,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "signer/signer.go",
       "line": 169,
       "rule_id": "go.x509.ECDSAWithSHA256",
       "verdict": "tp",
@@ -1495,10 +1593,24 @@
     },
     {
       "file": "signer/signer.go",
+      "line": 170,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "signer/signer.go",
       "line": 171,
       "rule_id": "go.x509.ECDSAWithSHA384",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "signer/signer.go",
+      "line": 172,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "signer/signer.go",
@@ -1566,6 +1678,27 @@
       "rule_id": "go.x509.MarshalPKCS1PrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "transport/kp/key_provider.go",
+      "line": 221,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "transport/kp/key_provider.go",
+      "line": 223,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "transport/kp/key_provider.go",
+      "line": 225,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "transport/kp/key_provider.go",
@@ -1665,6 +1798,27 @@
       "rule_id": "go.x509.ECDSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ubiquity/performance.go",
+      "line": 35,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ubiquity/performance.go",
+      "line": 37,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ubiquity/performance.go",
+      "line": 39,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "ubiquity/performance.go",
@@ -1770,6 +1924,27 @@
       "rule_id": "go.x509.ECDSA",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "ubiquity/ubiquity_crypto.go",
+      "line": 71,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ubiquity/ubiquity_crypto.go",
+      "line": 73,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ubiquity/ubiquity_crypto.go",
+      "line": 75,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "ubiquity/ubiquity_crypto.go",

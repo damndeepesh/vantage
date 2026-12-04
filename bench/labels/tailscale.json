@@ -127,6 +127,13 @@
     },
     {
       "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
+      "line": 183,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ssh-auth-none-demo/ssh-auth-none-demo.go",
       "line": 184,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -501,6 +508,13 @@
     },
     {
       "file": "ssh/tailssh/hostkeys.go",
+      "line": 161,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "ssh/tailssh/hostkeys.go",
       "line": 162,
       "rule_id": "go.ecdsa.GenerateKey",
       "verdict": "tp",
@@ -592,6 +606,13 @@
       "verdict": "tp"
     },
     {
+      "file": "tempfork/acme/jws_test.go",
+      "line": 535,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "tempfork/sshtest/ssh/certs_test.go",
       "line": 302,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -650,6 +671,27 @@
     },
     {
       "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 445,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 446,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
+      "line": 447,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/kex.go",
       "line": 467,
       "rule_id": "go.curve25519.ScalarBaseMult",
       "verdict": "tp",
@@ -701,9 +743,58 @@
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 732,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 751,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 753,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 755,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
       "line": 807,
       "rule_id": "go.ecdsa.Verify",
       "verdict": "tp"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 861,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",
@@ -730,6 +821,27 @@
       "rule_id": "go.x509.ParseECPrivateKey",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1429,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1431,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "tempfork/sshtest/ssh/keys.go",
+      "line": 1433,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "tempfork/sshtest/ssh/keys.go",

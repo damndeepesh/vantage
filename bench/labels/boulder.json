@@ -268,6 +268,69 @@
       }
     },
     {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 16,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 16,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 17,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 17,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 18,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 18,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 23,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 24,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "cmd/ceremony/ecdsa.go",
+      "line": 25,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "cmd/ceremony/ecdsa_test.go",
       "line": 43,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -579,6 +642,48 @@
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
     },
     {
+      "file": "goodkey/good_key.go",
+      "line": 234,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 236,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 238,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 349,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 349,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key.go",
+      "line": 349,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "goodkey/good_key_test.go",
       "line": 126,
       "rule_id": "go.rsa.GenerateKey",
@@ -595,6 +700,34 @@
       "params": {
         "curve": "unknown"
       }
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 142,
+      "rule_id": "go.elliptic.P224",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 146,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 147,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "goodkey/good_key_test.go",
+      "line": 148,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "goodkey/good_key_test.go",
@@ -869,6 +1002,13 @@
     },
     {
       "file": "issuance/issuer.go",
+      "line": 321,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "issuance/issuer.go",
       "line": 322,
       "rule_id": "go.x509.ECDSA",
       "verdict": "tp",
@@ -880,6 +1020,13 @@
       "rule_id": "go.x509.ECDSAWithSHA256",
       "verdict": "tp",
       "note": "x509 rule batch: labelled mechanically after the rule was added; validated by blind sample, not by reading each"
+    },
+    {
+      "file": "issuance/issuer.go",
+      "line": 323,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "issuance/issuer.go",
@@ -914,6 +1061,13 @@
       }
     },
     {
+      "file": "issuance/issuer_test.go",
+      "line": 251,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
       "file": "linter/config_test.go",
       "line": 23,
       "rule_id": "go.ecdsa.GenerateKey",
@@ -939,6 +1093,13 @@
       "params": {
         "curve": "unknown"
       }
+    },
+    {
+      "file": "linter/linter_test.go",
+      "line": 41,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "linter/linter_test.go",
@@ -1000,6 +1161,13 @@
     },
     {
       "file": "linter/lints/cpcps/lint_cross_certified_subordinate_ca_certificate.go",
+      "line": 175,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_cross_certified_subordinate_ca_certificate.go",
       "line": 189,
       "rule_id": "go.ecdh.P384",
       "verdict": "tp",
@@ -1018,12 +1186,40 @@
     },
     {
       "file": "linter/lints/cpcps/lint_root_ca_certificate.go",
+      "line": 155,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_root_ca_certificate.go",
       "line": 169,
       "rule_id": "go.ecdh.P384",
       "verdict": "tp",
       "params": {
         "curve": "P-384"
       }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_root_ca_certificate_test.go",
+      "line": 116,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_root_ca_certificate_test.go",
+      "line": 170,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 263,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
@@ -1036,12 +1232,26 @@
     },
     {
       "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 266,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
       "line": 268,
       "rule_id": "go.ecdh.P384",
       "verdict": "tp",
       "params": {
         "curve": "P-384"
       }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
+      "line": 269,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "linter/lints/cpcps/lint_subscriber_server_certificate.go",
@@ -1054,12 +1264,33 @@
     },
     {
       "file": "linter/lints/cpcps/lint_tls_subordinate_ca_certificate.go",
+      "line": 175,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_tls_subordinate_ca_certificate.go",
       "line": 189,
       "rule_id": "go.ecdh.P384",
       "verdict": "tp",
       "params": {
         "curve": "P-384"
       }
+    },
+    {
+      "file": "linter/lints/cpcps/lint_tls_subordinate_ca_certificate_test.go",
+      "line": 102,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "linter/lints/cpcps/lint_tls_subordinate_ca_certificate_test.go",
+      "line": 345,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "mocks/sa.go",
@@ -1094,6 +1325,34 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkcs11helpers/helpers.go",
+      "line": 172,
+      "rule_id": "go.elliptic.P224",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkcs11helpers/helpers.go",
+      "line": 173,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkcs11helpers/helpers.go",
+      "line": 174,
+      "rule_id": "go.elliptic.P384",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "pkcs11helpers/helpers.go",
+      "line": 175,
+      "rule_id": "go.elliptic.P521",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "pkcs11helpers/helpers_test.go",
@@ -1891,6 +2150,20 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 351,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
+    },
+    {
+      "file": "wfe2/verify_test.go",
+      "line": 360,
+      "rule_id": "go.elliptic.P256",
+      "verdict": "tp",
+      "note": "elliptic curve value rule batch: labelled mechanically after the rule was added; 12-line sample read"
     },
     {
       "file": "wfe2/wfe_test.go",
