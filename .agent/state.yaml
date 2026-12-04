@@ -32,6 +32,7 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
+  - Release plan (2026-12-04, awaiting owner): create remote + OK to push; squash wip; PRs with /code-review; CI + tag v0.1.0; verify Action + SARIF upload live; install path (binary/brew/cargo); README quickstart + sample report; test on 3 real repos; claude-security pass; then interviews. Owner decisions: site/, README line 25 copyright, label spot-check
   - buyer interviews (owner), squash wip commits, decide site/, README copyright, label spot-check, Python labelled corpus
   - Priority order (2026-12-04): 1 buyer interviews 2 GitHub Action + real SARIF upload + release pipeline 3 thin MCP/skill wrapper 4 fresh-repo recall 5 coverage gaps (JOSE, OpenPGP, x/crypto/ssh) 6 policy pack v1 7 hardening (fuzz, perf, SECURITY.md, claude-security) 8 second language 9 IKEv2; pause new probe/scanner features. Owner open: site/ fate, README copyright line 25, label spot-check
   - Strategy check 2026-12-04 (web search, summaries only, unverified repos): LLM agent skills commoditize 'find crypto in code'; defensible = published accuracy, CI baseline/diff, evidence/policy, live TLS/SSH probe. Competitors: IBM CBOMkit/sonar-cryptography, Keylens, pqc-posture (has MCP), Trivy; funded QIZ $17M, Q.security $11.5M, QuSecure $28M. Recommendation: TLS/SSH probe + thin MCP/skill wrapper + 5-10 buyer calls before more languages; owner to choose probe vs /founder run
