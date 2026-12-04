@@ -10,11 +10,11 @@ Pipeline: walk targets → detectors → normalized findings → writers (CBOM/S
 | walk | file discovery: .gitignore, skips .git, no symlinks, sorted, size limit | none |
 | detector | `Detector` trait + scan engine (reads files, applies policy, collects issues) | finding, registry, policy, walk |
 | detectors/source | tree-sitter queries per language/library API (Go first) | finding |
-| detectors/tls | raw ClientHello probe, reads ServerHello group | finding |
+| probe | live endpoints: hand-built TLS ClientHellos (versions, groups, suites), SSH KEXINIT reader; explicit targets only, deadline-bounded (D-016) | finding, detectors (suite-name parsing) |
 | output | writers: JSON, SARIF 2.1.0, CBOM 1.6 | finding, registry, policy |
 | registry | algorithm families and PQ parameter sets as embedded versioned data (`data/algorithms.json`) | finding |
 | policy | derives exposure, transition dates and NIST level from the registry; milestone mapping later | finding, registry |
-| diff | baseline vs current findings | finding |
+| baseline, suppress | baseline identity and diff (fingerprint + ordinal); inline and `.vantage.toml` suppressions with reasons and expiry (D-015) | finding, detector |
 | bench | accuracy harness: `// want:` labels, scoring, real-repo corpus, regression gate; library code, not used by `vantage scan` (data in `bench/`) | finding, detector, detectors, registry |
 | cli | clap commands, exit codes | all |
 
