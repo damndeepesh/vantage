@@ -1,7 +1,7 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/blind-benchmark
-task: "Blind benchmark first run done (72 files, 18 repos, 6 holdout). 102 agreed uses, 0 FP/FN ruled, but 357 labeller-only + 2 detector-only disagreements are UNADJUDICATED. Do not quote 100% recall."
+task: "Blind benchmark adjudicated: 104 agreed TP, 0 FP, 0 in-scope FN, 323 known gaps => overall recall incl. gaps 24.4% (honest headline). Fixing stale-ruling bookkeeping; next write numbers into bench/README + RESULTS + D-012, then cover known gaps"
 status: in_progress
 plan: null
 done:

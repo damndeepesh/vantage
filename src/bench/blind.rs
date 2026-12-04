@@ -272,17 +272,28 @@ pub fn evaluate(root: &Path, labels: &BlindLabels) -> Result<BlindEval, BenchErr
         let (agreed, disagreements) = compare(&lf.file, &findings, &lf.uses);
         counts.tp += agreed;
         for d in disagreements {
-            let ruling = labels.adjudications.iter().enumerate().find(|(_, a)| {
+            let matching = |a: &Adjudication| {
                 a.file == d.file
                     && a.algorithm == d.algorithm
                     && a.side == d.side
                     && a.line.abs_diff(d.line) <= LINE_TOLERANCE
-            });
-            let Some((idx, a)) = ruling else {
+            };
+            // Every ruling that covers this disagreement counts as used; the nearest decides.
+            for (i, a) in labels.adjudications.iter().enumerate() {
+                if matching(a) {
+                    used.insert(i);
+                }
+            }
+            let ruling = labels
+                .adjudications
+                .iter()
+                .enumerate()
+                .filter(|(_, a)| matching(a))
+                .min_by_key(|(_, a)| a.line.abs_diff(d.line));
+            let Some((_, a)) = ruling else {
                 unadjudicated.push(d);
                 continue;
             };
-            used.insert(idx);
             match (d.side, a.ruling) {
                 (_, Ruling::OutOfScope) => {}
                 (Side::LabellerOnly, Ruling::KnownGap) => known_gaps += 1,
