@@ -6,11 +6,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 ### Added
 - Python detector (experimental): cryptography, PyCryptodome, hashlib, paramiko, PyJWT
 - Rules: `crypto.SHA1`/`MD5`, ML-DSA x509 constants, x/crypto/ssh algorithm constants, go-jose and golang-jwt algorithms
-
-### Fixed
-- Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use
-
-### Added
 - `--fail-on weak` and parameter-aware weakness (RSA/DH/DSA < 2048 bits, curves < 224 bits)
 - `vantage mcp`: MCP server (scan, and probe when an allow-list is given) and an agent skill
 - GitHub Action (`action.yml`), release workflow with checksums and provenance, `cargo deny`/`audit` in CI, pinned workflow actions
@@ -24,8 +19,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - `--format cbom` (CycloneDX 1.6 cryptographic-asset components with occurrences); CBOM and SARIF output are validated against the official schemas in tests
 - `--format sarif` (SARIF 2.1.0, 5,000-result cap, skipped files as notifications)
 - Initial project scaffold
-
-### Fixed
 - Go detector: files using Go 1.26 `new(expr)` no longer make the scan partial; a parse fallback handles them (199 -> 1 affected files on the benchmark corpus, the remaining one is invalid Go)
 - Go detector: `crypto/x509` algorithm constants (`SHA256WithRSA`, `ECDSAWithSHA384`, `PureEd25519`, `x509.RSA`, ...) and RSA/EC key parse and marshal helpers; 620 new findings on the benchmark corpus
 - Go detector: ML-DSA (`crypto/mldsa`) is now detected (GenerateKey, NewPrivateKey, NewPublicKey, Verify, with parameter set), as are `ecdsa.ParseUncompressedPublicKey` and `elliptic.GenerateKey`
@@ -34,3 +27,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - `vantage scan <path>` with JSON output (schema v1), `.gitignore`-aware file walker, `Detector` interface and scan engine; exit codes 0 complete, 1 failure, 3 partial scan
 - Algorithm registry (`data/algorithms.json`, 18 families, 18 post-quantum parameter sets) with validation, and policy deriving quantum exposure, NIST level and IR 8547 transition years
 - Finding model: `Param<T>` (known or unknown), algorithm family, usage, confidence, location, stable fingerprint, deterministic sort
+
+### Fixed
+- Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use
