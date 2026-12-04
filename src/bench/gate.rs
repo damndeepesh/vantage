@@ -72,14 +72,14 @@ pub fn check(split: &str, scores: &Scores, baseline: &Baseline) -> Vec<String> {
             "{split}: no baseline recorded (run with --write-baseline)"
         )];
     };
-    if let Some(p) = scores.overall.precision() {
-        if p < PRECISION_FLOOR {
-            out.push(format!(
-                "{split}: precision {:.1}% is below the {:.0}% floor",
-                p * 100.0,
-                PRECISION_FLOOR * 100.0
-            ));
-        }
+    if let Some(p) = scores.overall.precision()
+        && p < PRECISION_FLOOR
+    {
+        out.push(format!(
+            "{split}: precision {:.1}% is below the {:.0}% floor",
+            p * 100.0,
+            PRECISION_FLOOR * 100.0
+        ));
     }
     if scores.overall.fp > base.fp {
         out.push(format!(

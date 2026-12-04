@@ -170,11 +170,11 @@ fn finish(
 
     // The baseline records every finding, suppressed or not, so a
     // suppression expiring later shows up as new, not silently.
-    if let Some(file) = &opts.baseline_write {
-        if let Err(e) = Baseline::from_findings(&report.findings).save(file) {
-            let _ = writeln!(err, "vantage: {e}");
-            return EXIT_FAILURE;
-        }
+    if let Some(file) = &opts.baseline_write
+        && let Err(e) = Baseline::from_findings(&report.findings).save(file)
+    {
+        let _ = writeln!(err, "vantage: {e}");
+        return EXIT_FAILURE;
     }
     if let Some(file) = &opts.baseline {
         let base = match Baseline::load(file) {

@@ -70,13 +70,13 @@ pub fn probe_all(
         .map(|t| parse_endpoint(t))
         .collect::<Result<_, _>>()?;
     // Check everything before the first connection: a forbidden host stops the run.
-    if let Some(allow) = &opts.allow {
-        if let Some((_, t)) = endpoints.iter().find(|(_, t)| !allow.allows(t)) {
-            return Err(ProbeError::BadTarget(format!(
-                "{} is not on the allow list",
-                t.display()
-            )));
-        }
+    if let Some(allow) = &opts.allow
+        && let Some((_, t)) = endpoints.iter().find(|(_, t)| !allow.allows(t))
+    {
+        return Err(ProbeError::BadTarget(format!(
+            "{} is not on the allow list",
+            t.display()
+        )));
     }
     let mut report = ScanReport::default();
     for (i, (proto, target)) in endpoints.iter().enumerate() {

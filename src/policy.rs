@@ -76,10 +76,10 @@ fn from_family(family: &Family, exposure: QuantumExposure) -> Classification<'_>
 /// CycloneDX `nistQuantumSecurityLevel` for a finding: the parameter set's
 /// category when it is named and known, else the family's level.
 pub fn nist_quantum_level(registry: &Registry, finding: &Finding) -> Option<u8> {
-    if let Param::Known(name) = &finding.params.parameter_set {
-        if let Some(set) = registry.parameter_set(name) {
-            return Some(set.nist_category);
-        }
+    if let Param::Known(name) = &finding.params.parameter_set
+        && let Some(set) = registry.parameter_set(name)
+    {
+        return Some(set.nist_category);
     }
     family_id(&finding.algorithm)
         .and_then(|id| registry.family(&id))

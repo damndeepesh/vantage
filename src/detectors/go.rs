@@ -39,12 +39,11 @@ impl Detector for GoDetector {
             // tree-sitter-go (0.25, the newest) predates Go 1.26 `new(expr)`.
             // Retry with `new(` spelled as a same-length call so every byte
             // offset, and therefore every line and snippet, stays valid.
-            if let Some(retry) = rewrite_new_calls(source) {
-                if let Some(second) = parser.parse(&retry, None) {
-                    if !second.root_node().has_error() {
-                        tree = second;
-                    }
-                }
+            if let Some(retry) = rewrite_new_calls(source)
+                && let Some(second) = parser.parse(&retry, None)
+                && !second.root_node().has_error()
+            {
+                tree = second;
             }
         }
         let root = tree.root_node();
@@ -173,10 +172,10 @@ impl<'s> FileContext<'s> {
         let mut value_cursor = values_node.walk();
         let values: Vec<Node<'_>> = values_node.named_children(&mut value_cursor).collect();
         for (name, value) in names.iter().zip(values.iter()) {
-            if value.kind() == "int_literal" {
-                if let Some(n) = parse_go_int(self.text(*value)) {
-                    self.consts.insert(self.text(*name).to_string(), n);
-                }
+            if value.kind() == "int_literal"
+                && let Some(n) = parse_go_int(self.text(*value))
+            {
+                self.consts.insert(self.text(*name).to_string(), n);
             }
         }
     }
