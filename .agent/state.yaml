@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
 branch: feature/probe-certs
-task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP STARTTLS, --allow-file (D-017); real-stack tests on rustls loopback; checked on cloudflare.com + github.com. Next: one code-review pass, then thin MCP/skill wrapper, GitHub Action, buyer interviews, fresh-repo recall measure, IKEv2"
+task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP STARTTLS, --allow-file (D-017); real-stack tests on rustls loopback; checked on cloudflare.com + github.com. Next: thin MCP/skill wrapper, GitHub Action, buyer interviews, fresh-repo recall measure, IKEv2"
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - code-review (high) of probe-certs: fixed deadline starts after connect, multi-address connect, write deadlines, partial results kept on mid-run failure (failed_exchanges note), strict SMTP keyword/codes, [::1]443 rejected; PSS hash gap documented; 238 tests green
   - security review finding fixed: cert handshake reads now deadline-bounded (DeadlineStream), regression test
   - probe certs/STARTTLS/allow-list: src/probe/{cert,starttls,allow}.rs, tests/probe_tls.rs (rustls loopback server: versions, groups, suites, RSA/P-256/P-384/Ed25519 certs, SMTP STARTTLS, allow-list), fixtures tests/fixtures/certs (throwaway)
   - endpoint probe (src/probe/{wire,tls,ssh,mod}.rs): hand-built ClientHello + HRR group probing, SSH KEXINIT reader, deadline-bounded reads (security review finding fixed), 19 unit + 6 e2e tests, SARIF/CBOM schema-valid; sntrup classified as PQ component

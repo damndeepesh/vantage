@@ -93,6 +93,13 @@ pub fn probe_all(
                     Ok(r) => {
                         report.files_scanned += 1;
                         report.findings.extend(tls::findings(&path, &symbol, &r));
+                        if r.failed_exchanges > 0 {
+                            report.notes.push(format!(
+                                "{path}: {} probe connection(s) failed after the first answered \
+                                 (rate limit or reset?); results may be incomplete",
+                                r.failed_exchanges
+                            ));
+                        }
                         report.notes.push(format!(
                             "{path} offers {}",
                             if r.versions.is_empty() {
@@ -194,7 +201,16 @@ impl Target {
         }
         let (host, port) = if let Some(rest) = text.strip_prefix('[') {
             let (h, tail) = rest.split_once(']').ok_or_else(|| bad("missing `]`"))?;
-            (h, tail.strip_prefix(':'))
+            match tail {
+                "" => (h, None),
+                _ => (
+                    h,
+                    Some(
+                        tail.strip_prefix(':')
+                            .ok_or_else(|| bad("expected `:port` after `]`"))?,
+                    ),
+                ),
+            }
         } else if text.matches(':').count() > 1 {
             return Err(bad("wrap an IPv6 address in brackets"));
         } else {
@@ -257,26 +273,72 @@ impl TcpTransport {
 }
 
 /// Resolve and connect, then run the STARTTLS exchange when the target needs one.
-/// The returned stream has its write timeout set; reads are bounded by `deadline`.
+///
+/// Each resolved address (at most 4, so a blackholed IPv6 address does not hide a working
+/// IPv4 one) gets an equal share of `timeout` to connect. The returned deadline starts
+/// after the connection is made and covers STARTTLS and everything that follows, so a slow
+/// connect cannot make a healthy server look silent.
 pub(crate) fn connect(
     target: &Target,
     timeout: Duration,
     starttls: Option<Starttls>,
-    deadline: Instant,
-) -> Result<TcpStream, ProbeError> {
-    let addr = (target.host.as_str(), target.port)
+) -> Result<(TcpStream, Instant), ProbeError> {
+    let addrs: Vec<_> = (target.host.as_str(), target.port)
         .to_socket_addrs()
         .map_err(|e| ProbeError::Unreachable(format!("cannot resolve {}: {e}", target.host)))?
-        .next()
-        .ok_or_else(|| ProbeError::Unreachable("no address".into()))?;
-    let mut stream = TcpStream::connect_timeout(&addr, timeout)
-        .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
-    let _ = stream.set_write_timeout(Some(timeout));
+        .take(4)
+        .collect();
+    if addrs.is_empty() {
+        return Err(ProbeError::Unreachable("no address".into()));
+    }
+    let share = (timeout / u32::try_from(addrs.len()).unwrap_or(1)).max(Duration::from_millis(250));
+    let mut last = String::new();
+    let mut connected = None;
+    for addr in &addrs {
+        match TcpStream::connect_timeout(addr, share.min(timeout)) {
+            Ok(s) => {
+                connected = Some(s);
+                break;
+            }
+            Err(e) => last = e.to_string(),
+        }
+    }
+    let mut stream = connected.ok_or(ProbeError::Unreachable(last))?;
+    let deadline = Instant::now() + timeout;
     if let Some(kind) = starttls {
         starttls::negotiate(kind, &mut stream, deadline)
             .map_err(|e| ProbeError::Unreachable(format!("STARTTLS: {e}")))?;
     }
-    Ok(stream)
+    Ok((stream, deadline))
+}
+
+/// One write that cannot outlast `deadline` (the write-side twin of [`read_by`]).
+pub(crate) fn write_by(
+    stream: &mut TcpStream,
+    deadline: Instant,
+    buf: &[u8],
+) -> std::io::Result<usize> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err(std::io::ErrorKind::TimedOut.into());
+    }
+    let _ = stream.set_write_timeout(Some(left)); // see `read_by`
+    stream.write(buf)
+}
+
+/// Write all of `data` before `deadline`.
+pub(crate) fn write_all_by(
+    stream: &mut TcpStream,
+    deadline: Instant,
+    mut data: &[u8],
+) -> std::io::Result<()> {
+    while !data.is_empty() {
+        match write_by(stream, deadline, data)? {
+            0 => return Err(std::io::ErrorKind::WriteZero.into()),
+            n => data = &data[n..],
+        }
+    }
+    Ok(())
 }
 
 /// One read that cannot outlast `deadline`: the socket timeout is reset to the time
@@ -290,7 +352,10 @@ pub(crate) fn read_by(
     if left.is_zero() {
         return Err(std::io::ErrorKind::TimedOut.into());
     }
-    stream.set_read_timeout(Some(left))?;
+    // macOS refuses to set a timeout (EINVAL) on a socket whose peer has already closed, even
+    // with bytes still buffered. The read then returns that data or EOF at once, so the failure
+    // is safe to ignore: the deadline check above still bounds every call that can block.
+    let _ = stream.set_read_timeout(Some(left));
     stream.read(buf)
 }
 
@@ -326,9 +391,8 @@ impl Transport for TcpTransport {
         if !self.first.replace(false) {
             std::thread::sleep(self.delay);
         }
-        let deadline = Instant::now() + self.timeout;
-        let mut stream = connect(&self.target, self.timeout, self.starttls, deadline)?;
-        if stream.write_all(request).is_err() {
+        let (mut stream, deadline) = connect(&self.target, self.timeout, self.starttls)?;
+        if write_all_by(&mut stream, deadline, request).is_err() {
             return Ok(Vec::new());
         }
         Ok(read_record(&mut stream, deadline))
@@ -420,6 +484,32 @@ mod tests {
             start.elapsed() < Duration::from_millis(1500),
             "{:?}",
             start.elapsed()
+        );
+    }
+
+    #[test]
+    fn a_dual_stack_name_connects_over_whichever_address_works() {
+        // `localhost` may resolve to ::1 first; the server listens on IPv4 only.
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let (mut s, _) = listener.accept().unwrap();
+            let mut b = [0u8; 8];
+            let _ = s.read(&mut b);
+            let _ = s.write_all(&[0x15, 3, 3, 0, 2, 2, 40]);
+        });
+        let t = TcpTransport::new(
+            Target {
+                host: "localhost".into(),
+                port,
+            },
+            Duration::from_secs(2),
+            Duration::ZERO,
+        );
+        let reply = t.exchange(b"x").unwrap();
+        assert_eq!(
+            wire::parse_reply(&reply),
+            wire::Reply::Alert { description: 40 }
         );
     }
 

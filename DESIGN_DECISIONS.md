@@ -171,3 +171,10 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   certificates of four key types, plus SMTP STARTTLS, and by hand against cloudflare.com and
   github.com on 2026-12-04.
 - The handshake socket is wrapped so every read inside `complete_io` is bounded by the one overall deadline (found by the automated security review; regression-tested with a drip-feeding server).
+- Review fixes (2026-12-04): the deadline now starts after the TCP connect (a slow connect no
+  longer makes a healthy server look silent); every resolved address, up to four, is tried with an
+  equal share of the timeout; writes are deadline-bound like reads; a failed connection after the
+  first answered counts as "not offered" and is reported, instead of discarding the result (matters
+  for rate-limited mail servers); the SMTP STARTTLS keyword and reply codes are matched strictly;
+  `[::1]443` is rejected instead of silently dropping the port. RSASSA-PSS hashes are a documented gap.
+

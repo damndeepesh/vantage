@@ -77,6 +77,10 @@ Limits, stated plainly:
   Servers that require a client certificate, and endpoints that speak only TLS 1.0 or 1.1, are
   reported the same way.
 - Certificates are not validated (an inventory must see expired, self-signed and weak ones).
+  RSASSA-PSS signatures are reported as RSA without decoding their hash, so a SHA-1 PSS
+  signature is not flagged.
+- A mail server is probed over roughly 35 short connections (STARTTLS is repeated for each); a
+  server that rate-limits mid-run keeps what was learned and the run says it may be incomplete.
 - IKEv2 (UDP), other STARTTLS protocols and ports are not covered.
 
 ## Features (planned, see ROADMAP.md)

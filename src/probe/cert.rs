@@ -69,7 +69,7 @@ impl Read for DeadlineStream {
 
 impl Write for DeadlineStream {
     fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.sock.write(buf)
+        super::write_by(&mut self.sock, self.deadline, buf)
     }
     fn flush(&mut self) -> std::io::Result<()> {
         self.sock.flush()
@@ -103,8 +103,7 @@ pub fn fetch(
     starttls: Option<Starttls>,
 ) -> Result<Vec<Vec<u8>>, ProbeError> {
     let fail = |why: String| ProbeError::Unreachable(why);
-    let deadline = Instant::now() + timeout;
-    let sock = super::connect(target, timeout, starttls, deadline)?;
+    let (sock, deadline) = super::connect(target, timeout, starttls)?;
     let mut sock = DeadlineStream { sock, deadline };
     let name = ServerName::try_from(target.host.clone())
         .map_err(|e| fail(format!("invalid server name: {e}")))?;
@@ -144,6 +143,8 @@ fn public_key(cert: &X509Certificate<'_>) -> Option<(Algorithm, Params)> {
     let oid = spki.algorithm.algorithm.to_id_string();
     let mut params = Params::unknown();
     let algorithm = match oid.as_str() {
+        // RSASSA-PSS keys carry no usable size in their parameters here: unknown, not guessed.
+        "1.2.840.113549.1.1.10" => Algorithm::Rsa,
         "1.2.840.113549.1.1.1" => {
             if let Ok(PublicKey::RSA(rsa)) = spki.parsed() {
                 params.key_bits = Param::Known(u32::try_from(rsa.key_size()).ok()?);

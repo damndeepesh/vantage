@@ -2,11 +2,10 @@
 //! the connection to TLS, then hand it to the TLS probe. Reads are bounded by the
 //! caller's deadline and one line never exceeds 2 KiB.
 
-use std::io::Write;
 use std::net::TcpStream;
 use std::time::Instant;
 
-use super::read_by;
+use super::{read_by, write_all_by};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Starttls {
@@ -38,25 +37,33 @@ fn read_line(stream: &mut TcpStream, deadline: Instant) -> Result<String, String
     }
 }
 
-/// An SMTP reply (possibly multi-line): its code and all its lines.
+/// An SMTP reply (possibly multi-line): its code and the text after the code of each line.
+/// Every line must carry the same code, or the reply is malformed.
 fn smtp_reply(stream: &mut TcpStream, deadline: Instant) -> Result<(String, Vec<String>), String> {
-    let mut lines = Vec::new();
+    let mut text = Vec::new();
+    let mut code = String::new();
     for _ in 0..MAX_LINES {
         let line = read_line(stream, deadline)?;
-        let code = line.get(..3).unwrap_or("").to_string();
+        let this = line.get(..3).unwrap_or("").to_string();
+        if !this.bytes().all(|b| b.is_ascii_digit()) || this.len() != 3 {
+            return Err("malformed SMTP reply".into());
+        }
+        if code.is_empty() {
+            code = this.clone();
+        } else if code != this {
+            return Err("inconsistent SMTP reply codes".into());
+        }
         let last = line.as_bytes().get(3).is_none_or(|b| *b == b' ');
-        lines.push(line);
+        text.push(line.get(4..).unwrap_or("").trim().to_string());
         if last {
-            return Ok((code, lines));
+            return Ok((code, text));
         }
     }
     Err("reply too long".into())
 }
 
-fn send(stream: &mut TcpStream, text: &str) -> Result<(), String> {
-    stream
-        .write_all(text.as_bytes())
-        .map_err(|e| format!("write failed: {e}"))
+fn send(stream: &mut TcpStream, deadline: Instant, text: &str) -> Result<(), String> {
+    write_all_by(stream, deadline, text.as_bytes()).map_err(|e| format!("write failed: {e}"))
 }
 
 /// Run the protocol up to and including the server's go-ahead for TLS.
@@ -67,18 +74,20 @@ pub fn negotiate(kind: Starttls, stream: &mut TcpStream, deadline: Instant) -> R
             if code != "220" {
                 return Err(format!("unexpected SMTP greeting {code}"));
             }
-            send(stream, "EHLO vantage-probe\r\n")?;
+            send(stream, deadline, "EHLO vantage-probe\r\n")?;
             let (code, lines) = smtp_reply(stream, deadline)?;
             if code != "250" {
                 return Err(format!("EHLO refused ({code})"));
             }
+            // The first line is the greeting; the rest are extension keywords, matched whole.
             if !lines
                 .iter()
-                .any(|l| l.to_ascii_uppercase().contains("STARTTLS"))
+                .skip(1)
+                .any(|l| l.eq_ignore_ascii_case("STARTTLS"))
             {
                 return Err("the server does not offer STARTTLS".into());
             }
-            send(stream, "STARTTLS\r\n")?;
+            send(stream, deadline, "STARTTLS\r\n")?;
             let (code, _) = smtp_reply(stream, deadline)?;
             if code == "220" {
                 Ok(())
@@ -91,7 +100,7 @@ pub fn negotiate(kind: Starttls, stream: &mut TcpStream, deadline: Instant) -> R
             if !greeting.starts_with("* OK") {
                 return Err("unexpected IMAP greeting".into());
             }
-            send(stream, "a1 STARTTLS\r\n")?;
+            send(stream, deadline, "a1 STARTTLS\r\n")?;
             for _ in 0..MAX_LINES {
                 let line = read_line(stream, deadline)?;
                 if let Some(rest) = line.strip_prefix("a1 ") {
@@ -161,7 +170,7 @@ mod tests {
         let port = serve(
             "220 hi\r\n",
             vec![
-                ("EHLO", "250 STARTTLS\r\n"),
+                ("EHLO", "250-mail\r\n250 STARTTLS\r\n"),
                 ("STARTTLS", "454 not now\r\n"),
             ],
         );
@@ -179,6 +188,26 @@ mod tests {
         assert_eq!(run(Starttls::Imap, port), Ok(()));
         let port = serve("* OK ready\r\n", vec![("a1 STARTTLS", "a1 NO no\r\n")]);
         assert!(run(Starttls::Imap, port).is_err());
+    }
+
+    #[test]
+    fn smtp_extension_keywords_and_reply_codes_are_matched_strictly() {
+        // A keyword that merely contains STARTTLS is not the extension.
+        let port = serve(
+            "220 hi\r\n",
+            vec![("EHLO", "250-mail\r\n250 X-DISABLE-STARTTLS\r\n")],
+        );
+        let e = run(Starttls::Smtp, port).unwrap_err();
+        assert!(e.contains("does not offer"), "{e}");
+        // Mixed codes inside one reply are malformed.
+        let port = serve("220 hi\r\n", vec![("EHLO", "250-mail\r\n251 STARTTLS\r\n")]);
+        assert!(
+            run(Starttls::Smtp, port)
+                .unwrap_err()
+                .contains("inconsistent")
+        );
+        let port = serve("220 hi\r\n", vec![("EHLO", "ok\r\n")]);
+        assert!(run(Starttls::Smtp, port).unwrap_err().contains("malformed"));
     }
 
     #[test]

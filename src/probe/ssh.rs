@@ -2,8 +2,7 @@
 //! and cipher algorithm it supports in plaintext (RFC 4253 section 7.1), before any
 //! key exchange happens. We send only our version banner.
 
-use std::io::Write;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use super::{ProbeError, Target};
 use crate::finding::{Algorithm, Confidence, Finding, Location, Param, Params, Usage};
@@ -93,9 +92,8 @@ pub fn parse(bytes: &[u8]) -> Result<SshResult, String> {
 
 /// Connect, send our banner, read the banner and KEXINIT.
 pub fn fetch(target: &Target, timeout: Duration) -> Result<SshResult, ProbeError> {
-    let deadline = Instant::now() + timeout;
-    let mut s = super::connect(target, timeout, None, deadline)?;
-    s.write_all(OUR_BANNER)
+    let (mut s, deadline) = super::connect(target, timeout, None)?;
+    super::write_all_by(&mut s, deadline, OUR_BANNER)
         .map_err(|e| ProbeError::Unreachable(e.to_string()))?;
     let mut buf = Vec::new();
     let mut chunk = [0u8; 4096];
@@ -255,7 +253,7 @@ pub fn findings(path: &str, symbol: &str, r: &SshResult) -> Vec<Finding> {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Read;
+    use std::io::{Read, Write};
 
     use super::*;
 

@@ -104,6 +104,7 @@ mod tests {
             ("a*.example.com\n", "line 1"),
             ("http://x\n", "line 1"),
             ("host:0\n", "line 1"),
+            ("ok.example\n[2001:db8::1]8443\n", "line 2"),
         ] {
             let e = AllowList::parse(text).unwrap_err();
             assert!(e.contains(needle), "{text:?}: {e}");

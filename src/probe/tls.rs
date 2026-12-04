@@ -185,16 +185,29 @@ pub struct TlsResult {
     pub versions: Vec<&'static str>,
     pub groups: Vec<&'static Group>,
     pub suites: Vec<&'static Suite>,
+    /// Connections that failed after the first one answered (rate limits, resets). Each is
+    /// treated as "not offered", so a non-zero count means the result may be incomplete.
+    pub failed_exchanges: usize,
 }
 
 fn reply(t: &dyn Transport, hello: &Hello<'_>) -> Result<Reply, ProbeError> {
     Ok(wire::parse_reply(&t.exchange(&wire::client_hello(hello))?))
 }
 
+/// A question after the first answered one: a failed connection (a rate-limited mail server,
+/// a reset) must not throw away what was already learned, so it counts as "not offered".
+fn later(t: &dyn Transport, hello: &Hello<'_>, failed: &std::cell::Cell<usize>) -> Reply {
+    reply(t, hello).unwrap_or_else(|_| {
+        failed.set(failed.get() + 1);
+        Reply::Unrecognised
+    })
+}
+
 /// Probe `t`. Fails only when the endpoint cannot be reached at all; a refusal
 /// or silence on one question just means "not offered".
 pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, ProbeError> {
     let mut result = TlsResult::default();
+    let failed = std::cell::Cell::new(0);
     let all_suites: Vec<u16> = SUITES.iter().map(|s| s.id).collect();
 
     let v13 = reply(
@@ -218,7 +231,7 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
         (TLS_1_1, "TLS 1.1"),
         (TLS_1_0, "TLS 1.0"),
     ] {
-        let r = reply(
+        let r = later(
             t,
             &Hello {
                 server_name,
@@ -227,7 +240,8 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
                 groups: &COMMON_GROUPS,
                 versions: None,
             },
-        )?;
+            &failed,
+        );
         if matches!(&r, Reply::Hello(h) if h.version == version) {
             result.versions.push(label);
             has_12 |= version == TLS_1_2;
@@ -236,7 +250,7 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
 
     if has_13 {
         for group in GROUPS {
-            let r = reply(
+            let r = later(
                 t,
                 &Hello {
                     server_name,
@@ -245,7 +259,8 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
                     groups: &[group.id],
                     versions: Some(&[TLS_1_3]),
                 },
-            )?;
+                &failed,
+            );
             if matches!(&r, Reply::Hello(h) if h.group == Some(group.id)) {
                 result.groups.push(group);
             }
@@ -254,7 +269,7 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
 
     if has_12 {
         for suite in SUITES {
-            let r = reply(
+            let r = later(
                 t,
                 &Hello {
                     server_name,
@@ -263,12 +278,14 @@ pub fn probe(t: &dyn Transport, server_name: Option<&str>) -> Result<TlsResult, 
                     groups: &COMMON_GROUPS,
                     versions: None,
                 },
-            )?;
+                &failed,
+            );
             if matches!(&r, Reply::Hello(h) if h.version == TLS_1_2 && h.cipher_suite == suite.id) {
                 result.suites.push(suite);
             }
         }
     }
+    result.failed_exchanges = failed.get();
     Ok(result)
 }
 
@@ -466,6 +483,52 @@ mod tests {
             }
         }
         assert!(probe(&Down, None).is_err());
+    }
+
+    #[test]
+    fn a_failure_after_the_first_answer_keeps_what_was_learned_and_is_counted() {
+        use std::cell::Cell;
+        /// Answers like a TLS 1.2 server for the first calls, then every connection fails.
+        struct Flaky {
+            inner: Fake,
+            left: Cell<usize>,
+        }
+        impl Transport for Flaky {
+            fn exchange(&self, hello: &[u8]) -> Result<Vec<u8>, ProbeError> {
+                if self.left.get() == 0 {
+                    return Err(ProbeError::Unreachable("421 too many connections".into()));
+                }
+                self.left.set(self.left.get() - 1);
+                self.inner.exchange(hello)
+            }
+        }
+        let flaky = Flaky {
+            inner: Fake {
+                groups: &[0x001D],
+                suites: &[0xC02F],
+                tls13: true,
+                legacy: &[TLS_1_2],
+            },
+            left: Cell::new(6),
+        };
+        let r = probe(&flaky, None).unwrap();
+        assert_eq!(
+            r.versions,
+            ["TLS 1.3", "TLS 1.2"],
+            "learned before the failures"
+        );
+        assert!(r.failed_exchanges > 0);
+        // A failure on the very first connection is still an error.
+        let none = Flaky {
+            inner: Fake {
+                groups: &[],
+                suites: &[],
+                tls13: false,
+                legacy: &[],
+            },
+            left: Cell::new(0),
+        };
+        assert!(probe(&none, None).is_err());
     }
 
     #[test]
