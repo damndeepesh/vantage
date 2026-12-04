@@ -112,6 +112,20 @@
     },
     {
       "file": "modules/caddyevents/handshake_bench_test.go",
+      "line": 82,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddyevents/handshake_bench_test.go",
+      "line": 82,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddyevents/handshake_bench_test.go",
       "line": 83,
       "rule_id": "go.tls.CurveP256",
       "verdict": "tp",
@@ -186,6 +200,174 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 53,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 53,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 54,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 54,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 55,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 55,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 56,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 56,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 57,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 57,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 58,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 58,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 66,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 66,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 67,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 67,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 68,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 68,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 69,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 69,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 70,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "modules/caddytls/values.go",
+      "line": 70,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
     },
     {
       "file": "modules/caddytls/values.go",

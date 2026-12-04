@@ -586,6 +586,97 @@
       }
     },
     {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 27,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 27,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 28,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper.go",
+      "line": 28,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 43,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 43,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 60,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 60,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 65,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tls_helper_test.go",
+      "line": 75,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
       "file": "pkg/common/tlspolicy/tls_helper_test.go",
       "line": 112,
       "rule_id": "go.tls.CurveP256",
@@ -741,6 +832,34 @@
       "line": 297,
       "rule_id": "go.tls.X25519MLKEM768",
       "verdict": "tp"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 20,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 20,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 21,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/common/tlspolicy/tlspolicy_test.go",
+      "line": 21,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
     },
     {
       "file": "pkg/common/tlspolicy/tlspolicy_test.go",
@@ -1230,6 +1349,20 @@
       }
     },
     {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 747,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/acmetest/ca.go",
+      "line": 747,
+      "rule_id": "go.tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
       "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
       "line": 380,
       "rule_id": "go.tls.CurveP256",
@@ -1237,6 +1370,111 @@
       "params": {
         "curve": "P-256"
       }
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 387,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 388,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 388,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 389,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 389,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 390,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 390,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 391,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 391,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 392,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 392,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 393,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
+    },
+    {
+      "file": "pkg/server/endpoints/bundle/internal/autocert/autocert.go",
+      "line": 393,
+      "rule_id": "go.tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+      "verdict": "tp",
+      "note": "tls cipher-suite rule batch: labelled mechanically after the rule was added (name-derived, not hand-read)"
     },
     {
       "file": "pkg/server/endpoints/bundle/server_test.go",
