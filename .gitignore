@@ -8,3 +8,5 @@ bench/.cache/
 !tests/fixtures/certs/*.key
 
 !tests/fixtures/files/**
+
+!tests/fixtures/configs/**

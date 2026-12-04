@@ -33,3 +33,13 @@ fn key_and_certificate_file_findings_validate() {
     assert!(doc["runs"][0]["results"].as_array().unwrap().len() > 5);
     common::assert_valid(&common::sarif_validator(), &doc);
 }
+
+#[test]
+fn config_file_findings_validate() {
+    let doc = sarif(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/configs"
+    ));
+    assert!(doc["runs"][0]["results"].as_array().unwrap().len() > 10);
+    common::assert_valid(&common::sarif_validator(), &doc);
+}

@@ -153,7 +153,10 @@ const WEAK_CURVES: [&str; 6] = [
 /// (MD5, SHA-1, DES, RC4 ...), or a known parameter is below NIST's floor. An unknown
 /// parameter never counts: that would be a guess.
 pub fn is_weak(registry: &Registry, finding: &Finding) -> bool {
-    if finding.policy_weak || classify(registry, &finding.algorithm).classically_weak {
+    if finding.policy_weak
+        || classify(registry, &finding.algorithm).classically_weak
+        || is_deprecated_protocol(&finding.algorithm)
+    {
         return true;
     }
     let small_modulus =
@@ -165,6 +168,13 @@ pub fn is_weak(registry: &Registry, finding: &Finding) -> bool {
         }
         _ => false,
     }
+}
+
+/// Protocol versions the IETF has deprecated or prohibited: TLS 1.0 and 1.1 (RFC 8996), SSL 3.0
+/// (RFC 7568) and SSL 2.0 (RFC 6176). They are findings named `other:tls1.0` and so on, not
+/// registry families, so the check is by name.
+fn is_deprecated_protocol(algorithm: &Algorithm) -> bool {
+    matches!(algorithm, Algorithm::Other(n) if matches!(n.as_str(), "tls1.0" | "tls1.1" | "sslv3" | "sslv2"))
 }
 
 /// Set the finding's exposure from the registry.
@@ -190,6 +200,14 @@ mod tests {
             Confidence::High,
             Location::new("a.go", 1, None),
         )
+    }
+
+    #[test]
+    fn deprecated_protocol_versions_are_weak() {
+        for v in ["tls1.0", "tls1.1", "sslv3", "sslv2"] {
+            assert!(is_weak(reg(), &finding(Algorithm::Other(v.into()))), "{v}");
+        }
+        assert!(!is_weak(reg(), &finding(Algorithm::Other("tls1.2".into()))));
     }
 
     #[test]

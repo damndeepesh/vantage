@@ -316,3 +316,61 @@ fn results_do_not_depend_on_the_scanners_global_git_ignore() {
         "a global ignore hid a key file"
     );
 }
+
+/// Key and config files are untrusted input: truncated and bit-flipped copies must never crash
+/// the scanner (a panic would surface as a signal or exit code 101).
+#[test]
+fn damaged_key_and_config_files_never_crash_the_scan() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut seed: u64 = 0x2026_1205;
+    let mut next = move || {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        seed
+    };
+    let roots = [
+        fixtures(),
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/configs/etc/nginx"),
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/configs/etc/ssh"),
+    ];
+    let mut n = 0;
+    for root in roots {
+        for entry in std::fs::read_dir(root).unwrap().flatten() {
+            let Ok(bytes) = std::fs::read(entry.path()) else {
+                continue;
+            };
+            if bytes.is_empty() {
+                continue;
+            }
+            let name = entry.file_name().to_string_lossy().to_string();
+            for round in 0..6 {
+                let mut b = bytes.clone();
+                match round % 3 {
+                    0 => b.truncate((next() as usize) % b.len()),
+                    1 => {
+                        for _ in 0..8 {
+                            let i = (next() as usize) % b.len();
+                            b[i] ^= 1 << (next() % 8);
+                        }
+                    }
+                    _ => b.extend((0..64).map(|_| next() as u8)),
+                }
+                std::fs::write(dir.path().join(format!("{n}_{name}")), b).unwrap();
+                n += 1;
+            }
+        }
+    }
+    let out = Command::new(env!("CARGO_BIN_EXE_vantage"))
+        .arg("scan")
+        .arg(dir.path())
+        .output()
+        .unwrap();
+    let code = out.status.code();
+    assert!(
+        matches!(code, Some(0) | Some(3)),
+        "exit {code:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(serde_json::from_slice::<Value>(&out.stdout).is_ok());
+}

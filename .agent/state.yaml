@@ -1,10 +1,11 @@
 updated: 2026-12-04
 milestone: MVP
-branch: feature/cert-files
+branch: feature/config-files
 task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, coverage fixes, hardening, Python (experimental); IKEv2 deliberately not built (D-022). In progress: Opus security review of mcp/action/python; then fix findings. Branch stack (local, unpushed): probe-certs > github-action > mcp-wrapper > fresh-recall > policy-weak > python-detector"
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - feature/config-files: src/detectors/configfile.rs (nginx/Apache/OpenSSH/openssl.cnf), deprecated protocols weak (D-027), tests/configfile.rs, robustness test; PR #7 (cert-files) open to dev; next: blind-label a config corpus for a number, Python recall on fresh repos, Java only if calls say so
   - feature/cert-files: certfile detector (src/detectors/certfile.rs), detect_bytes + notes, walker ignores global gitignore (D-026); tests/certfile.rs + schema tests; next: config scanning (nginx/sshd/openssl.cnf) per validate verdict PIVOT, then Python recall, Java only if calls say so
   - release notes drafted at docs/releases/v0.1.0.md (not yet applied to the live GitHub release; apply with gh release edit --notes-file on owner OK)
   - RELEASED 2026-12-04: vantage-crypto 0.1.0 on crates.io, tag v0.1.0 pushed (release workflow running), PR #1 and #4 merged, dev == main; README rewritten; CI has msrv/docs/smoke/accuracy. Marketplace listing is a manual owner step (action.yml branding.color gray may need gray-dark -> v0.1.1). Mistake: closed dependabot PR #2 by number
