@@ -28,3 +28,4 @@ commit SHAs; release binaries carry SHA-256 checksums and build provenance attes
 
 19,886 Go files (564 MB of checked-out repositories) scan in about 21 s using about 107 MB of memory.
 
+Known limit: the MCP server checks a path is inside its root and then scans it, so a caller that can also swap directories for symlinks inside the root between the two steps could escape it. The walker itself never follows symlinks; treat write access to the root as already trusted.

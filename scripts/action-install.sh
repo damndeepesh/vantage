@@ -26,5 +26,13 @@ mkdir -p "$dest"
 curl -fsSL --proto '=https' --tlsv1.2 -o "$dest/$name.tar.gz" "$base/$name.tar.gz"
 curl -fsSL --proto '=https' --tlsv1.2 -o "$dest/$name.tar.gz.sha256" "$base/$name.tar.gz.sha256"
 (cd "$dest" && shasum -a 256 -c "$name.tar.gz.sha256")
+# The checksum travels with the tarball, so it only catches corruption. The build attestation
+# proves where the binary came from; verify it whenever the GitHub CLI is available.
+if command -v gh > /dev/null; then
+  gh attestation verify "$dest/$name.tar.gz" --repo "$repo" > /dev/null \
+    || { echo "attestation verification failed for $name.tar.gz" >&2; exit 1; }
+else
+  echo "::warning::gh not found; only the checksum was verified, not the build attestation" >&2
+fi
 tar xzf "$dest/$name.tar.gz" -C "$dest"
 echo "$dest/$name/vantage"

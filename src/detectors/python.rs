@@ -6,6 +6,7 @@
 //! inside a function is treated as visible everywhere), and a name rebound in the
 //! enclosing function is not treated as the import.
 
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 
 use tree_sitter::{Node, Parser};
@@ -82,6 +83,8 @@ struct File<'s> {
     imports: HashMap<String, String>,
     /// Module-level `NAME = <int>` constants.
     consts: HashMap<String, u32>,
+    /// Names bound inside each function, computed once per function (keyed by node id).
+    bindings: RefCell<HashMap<usize, HashSet<String>>>,
 }
 
 impl<'s> File<'s> {
@@ -90,6 +93,7 @@ impl<'s> File<'s> {
             source,
             imports: HashMap::new(),
             consts: HashMap::new(),
+            bindings: RefCell::new(HashMap::new()),
         };
         for_each_node(root, |node| match node.kind() {
             "import_statement" => file.record_import(node),
@@ -378,6 +382,9 @@ impl<'s> File<'s> {
     }
 
     fn binds(&self, function: Node<'_>, name: &str) -> bool {
+        if let Some(names) = self.bindings.borrow().get(&function.id()) {
+            return names.contains(name);
+        }
         let mut bound = HashSet::new();
         for_each_node(function, |n| match n.kind() {
             "parameters" | "lambda_parameters" => {
@@ -399,7 +406,9 @@ impl<'s> File<'s> {
             }
             _ => {}
         });
-        bound.contains(name)
+        let found = bound.contains(name);
+        self.bindings.borrow_mut().insert(function.id(), bound);
+        found
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -651,6 +660,21 @@ mod tests {
         );
         assert_eq!(d.directives.len(), 1);
         assert_eq!(d.directives[0].rule, "py.hashlib.md5");
+    }
+
+    #[test]
+    fn a_function_full_of_crypto_calls_is_scanned_in_linear_time() {
+        let mut src = String::from("import hashlib\ndef f():\n");
+        for _ in 0..20_000 {
+            src.push_str("    hashlib.md5(b'x')\n");
+        }
+        let start = std::time::Instant::now();
+        assert_eq!(run("a.py", &src).findings.len(), 20_000);
+        assert!(
+            start.elapsed() < std::time::Duration::from_secs(10),
+            "{:?}",
+            start.elapsed()
+        );
     }
 
     #[test]

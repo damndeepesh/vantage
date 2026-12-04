@@ -43,4 +43,4 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get install -y shellcheck && shellcheck scripts/*.sh
-      - run: bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7 && ./actionlint
+      - run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 && "$(go env GOPATH)/bin/actionlint"

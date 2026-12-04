@@ -5,6 +5,7 @@ task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, cove
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - security review (Opus) of mcp/action/python: fixed Python shadow-check DoS (per-function binding cache + test), attestation verify in install script, docs-drift pinned/permissions, actionlint via go install; MCP TOCTOU documented in SECURITY.md
   - Python detector (src/detectors/python{,_rules}.rs, tests/python.rs, 10 unit); experimental, hand-checked on paramiko/pyjwt/certbot; IKEv2 deliberately not built (D-022)
   - hardening: tests/robustness.rs (mutation fuzz of scanner, TLS/SSH parsers, text formats; 20k-deep nesting), SECURITY.md threat model + measured perf (19,886 files in ~21s, 107 MB)
   - coverage fixes (D-021): hash constants, ML-DSA constants, x/crypto/ssh, go-jose/golang-jwt, /vN import-name bug; 23 blind repos 274 TP 0 FP 0 FN, overall 46.7%; labels for new rules added mechanically
@@ -31,7 +32,7 @@ done:
   - finding model + fingerprint, 10 tests (D-004)
   - research backlog closed: IR 8547 rows, Grover statement, identifiers (docs/DETECTION-CATALOG.md)
 next:
-  - fix security-review findings (agent af0cfc42ec769dfa9); then buyer interviews (owner), squash wip commits, decide site/, README copyright, label spot-check, Python labelled corpus
+  - buyer interviews (owner), squash wip commits, decide site/, README copyright, label spot-check, Python labelled corpus
   - Priority order (2026-12-04): 1 buyer interviews 2 GitHub Action + real SARIF upload + release pipeline 3 thin MCP/skill wrapper 4 fresh-repo recall 5 coverage gaps (JOSE, OpenPGP, x/crypto/ssh) 6 policy pack v1 7 hardening (fuzz, perf, SECURITY.md, claude-security) 8 second language 9 IKEv2; pause new probe/scanner features. Owner open: site/ fate, README copyright line 25, label spot-check
   - Strategy check 2026-12-04 (web search, summaries only, unverified repos): LLM agent skills commoditize 'find crypto in code'; defensible = published accuracy, CI baseline/diff, evidence/policy, live TLS/SSH probe. Competitors: IBM CBOMkit/sonar-cryptography, Keylens, pqc-posture (has MCP), Trivy; funded QIZ $17M, Q.security $11.5M, QuSecure $28M. Recommendation: TLS/SSH probe + thin MCP/skill wrapper + 5-10 buyer calls before more languages; owner to choose probe vs /founder run
 
