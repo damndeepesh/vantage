@@ -33,7 +33,10 @@ const MARKER: &str = "vantage:ignore";
 
 /// `None` when the comment is not a directive; `Some(Err)` when it is but is malformed.
 pub fn parse_comment(text: &str, line: u32) -> Option<Result<Directive, String>> {
-    let body = text.strip_prefix("//")?.trim();
+    let body = text
+        .strip_prefix("//")
+        .or_else(|| text.strip_prefix('#'))?
+        .trim();
     let rest = body.strip_prefix(MARKER)?;
     if !rest.is_empty() && !rest.starts_with(char::is_whitespace) {
         return None;

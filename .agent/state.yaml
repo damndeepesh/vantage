@@ -5,6 +5,7 @@ task: "Probe limits fixed: certificate chains (rustls+x509-parser), SMTP/IMAP ST
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - Python detector (src/detectors/python{,_rules}.rs, tests/python.rs, 10 unit); experimental, hand-checked on paramiko/pyjwt/certbot; IKEv2 deliberately not built (D-022)
   - hardening: tests/robustness.rs (mutation fuzz of scanner, TLS/SSH parsers, text formats; 20k-deep nesting), SECURITY.md threat model + measured perf (19,886 files in ~21s, 107 MB)
   - coverage fixes (D-021): hash constants, ML-DSA constants, x/crypto/ssh, go-jose/golang-jwt, /vN import-name bug; 23 blind repos 274 TP 0 FP 0 FN, overall 46.7%; labels for new rules added mechanically
   - fresh-repo untuned recall measured on 5 new repos (age, fulcio, pebble, step-cli, nats-server): 0 FP, 82.1% in-scope, 45.1% overall; rulings by rule from labeller notes; bench/README snapshot. Next: fix the 15 misses + string/ssh gaps (step 5)

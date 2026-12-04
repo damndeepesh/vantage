@@ -21,4 +21,6 @@
 - [x] Confirm OIDs (CSOR) and TLS codepoints (IANA CSV): verified 2026-12-04; pre-hash ML-DSA/HashSLH-DSA OIDs still to capture
 - [x] Rust, Go/Python, Node RSA/WebCrypto, OpenSSL legacy identifiers (docs/DETECTION-CATALOG.md; per-language [U] gaps remain)
 - [x] GitHub Action + release pipeline written and locally tested (D-018); real release + SARIF upload unverified until a remote exists
+- [ ] Python: labelled accuracy corpus before quoting numbers; key loading, ssl constants
+- [ ] IKEv2 probe: needs a strongSwan instance to verify against (D-022)
 

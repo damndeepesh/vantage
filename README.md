@@ -46,6 +46,14 @@ A suppression without a reason makes the scan incomplete (exit 3). An expired or
 reported on stderr and in the JSON `notes`. Suppressed findings stay in JSON and SARIF, marked;
 the CBOM leaves them out.
 
+## Languages
+
+- **Go**: measured. 0 false positives and 82.1% in-scope recall on five repositories it had never seen
+  (bench/README.md), with the remaining gaps listed in `docs/COVERAGE.md`.
+- **Python** (experimental): `cryptography`, PyCryptodome, `hashlib`, `paramiko` and PyJWT. Not yet
+  measured against a labelled corpus; a hand check of the findings in paramiko and PyJWT found no false
+  positives, which is a sample, not a number. Suppress with `# vantage:ignore <rule> reason="..."`.
+
 ## GitHub Action
 
 ```yaml

@@ -10,7 +10,7 @@ Only the latest minor release gets security fixes.
 ## What the tool does with untrusted input
 
 - `scan` reads source files as data: nothing is executed, imported or built. Files over 1 MiB are
-  skipped and reported, symlinks are not followed outside the scanned root, and deeply nested or
+  skipped and reported, symlinks are never followed, and deeply nested or
   malformed source is covered by a mutation test (`tests/robustness.rs`).
 - Findings carry metadata only: no source text and no key material is printed or uploaded.
 - `probe` opens connections only to explicit targets (at most 64, no ranges), sequentially, with one

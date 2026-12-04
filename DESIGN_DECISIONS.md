@@ -226,3 +226,19 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Deliberately not covered: other third-party libraries and string-literal names. Each would be a new
   rule per library with a precision risk and no demand evidence; revisit after buyer interviews.
 
+## D-022 Python detector, and IKEv2 not shipped (2026-12-04)
+
+- Python is the second language because it is where most enterprise crypto (`cryptography`, PyCryptodome,
+  `hashlib`, `paramiko`, PyJWT) lives. It reuses the detector interface, the finding model, suppression
+  (the comment parser now also accepts `#`), baselines and every writer unchanged. Imports resolve to
+  fully qualified names; a name rebound in the enclosing function is not the import; arguments passed as
+  `*args` or variables stay `unknown`.
+- Labelled **experimental**: it has unit tests, CLI tests and a hand check on three real projects, but no
+  labelled accuracy corpus. Do not quote precision or recall for it until one exists.
+- Not covered yet: key loading (`load_pem_private_key`: the algorithm is only known at runtime), `ssl`
+  protocol constants, `OpenSSL` bindings, and method calls on values.
+- IKEv2 was **not** built. It is UDP, needs a hand-built IKE_SA_INIT exchange, and there is no responder
+  on this machine (no strongSwan, no container runtime) to verify the encoding against; the TLS probe only
+  became trustworthy once a real rustls server exercised it. Shipping unverified wire code is worse than
+  a documented gap. Revisit when a strongSwan instance is available for a test.
+
