@@ -3,7 +3,7 @@ description: Find quantum-vulnerable cryptography in your code and report only w
 author: damndeepesh
 branding:
   icon: shield
-  color: gray
+  color: blue
 
 inputs:
   version:
