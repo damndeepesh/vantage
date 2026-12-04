@@ -1,0 +1,153 @@
+---
+title: "Crypto-agility: how to design systems that can change their cryptography"
+slug: "crypto-agility"
+date: "2026-12-04"
+category: "Architecture"
+readTime: "10 min read"
+summary: "What crypto-agility means, why SHA-1, RC4 and SSLv3 migrations took years, and the design patterns, downgrade risks and tests that make an algorithm swap routine."
+sourceRef: "Part 09 · Crypto-agility"
+---
+
+Crypto-agility is the ability to replace a cryptographic algorithm without rewriting the system around it. A crypto-agile system names its algorithms in its data, selects them through configuration, and can run old and new algorithms side by side during a transition. Most systems are not agile. They hard-code an algorithm at each call site, and when that algorithm breaks, the fix becomes a multi-year project. The post-quantum transition is the largest forced algorithm change the industry has faced, so the design lessons matter now.
+
+<MetricGrid items="2017|SHA-1 practical collision announced;2015|RC4 prohibited in TLS by RFC 7465;2015|SSLv3 must not be used per RFC 7568" />
+
+## What crypto-agility means
+
+NIST's December 2025 paper on the subject, Considerations for Achieving Crypto Agility, defines the term as the capabilities needed to replace and adapt cryptographic algorithms in protocols, applications, software, hardware, firmware and infrastructure. The paper was revised as CSWP 39 upd1 in June 2026, so cite the revision rather than the first draft.
+
+The definition has two halves. The first is replacement: you can swap an algorithm. The second is that the swap must preserve security and ongoing operations. A system that can swap algorithms by taking itself offline for a weekend has the first property without the second. Agility is about doing the swap while data keeps flowing and while old data remains verifiable.
+
+Agility is a property of the whole system, not of one library. A TLS library that supports ten cipher suites does not make your service agile if the service hard-codes one suite in its load balancer, stores signatures without recording the algorithm, and has a database column sized for 256-bit hashes.
+
+## Why migrations took years
+
+Three historical migrations show the pattern. Each started with a known weakness, and each took far longer than the weakness suggested.
+
+**RC4.** RC4 is a stream cipher that had known biases for years before it was removed from TLS. RFC 7465, published in February 2015, prohibits RC4 cipher suites in TLS. Clients must not offer them and servers must not select them. The RFC exists because RC4 was still in widely deployed configuration lists, and removing it required changes to both sides of the handshake.
+
+**SSLv3.** The POODLE attack was disclosed in October 2014. It exploited CBC padding in SSL 3.0 and forced a downgrade from TLS, which is why it is called a downgrade attack. CVE-2014-3566 was assigned to it. The protocol-level fix, the TLS_FALLBACK_SCSV signalling value, only helps when both sides support it. The formal deprecation came in RFC 7568, published in June 2015, which says that SSLv3 MUST NOT be used and that negotiating it from any version of TLS MUST NOT be permitted. Disabling SSLv3 was the only complete fix, and it depended on every server operator and every client vendor changing a default.
+
+**SHA-1.** On 23 February 2017, CWI Amsterdam and Google announced the first practical SHA-1 collision, the result of about two years of joint research. Two different PDF files were produced with the same SHA-1 digest. The cost was far below a brute-force search, but it was enough to matter wherever a signature covers a SHA-1 digest. The weakness was public years before the collision, and SHA-1 remained in places where it was hard to remove.
+
+The pattern repeats for the same reasons. The algorithm identifier was hard-coded or implied. A fallback path kept the old option alive. Clients on old platforms could not upgrade. And nobody had an inventory of where the algorithm was used, so the scope of the fix was unknown. Agility is the set of design choices that make each of those obstacles smaller.
+
+## Design patterns
+
+These patterns are the ones that show up in systems that changed algorithms without drama.
+
+- **Algorithm identifiers in data.** Every ciphertext, signature, token and stored hash carries an identifier for the algorithm that produced it. The identifier is what lets a verifier pick the right code path years later. JOSE's `alg` header and TLS cipher suite codes are examples of the idea.
+- **Configuration-driven selection.** The set of algorithms used for new data, and the set accepted for verification of old data, live in policy or configuration. Changing the default is a config change, reviewed and deployed without a code change.
+- **An abstraction layer.** Application code asks for "seal this" or "fingerprint this", and a single module maps that to a concrete algorithm. Call sites do not import the primitive directly. This is the only place that needs to change.
+- **No hard-coded algorithms.** Constants like `"sha1"` or `2048` appear in one registry, not in business logic. A search for the primitive name should return one file.
+- **Versioned envelopes.** A wrapper format with a version field can change its contents without breaking old readers. Store the version next to the payload.
+- **Key rotation as routine.** Rotating a key is cheap only if the system already supports several active keys and records which key was used. Rotation tests then exercise the same code path as a real algorithm change.
+
+Here is the principle in one sentence: the system should be able to answer "which algorithm protected this?" for every piece of stored or transmitted data, and "which algorithms may we accept now?" from configuration alone.
+
+## Anti-patterns
+
+- **Algorithm names as method names.** `sha1Hash()` in a shared utility makes the weakness part of the API. Name the operation, not the primitive.
+- **Silent defaults.** A default algorithm chosen in a library, then copied into every project, means every project changes when the library's default changes, and nobody reviews it.
+- **Trusting the peer's choice.** A server that accepts whatever algorithm a client proposes, with no policy, lets an attacker pick the weakest one both sides support.
+- **Fallback that is never removed.** A compatibility path added "temporarily" becomes the path attackers use. Track each fallback with an owner and a removal date.
+- **Fixed-size storage.** A database column sized for a 32-byte digest, or a message format with no room for a longer signature, turns a library upgrade into a schema migration.
+- **Crypto code scattered through business logic.** If you cannot find every call site with one search, you cannot estimate the work of a change.
+
+## Hybrid designs during the transition
+
+A hybrid design combines a classical algorithm with a post-quantum one, so that the result stays secure if either component holds. For key agreement, the TLS hybrid X25519MLKEM768 runs X25519 and ML-KEM, then combines the two shared secrets into the session key. The point is protection against two different failures: a quantum computer that breaks X25519, and an undiscovered weakness in ML-KEM.
+
+Hybrid mode is also an agility test. It forces both algorithms through the same negotiation, the same key schedule and the same logging, so a system that handles one algorithm cleanly has the machinery to add another. Adoption is already measurable. Cloudflare reports that in the last week of October 2025, most human-initiated traffic to its network used post-quantum encryption. Its Radar data lists Chrome 131 and later, Edge 131 and later, and Firefox 132 and later as supporting these key agreements, so adoption needs both client and server support. That number describes one large network's traffic, not the internet as a whole.
+
+## Protocol negotiation and downgrade risk
+
+Every negotiation is a place where an attacker can push a connection toward a weaker option. The POODLE case shows the mechanism: the attacker forces the handshake to a version both ends still accept. Hybrid and agile designs add new negotiation points, so they need the same discipline.
+
+Four rules reduce the risk:
+
+1. **Pin a minimum.** Set the lowest acceptable algorithm or version in policy, and refuse anything below it, even when the peer offers it.
+2. **Authenticate the negotiation.** The handshake transcript should cover the offered and selected algorithms, so a man in the middle cannot strip the strong option unnoticed.
+3. **Signal downgrades.** Use a mechanism such as TLS_FALLBACK_SCSV, or an equivalent check, so a server can detect that a client was forced to retry with a lower version.
+4. **Log the choice.** Record which algorithm was negotiated, per connection or per session, so a later audit can show what was actually used.
+
+## Testing agility
+
+Agility you have not tested is a hope. Three kinds of test matter.
+
+- **Algorithm swap tests.** Configure the system to use algorithm B for new data, and check that old data written with algorithm A still verifies, that new data carries B, and that the envelope version and identifiers are correct. Run this in CI, not only before a migration.
+- **Negotiation tests.** Connect with clients that support only the old algorithm, only the new one, and both. Check that the policy accepts and refuses the right combinations, and that a downgrade attempt fails. A loopback test with a deliberately weak client is cheap and catches a common class of bug.
+- **Inventory tests.** Assert that the codebase has no direct use of a deprecated primitive outside the registry. A grep-level rule catches the easy cases; a static analyser catches aliased imports.
+
+Rotation is the cheapest rehearsal. A system that rotates keys every month with no outage has already exercised most of the code a migration needs.
+
+## Code: hard-coded versus agile
+
+This example uses only the Python standard library, so it runs as written. The first function hard-codes SHA-1 into its call site. The second names the algorithm in the output, takes its permitted set from policy, and separates the algorithms allowed for new data from those allowed for verification.
+
+```python
+import hashlib
+import hmac
+
+# Hard-coded: the algorithm is the call site. Changing it means finding every caller.
+def fingerprint_hardcoded(data: bytes) -> str:
+    return hashlib.sha1(data).hexdigest()
+
+
+# Agile: the algorithm is named in the output and chosen by policy.
+REGISTRY = {
+    "sha256": lambda d: hashlib.sha256(d).hexdigest(),
+    "sha384": lambda d: hashlib.sha384(d).hexdigest(),
+    "sha1": lambda d: hashlib.sha1(d).hexdigest(),  # kept for verification only
+}
+POLICY = {
+    "new": {"sha256", "sha384"},                # what new data may use
+    "verify": {"sha256", "sha384", "sha1"},     # what old data may still be checked with
+}  # in a real service, load this from reviewed configuration
+
+
+def fingerprint(data: bytes, alg: str = "sha256") -> dict:
+    if alg not in POLICY["new"]:
+        raise ValueError(f"algorithm {alg!r} is not permitted for new data")
+    return {"alg": alg, "digest": REGISTRY[alg](data)}
+
+
+def verify(envelope: dict, data: bytes) -> bool:
+    alg = envelope.get("alg")
+    if alg not in POLICY["verify"]:
+        raise ValueError(f"algorithm {alg!r} is not accepted for verification")
+    expected = REGISTRY[alg](data)
+    return hmac.compare_digest(expected, str(envelope.get("digest", "")))
+
+
+record = fingerprint(b"release-1.4.2")
+assert verify(record, b"release-1.4.2")
+old = {"alg": "sha1", "digest": hashlib.sha1(b"legacy").hexdigest()}
+assert verify(old, b"legacy")  # old data still verifies during the transition
+```
+
+Changing the default from SHA-256 to SHA-384 is now a policy edit, and the envelope tells a reader which algorithm produced each digest. Removing SHA-1 from verification is one line in the policy, and the test above fails loudly the day someone tries it while legacy records exist.
+
+NIST's paper on crypto-agility is the reference for the operational side. NIST IR 8547 sets the timeline it has to meet, with a 2030 deprecation and 2035 disallowance target for quantum-vulnerable public-key algorithms in its final text. It treats agility as a set of mechanisms and risk trade-offs rather than a single feature, and it is the document to cite when you need an authoritative definition.
+
+NSA's CNSA 2.0 suite is built on ML-KEM and ML-DSA for general use, with LMS and XMSS for certain signatures. Its timeline targets exclusive use of the new suite around 2030 to 2035, depending on the category of system. NSA's FAQ publishes the category-by-category dates. Check it directly for the current schedule.
+
+<Callout type="note" title="Agility starts with knowing what you have">
+  A migration plan cannot be scoped without an inventory of algorithms,
+  parameters and call sites. Agility and inventory are the same project seen
+  from two ends: the inventory tells you where the registry is missing, and the
+  registry makes the inventory easier to keep.
+</Callout>
+
+## Where Vantage fits
+
+Vantage finds where Go and, experimentally, Python code uses algorithms directly, and reports each finding with its file and line, so the call sites outside an abstraction layer are visible. Its CycloneDX 1.6 CBOM output lists the algorithms it resolved, and it records unresolved key sizes as `unknown` rather than guessing. It probes live TLS, SSH, SMTP and IMAP endpoints for the protocol versions and key-exchange groups they accept, including `X25519MLKEM768`. It does not check whether your negotiation policy is correct or whether your data format is versioned, and its probes report what a server supports, not what a client will negotiate.
+
+## Sources
+
+- [NIST CSWP 39 upd1, Considerations for Achieving Crypto Agility](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final)
+- [RFC 7465, Prohibiting RC4 Cipher Suites](https://www.rfc-editor.org/rfc/rfc7465)
+- [RFC 7568, Deprecating Secure Sockets Layer Version 3.0](https://www.rfc-editor.org/rfc/rfc7568)
+- [Google Security Blog, Announcing the first SHA1 collision](https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html)
+- [Cloudflare, State of the post-quantum Internet in 2025](https://blog.cloudflare.com/pq-2025)
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)

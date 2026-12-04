@@ -1,0 +1,139 @@
+---
+title: "PQC vs RSA and ECC: what actually changes"
+slug: "rsa-and-ecc-vs-pqc-algorithms"
+date: "2026-12-04"
+category: "Foundations"
+readTime: "9 min read"
+summary: "ML-KEM, ML-DSA, SLH-DSA and FN-DSA compared with RSA, X25519, P-256 and Ed25519 on key and signature bytes, speed, handshake cost and the hard problems behind them."
+sourceRef: "Part 03 · PQC vs RSA"
+---
+
+Post-quantum algorithms do the same two jobs as RSA and elliptic curves: agree on a key, and sign. What changes is the hard problem underneath and the price in bytes and CPU time. The byte cost is the one you feel first, because a larger public key or signature lands in every TLS handshake and every certificate chain. This guide lays out the NIST standards, the sizes they produce, what the speed numbers do and do not show, and why bigger RSA keys are not the answer.
+
+<MetricGrid items="1,184 bytes|ML-KEM-768 public key vs 32 for X25519;1,088 bytes|ML-KEM-768 ciphertext;3,309 bytes|ML-DSA-65 signature vs 64 for Ed25519;3,522 bytes|Measured TLS 1.3 handshake with X25519MLKEM768 vs 1,258 classical" />
+
+## The contenders
+
+NIST has standardized the first post-quantum algorithms, and a fourth is on the way.
+
+- **ML-KEM** (FIPS 203, published August 13, 2024) is a key encapsulation mechanism. Its security rests on the Module Learning With Errors problem. It has three parameter sets, ML-KEM-512, -768 and -1024, rated at security categories 1, 3 and 5.
+- **ML-DSA** (FIPS 204, same date) is a signature scheme built on the same kind of lattice problem. Its sets are ML-DSA-44, -65 and -87, at categories 2, 3 and 5.
+- **SLH-DSA** (FIPS 205) is a stateless hash-based signature scheme. Its security depends only on the properties of its hash function, not on a lattice assumption. It has twelve parameter sets, six built on SHA-2 and six on SHAKE, with `s` variants that give small signatures and `f` variants that sign faster.
+- **FN-DSA**, derived from Falcon, is still a draft (FIPS 206) at the time of writing. It produces the smallest lattice signatures, but it is harder to implement safely.
+
+Learning With Errors asks you to recover a secret vector from a set of linear equations that have been perturbed by small random noise. With no noise, Gaussian elimination solves it. With noise, no efficient classical method is known, and no efficient quantum method is known either. Module-LWE is the structured variant that keeps key sizes practical.
+
+Hash-based signatures take a different route. A signature reveals one-time keys that are arranged in a tree, and security reduces to the one-wayness and collision resistance of the hash function. The trade is size: the signatures are large, but the assumption is about the most studied primitive in cryptography.
+
+## Sizes, verified against the standards
+
+These are the byte counts from the FIPS parameter tables, and the classical rows from the measurements and IETF documents cited below.
+
+| Algorithm   | Type                     | Level         | Public key            | Secret key         | Ciphertext or share |
+| ----------- | ------------------------ | ------------- | --------------------- | ------------------ | ------------------- |
+| RSA-2048    | Key transport (RSA-OAEP) | About 112-bit | 256 modulus (294 DER) | Varies by encoding | 256                 |
+| X25519      | Key exchange             | About 128-bit | 32                    | 32                 | 32                  |
+| ML-KEM-512  | KEM, FIPS 203            | Category 1    | 800                   | 1,632              | 768                 |
+| ML-KEM-768  | KEM, FIPS 203            | Category 3    | 1,184                 | 2,400              | 1,088               |
+| ML-KEM-1024 | KEM, FIPS 203            | Category 5    | 1,568                 | 3,168              | 1,568               |
+
+Signatures are where the spread is widest.
+
+| Algorithm                    | Type           | Level         | Public key      | Signature            |
+| ---------------------------- | -------------- | ------------- | --------------- | -------------------- |
+| RSA-2048                     | Signature      | About 112-bit | 256 modulus     | 256                  |
+| RSA-3072                     | Signature      | About 128-bit | 384 modulus     | 384                  |
+| ECDSA P-256                  | Signature      | About 128-bit | 65 uncompressed | 64 raw, 70 to 72 DER |
+| Ed25519                      | Signature      | About 128-bit | 32              | 64                   |
+| ML-DSA-44                    | FIPS 204       | Category 2    | 1,312           | 2,420                |
+| ML-DSA-65                    | FIPS 204       | Category 3    | 1,952           | 3,309                |
+| ML-DSA-87                    | FIPS 204       | Category 5    | 2,592           | 4,627                |
+| SLH-DSA-SHA2-128s            | FIPS 205       | Category 1    | 32              | 7,856                |
+| SLH-DSA-SHA2-128f            | FIPS 205       | Category 1    | 32              | 17,088               |
+| SLH-DSA-SHA2-192s            | FIPS 205       | Category 3    | 48              | 16,224               |
+| SLH-DSA-SHA2-256s            | FIPS 205       | Category 5    | 64              | 29,792               |
+| Falcon-512 (basis of FN-DSA) | Draft FIPS 206 | Not stated    | 897             | 666                  |
+
+The SHAKE variants of SLH-DSA carry the same public key and signature sizes as their SHA-2 twins. The Falcon-512 row matches Cloudflare's measurements of that scheme. Because FIPS 206 is not final, treat it as provisional. The RSA and elliptic-curve rows are arithmetic on the encoding: a 3072-bit modulus is 384 bytes, and an uncompressed P-256 point is one prefix byte plus two 32-byte coordinates.
+
+To see the classical sizes for yourself:
+
+```sh
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out rsa.pem
+openssl pkey -in rsa.pem -pubout -outform DER | wc -c                 # 294
+echo -n "test" | openssl dgst -sha256 -sign rsa.pem | wc -c           # 256
+```
+
+## Speed: what the numbers say, and what they do not
+
+Cloudflare measured signature schemes relative to ML-DSA-44 set to 1, on CPU time. Lower is faster.
+
+| Scheme       | Public key | Signature | Sign (relative) | Verify (relative) |
+| ------------ | ---------- | --------- | --------------- | ----------------- |
+| ML-DSA-44    | 1,312      | 2,420     | 1               | 1                 |
+| Falcon-512   | 897        | 666       | 3               | 0.7               |
+| Ed25519      | 32         | 64        | 0.15            | 1.3               |
+| RSA-2048     | 256        | 256       | 80              | 0.4               |
+| SLH-DSA-128s | 32         | 7,856     | 14,000          | 40                |
+| SLH-DSA-128f | 32         | 17,088    | 720             | 110               |
+
+Cloudflare's own caveat applies: the figures come from a study of many schemes, CPU performance varies by platform and implementation, and they are a rough indication. The clear result is that SLH-DSA is slow to sign, especially the small `s` variants. ML-DSA-44 signs far faster than RSA-2048 in this table, while Ed25519 is still faster than ML-DSA-44.
+
+Handshake CPU is a better guide for a server. Red Sift measured full TLS 1.3 handshakes in one process with OpenSSL 3.5.5, reporting CPU time per handshake on the client and the server.
+
+| Configuration              | Client ms | Server ms |
+| -------------------------- | --------- | --------- |
+| ECDSA-256 + X25519         | 0.252     | 0.198     |
+| RSA-2048 + X25519          | 0.219     | 0.705     |
+| ECDSA-256 + X25519MLKEM768 | 0.326     | 0.240     |
+
+In that run, the hybrid cost a little more CPU on the client than the classical baseline, and the RSA server cost more than either. Hardware and library change these numbers a lot, so the useful conclusion is narrower: the CPU cost of a post-quantum handshake is in the same order of magnitude as the classical one, and the bigger effect is bytes.
+
+## The byte cost in a TLS handshake
+
+The same Red Sift measurements give total TLS 1.3 handshake bytes.
+
+| Configuration              | Client bytes | Server bytes | Total |
+| -------------------------- | ------------ | ------------ | ----- |
+| ECDSA-256 + X25519         | 302          | 956          | 1,258 |
+| RSA-2048 + X25519          | 302          | 1,537        | 1,839 |
+| ECDSA-256 + X25519MLKEM768 | 1,478        | 2,044        | 3,522 |
+
+The hybrid key share is itself large. RFC 10024 defines the group X25519MLKEM768 and gives the client's key share as 1,216 bytes (1,184 for ML-KEM-768 and 32 for X25519). The server's share is 1,120 bytes (1,088 for the ML-KEM ciphertext and 32 for X25519). The ML-KEM part comes first in both.
+
+Certificates are where signature size compounds. A server's handshake carries its leaf and intermediate certificates, and sends a CertificateVerify signature made with the leaf key. Counting only the cryptographic fields, that is three signatures and two public keys. The numbers below exclude encoding overhead.
+
+- ECDSA P-256, raw encodings: 3 x 64 + 2 x 65 = **322 bytes**
+- ML-DSA-65: 3 x 3,309 + 2 x 1,952 = **13,831 bytes**
+
+Two consequences follow. TCP's initial congestion window limits how much a server can send before the client's first acknowledgement, so a chain that grows by kilobytes can add a round trip on a fresh connection. And any system that assumed a ClientHello fits in a small packet needs testing with the hybrid group, because it is now over a kilobyte of key share.
+
+## Why not bigger RSA?
+
+The obvious question is whether you could keep RSA and just use longer keys. The answer is no, for a structural reason. Shor's algorithm runs in time that grows polynomially with the bit length of the modulus. Doubling the key size makes the quantum attack more expensive by a polynomial factor, not an exponential one, and a machine that can attack 2048 bits can attack 4096 bits with more qubits and more time. Meanwhile the classical cost of RSA rises steeply with key size, and RSA-4096 public keys and signatures are 512 bytes each, twice the RSA-2048 size, with a much heavier private-key operation.
+
+There is also a timing argument. NIST's IR 8547 deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them after 2035. Longer RSA keys would not remove the migration work, only postpone the point where the quantum attack becomes practical.
+
+## Hard problems, honest trade-offs
+
+Choosing among the new algorithms is a set of trade-offs rather than a ranking.
+
+- **ML-KEM** is the default for key establishment. It has moderate public keys and small ciphertexts, and the hybrid with X25519 is already deployed in TLS and SSH.
+- **ML-DSA** is the general-purpose signature. Its signatures are around 2.4 to 4.6 kilobytes, which matters for certificate chains and for signed messages with many signatures.
+- **SLH-DSA** is the conservative choice when you want no lattice assumption at all, for example for root keys or firmware signing where a 7.8 to 30 kilobyte signature is acceptable and signing speed is not. The `s` variants are the smallest but the slowest to sign.
+- **FN-DSA** offers the smallest lattice signatures, but Cloudflare notes that Falcon signing is hard to implement securely and fast, and the standard is still in draft.
+
+Hybrids are the migration path most organizations pick. X25519MLKEM768 is specified in RFC 10024 with the TLS group codepoint 4588 (0x11EC). The hybrid stays secure as long as either component holds, so an attacker has to break both. A flaw found in ML-KEM alone would not expose a session that X25519 still protects, and a quantum break of X25519 alone would not expose one that ML-KEM still protects.
+
+## Where Vantage fits
+
+Vantage reports the algorithm families it detects in source code and in live endpoints, and it writes the results as JSON, SARIF 2.1.0 or a CycloneDX 1.6 CBOM. `vantage probe` checks the TLS key-exchange groups a server offers, including X25519MLKEM768, so you can see whether a hybrid is actually negotiable rather than just present in a library. Policy floors such as `min_key_bits` and `deny` live in `.vantage.toml`, and `--fail-on` lets CI stop on new findings. Vantage does not ship a built-in CNSA 2.0 profile, so you set your own floors for that.
+
+## Sources
+
+- [NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
+- [NIST FIPS 204, Module-Lattice-Based Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf)
+- [NIST FIPS 205, Stateless Hash-Based Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
+- [Cloudflare, Another look at post-quantum signatures](https://blog.cloudflare.com/another-look-at-pq-signatures/)
+- [Red Sift, post-quantum ML-KEM performance](https://redsift.com/blog/post-quantum-mlkem-performance)
+- [RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/rfc/rfc10024)

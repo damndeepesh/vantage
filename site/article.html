@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vantage Insights: Article</title>
+    <meta
+      name="description"
+      content="Technical writing on post-quantum cryptographic inventory, blind benchmarking, and live endpoint probing."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161822'/%3E%3Cpath d='M6.5 8.5h5.2l4.3 12.2 4.3-12.2h5.2L18 24.5h-4L6.5 8.5Z' stroke='%235B8CFF' stroke-width='2.1' fill='none'/%3E%3Cpath d='M11.5 8.5h9' stroke='%235B8CFF' stroke-width='2.1'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" defer></script>
+    <script src="./main.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="bg-canvas__halo"></div>
+      <div class="bg-canvas__grid"></div>
+      <div class="bg-canvas__dots"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="nav-capsule">
+          <a class="brand-link" href="./index.html" aria-label="Vantage home">
+            <svg class="brand-mark" width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4H8L11 15.5L14 4H19.5L12.8 18.5H9.2L2.5 4Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="miter"
+              />
+              <path d="M7 4H15" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            <span>Vantage</span>
+            <span class="brand-ver tabular">v0.1.0</span>
+          </a>
+
+          <nav aria-label="Primary navigation">
+            <ul class="nav-links">
+              <li><a class="nav-link" href="./index.html#capabilities">Capabilities</a></li>
+              <li><a class="nav-link" href="./index.html#workflow">CI workflow</a></li>
+              <li><a class="nav-link" href="./usage.html">Usage</a></li>
+              <li><a class="nav-link" href="./insights.html" aria-current="page">Insights</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <a
+              class="btn btn--ghost btn--compact btn--with-leading-icon"
+              href="https://github.com/damndeepesh/vantage"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <button class="btn btn--primary btn--compact" type="button" data-open-modal="install-modal">
+              Get Vantage
+            </button>
+            <button
+              class="nav-menu-btn"
+              type="button"
+              data-open-modal="mobile-nav-modal"
+              aria-label="Open navigation menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <article class="article-shell" id="article-root">
+          <div class="container">
+            <div class="article-container">
+              <div class="article-topbar" data-hero-stagger>
+                <a class="article-back" href="./insights.html">
+                  <span aria-hidden="true">&larr;</span>
+                  <span>All insights</span>
+                </a>
+                <button
+                  class="copy-btn"
+                  id="article-share-btn"
+                  type="button"
+                  data-copy=""
+                  data-copy-label="article link"
+                  aria-label="Copy link to article"
+                >
+                  <span class="copy-btn__icon-wrap" aria-hidden="true">
+                    <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span data-copy-text>Share article</span>
+                </button>
+              </div>
+
+              <header class="article-head" data-hero-stagger>
+                <span class="blog-card__cat" id="article-cat">Engineering</span>
+                <h1 class="article-title" id="article-title">Loading article…</h1>
+                <p class="article-summary" id="article-summary"></p>
+                <div class="article-meta tabular" id="article-meta"></div>
+              </header>
+
+              <div class="mdx-prose" id="article-body"></div>
+
+              <nav class="article-pager" aria-label="Adjacent articles">
+                <a class="article-pager__link" id="article-prev" href="./insights.html" hidden>
+                  <span class="article-pager__dir">&larr; Previous insight</span>
+                  <span class="article-pager__title" id="article-prev-title"></span>
+                </a>
+                <a class="article-pager__link article-pager__link--next" id="article-next" href="./insights.html" hidden>
+                  <span class="article-pager__dir">Next insight &rarr;</span>
+                  <span class="article-pager__title" id="article-next-title"></span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </article>
+
+        <section class="section section--tinted" aria-labelledby="cta-title">
+          <div class="container">
+            <div class="cta-band" data-reveal>
+              <div class="cta-band__copy">
+                <h2 class="cta-band__title" id="cta-title">Run Vantage on your own repositories.</h2>
+                <p class="cta-band__desc">
+                  Install the static Rust binary, generate a CycloneDX 1.6 CBOM, and enforce post-quantum baselines in CI.
+                </p>
+              </div>
+              <div class="cta-band__actions">
+                <button class="btn btn--primary btn--with-trailing-icon" type="button" data-open-modal="install-modal">
+                  <span>Get Vantage CLI</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <a class="btn btn--secondary" href="./insights.html">Browse all insights</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="ft" id="footer">
+        <div class="container">
+          <div class="ft__top">
+            <div class="ft__intro">
+              <p class="ft__statement">Find the cryptography a quantum computer could break, and track the fix.</p>
+              <p class="ft__note">Open source, Apache-2.0. Nothing leaves your repository.</p>
+              <dl class="ft__facts">
+                <div class="ft__fact">
+                  <dt>Install</dt>
+                  <dd>
+                    <code>cargo install vantage-crypto</code>
+                    <button class="copy-btn copy-btn--dark" type="button" data-copy="cargo install vantage-crypto" data-copy-label="install command"><span data-copy-text>Copy</span></button>
+                  </dd>
+                </div>
+                <div class="ft__fact">
+                  <dt>Source</dt>
+                  <dd><a href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer"><code>damndeepesh/vantage</code></a></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="ft__cols">
+            <nav class="ft__col" aria-labelledby="ft-product">
+              <h2 class="ft__title" id="ft-product">Product</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./index.html#capabilities">Capabilities</a></li>
+              <li><a class="ft__link" href="./index.html#workflow">CI workflow</a></li>
+              <li><a class="ft__link" href="./index.html#benchmarks">Benchmarks</a></li>
+              <li><a class="ft__link" href="./usage.html">Usage reference</a></li>
+              <li><a class="ft__link" href="./article.html?doc=coverage-gaps">Coverage gaps</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-learn">
+              <h2 class="ft__title" id="ft-learn">Learn</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./insights.html">All insights</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-post-quantum-cryptography">What is PQC?</a></li>
+              <li><a class="ft__link" href="./article.html?post=rsa-and-ecc-vs-pqc-algorithms">PQC vs RSA and ECC</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-a-cbom">What is a CBOM?</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-migration-roadmap">Migration roadmap</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-standards">
+              <h2 class="ft__title" id="ft-standards">Standards</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./article.html?post=nist-pqc-standards-fips-203-204-205">NIST FIPS 203, 204, 205</a></li>
+              <li><a class="ft__link" href="./article.html?post=compliance-timelines-ir-8547-eo-14412">Deadlines and mandates</a></li>
+              <li><a class="ft__link" href="./article.html?post=hybrid-key-exchange-x25519mlkem768">Hybrid TLS key exchange</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-certificates-and-pki">PQC certificates and PKI</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-project">
+              <h2 class="ft__title" id="ft-project">Project</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer">GitHub <span class="ft__ext" aria-hidden="true">&nearr;</span></a></li>
+              <li><a class="ft__link" href="./article.html?doc=architecture">Architecture</a></li>
+              <li><a class="ft__link" href="./article.html?doc=changelog">Changelog</a></li>
+              <li><a class="ft__link" href="./article.html?doc=security">Security policy</a></li>
+              </ul>
+            </nav>
+            </div>
+          </div>
+          <div class="ft__wordmark" aria-hidden="true"><span>Vantage</span></div>
+          <div class="ft__bottom">
+            <p class="ft__legal">&copy; 2026 Vantage Crypto <a href="https://github.com/damndeepesh/vantage/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a> <a href="./article.html?doc=security">Security</a> <a href="#top">Back to top &uarr;</a></p>
+            <p class="ft__stack">Zero telemetry <span aria-hidden="true">|</span> Rust 1.88+ <span aria-hidden="true">|</span> JSON, SARIF, CBOM</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Quickstart & Install Modal -->
+    <dialog class="modal" id="install-modal" aria-labelledby="install-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="install-modal-title">Install &amp; run Vantage</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close install dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist" aria-label="Installation methods">
+          <button class="modal-tab" type="button" role="tab" aria-selected="true" data-install-tab="cargo">Cargo</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">From source</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="action">GitHub Action</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="mcp">Claude MCP</button>
+        </div>
+        <div class="modal-snippet-box">
+          <div class="modal-snippet-top">
+            <p id="install-modal-desc">Installs the static vantage CLI binary from crates.io (requires Rust 1.88+).</p>
+            <button
+              class="copy-btn"
+              id="install-modal-copy"
+              type="button"
+              data-copy="cargo install vantage-crypto"
+              data-copy-label="install snippet"
+              aria-label="Copy install snippet"
+            >
+              <span class="copy-btn__icon-wrap" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span data-copy-text>Copy</span>
+            </button>
+          </div>
+          <pre class="code-block"><code id="install-modal-code">cargo install vantage-crypto</code></pre>
+        </div>
+        <p class="modal-note" id="install-modal-note">
+          Verify installation with vantage --version and run vantage scan . inside any repository.
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Mobile Navigation Pop-up -->
+    <dialog class="modal" id="mobile-nav-modal" aria-labelledby="mobile-nav-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mobile-nav-title">Navigation</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="./index.html#capabilities">Capabilities</a></li>
+          <li><a class="mobile-nav-link" href="./index.html#workflow">CI workflow</a></li>
+          <li><a class="mobile-nav-link" href="./index.html#benchmarks">Benchmarks</a></li>
+          <li><a class="mobile-nav-link" href="./insights.html">Insights</a></li>
+          <li><a class="mobile-nav-link" href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+        </ul>
+        <button class="btn btn--primary" type="button" data-open-modal="install-modal">Get Vantage CLI</button>
+      </div>
+    </dialog>
+
+    <!-- Floating Copy Toast Notification -->
+    <div class="toast-pill" id="toast-pill" hidden>
+      <svg class="toast-pill__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="toast-pill__text" id="toast-text">Copied to clipboard</span>
+      <button class="toast-pill__close" id="toast-close" type="button" aria-label="Dismiss notification">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+---
+title: "What is a CBOM? The Cryptographic Bill of Materials explained"
+slug: "what-is-a-cbom"
+date: "2026-12-04"
+category: "Architecture"
+readTime: "9 min read"
+summary: "What a Cryptographic Bill of Materials records, how the CycloneDX 1.6 model represents it, where ECMA-424 stands, and what a CBOM cannot tell you."
+sourceRef: "Part 07 · CBOM"
+---
+
+A Cryptographic Bill of Materials (CBOM) is a machine-readable list of the cryptography a piece of software or an organization depends on: which algorithms, key sizes, protocols, certificates and libraries are in use, and where each one appears. You cannot plan a migration away from an algorithm you have not listed, so the CBOM is usually the first artifact a post-quantum programme produces.
+
+<MetricGrid items="4|assetType values in CycloneDX 1.6;2|ECMA-424 editions, June 2024 and December 2025;2024|Year CycloneDX 1.6 added the CBOM model" />
+
+## Start with the SBOM
+
+A Software Bill of Materials (SBOM) is an inventory of the components inside a software product: libraries, their versions and the suppliers they come from. The idea is borrowed from manufacturing. A car maker keeps a bill of materials that lists every part and its supplier, so that when a bearing fails, the recall can be scoped to the cars that contain that bearing. An SBOM does the same for code. When a vulnerability is published in a library, you can find out in minutes which products ship it rather than in weeks.
+
+The US government formalised the minimum content of an SBOM in 2021 with the NTIA "Minimum Elements" report, issued under Executive Order 14028. CISA has since published an updated minimum-elements document, so check the current version before you write a procurement clause against the 2021 wording.
+
+The analogy holds for cryptography, with one important difference. A software component is either present or absent, and its version is usually enough to know whether it is affected. Cryptography is parameterised. "OpenSSL" tells you little. "RSA with a 2048-bit modulus, used for TLS server authentication in one service and for JWT signing in another" tells you what you need to decide whether the usage must change. A CBOM therefore records the algorithm, its parameters and the place it is used, not only the package that provides it.
+
+## What a CBOM records
+
+A useful CBOM answers five questions about each cryptographic use:
+
+- **What is the primitive?** For example RSA signature, AES-GCM encryption, SHA-256 hashing, or X25519 key agreement.
+- **What are the parameters?** Key size, curve, mode, output length. A key size is only a fact when you know it. If the code reads the key size from a configuration file at runtime, the honest value is "not determined", not a guess.
+- **What protocol or object carries it?** A TLS 1.3 handshake, an SSH host key, an X.509 certificate with a given expiry, a stored JWE, a file encrypted with a password-derived key.
+- **Which concrete library implements it?** `crypto/rsa` in Go, `cryptography` in Python, a hardware security module behind a PKCS#11 interface.
+- **Where is it used?** A file and line, a host and port, a deployment, or a certificate fingerprint.
+
+The first two points describe the algorithm. The last three describe the occurrence. Keeping them separate matters, because one algorithm definition can be referenced from many places, and migration work is almost always per occurrence.
+
+## The CycloneDX 1.6 model
+
+CycloneDX is an OWASP-hosted BOM standard. Version 1.6, released in 2024, added a model for cryptographic assets, which is the part most people mean when they say CBOM. Each cryptographic asset is a `component` with `type` set to `cryptographic-asset`, and its details live under `cryptoProperties`. The `assetType` field says what kind of asset it is. CycloneDX 1.6 defines four values:
+
+| assetType                 | What it describes                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `algorithm`               | A primitive with its parameters, for example AES-128-GCM or RSA with a 2048-bit parameter set                 |
+| `certificate`             | An X.509 certificate or similar, with its subject, validity and signature algorithm                           |
+| `protocol`                | A protocol configuration such as TLS 1.3 with its cipher suites and key-exchange groups                       |
+| `related-crypto-material` | Keys, tokens, secrets and other material that an algorithm operates on, such as a public key or a private key |
+
+A minimal, illustrative CBOM entry for AES-128-GCM looks like this. It follows the field names and the shape used in the CycloneDX cryptographic-key use case example:
+
+```json
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-gcm@1.0",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": ["keygen", "encrypt", "decrypt"],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      }
+    }
+  ]
+}
+```
+
+Reading the fields:
+
+- `primitive` is `ae` (authenticated encryption). Other values describe signatures, key encapsulation and hashes.
+- `parameterSetIdentifier` carries the key length, here `128`. For RSA it would be the modulus size.
+- `cryptoFunctions` lists what the implementation can do with the algorithm.
+- `classicalSecurityLevel` and `nistQuantumSecurityLevel` record strength. The second field is the one that matters for migration planning, because it separates algorithms that a quantum attacker would break from those that are only weakened.
+- `oid` is the ASN.1 object identifier, which lets a tool match the entry against X.509 and PKCS data.
+
+Certificates, keys and protocol configurations get their own property blocks (`certificateProperties`, `relatedCryptoMaterialProperties`, `protocolProperties`) and link to algorithm entries through `bom-ref` values. That linking is what turns a flat list into a graph, so a tool can say "this certificate's signature uses RSA-2048, and this service presents that certificate."
+
+## Where the standard stands
+
+The CBOM model was developed by IBM Research and merged into CycloneDX 1.6. CycloneDX is also published as ECMA-424. The first edition, from June 2024, corresponds to CycloneDX 1.6. The second edition is listed by Ecma as "CycloneDX Bill of materials specification", dated December 2025, and corresponds to CycloneDX 1.7, which OWASP released on 21 October 2025. The 1.7 release adds standardised lists of algorithm families and elliptic curves that can be used outside CycloneDX.
+
+Two practical consequences. Check the `specVersion` your tool writes before you assume a field exists, because the enumerations changed between releases. The Ecma edition is the form a standards body can cite, which matters when a procurement or audit document names a specific version.
+
+Who needs a CBOM, and why:
+
+- **Migration planners** need to know which algorithms are in use, where, and with what parameters, before they can rank the work. Public-key algorithms that a sufficiently large quantum computer would break are the first group. NIST IR 8547 sets a 2030 deprecation and a 2035 disallowance target for quantum-vulnerable public-key algorithms. The final publication is dated October 2026. Check the full text of NIST IR 8547 for each security-strength detail before you quote a date.
+- **Auditors and assessors** ask for evidence that an inventory exists and is kept current. A CBOM that is generated from code is easier to keep current than a spreadsheet.
+- **Government and critical-infrastructure programmes** increasingly ask suppliers for inventories. The EU's coordinated PQC roadmap, published in June 2025, sets checkpoints at the end of 2026, 2030 and 2035. The NSA's CNSA 2.0 guidance sets its own timeline for national security systems. Take NSA's dates from its own CNSA 2.0 documents.
+
+## CBOM, SBOM and SARIF are different files
+
+These three formats are often confused, and they answer different questions.
+
+- An **SBOM** says what components a product contains. It is about supply chain and vulnerability matching.
+- A **CBOM** says which cryptographic assets a product or organization uses, with parameters and occurrences. It is about migration and assurance.
+- **SARIF 2.1.0** is the OASIS standard for static analysis results. It says "this line is a problem, with this severity". GitHub code scanning consumes it. A SARIF file is a list of findings with locations, not an inventory of assets.
+
+CycloneDX can carry SBOM and CBOM data in one document, because both are component lists. Many teams still keep the two apart, since a CBOM is usually regenerated on every build and an SBOM is often archived per release. Either way, a CBOM is not a set of findings. It is the inventory that findings are computed against.
+
+## Static and runtime discovery
+
+A CBOM can be built from two kinds of evidence, and each misses things the other sees.
+
+Static discovery reads source code, dependency manifests, binaries, container images and configuration files. It finds every place a call to `rsa.GenerateKey` or a TLS config with a cipher list appears in the code it reads. Its weaknesses are dynamic values, unread files, and code paths that only exist after a build step.
+
+Runtime discovery connects to a running system. For TLS and SSH, that means probing an endpoint and recording what it accepts: protocol versions, key-exchange groups, host-key algorithms, the certificate chain. It sees the deployed configuration, including the parts vendors ship in binaries you did not build. Its weakness is scope. A probe reports what the server supports, not what each client will negotiate, and it only sees endpoints you point it at.
+
+A useful CBOM merges both and records which source each entry came from, so a reviewer can tell an observed fact from an inferred one.
+
+## Limits
+
+A CBOM is an inventory, not a judgment. It does not tell you whether a system is secure, whether an algorithm was implemented correctly, or whether a key is still protected. Three limits matter in practice:
+
+- **Completeness is unknown.** You can report what you found, and measure recall against a corpus where the true answer is known. You cannot report what you missed without that measurement.
+- **Unknowns are real.** A parameter that depends on runtime input is `unknown`. Filling it with a default makes the CBOM look complete and misleads everyone downstream.
+- **Standards move.** Field names, enumeration values and the mapping to post-quantum security levels change between CycloneDX versions and as NIST revises its guidance. Pin the version you generate and re-check the mapping when you upgrade.
+
+<Callout type="warn" title="A CBOM does not prove anything is quantum-safe">
+  A CBOM that lists ML-KEM or ML-DSA shows those algorithms are present. It does
+  not show that the implementation is correct, that hybrid modes are used where
+  you need them, or that long-lived keys have been rotated. Treat it as the
+  input to a migration plan, not as evidence of one.
+</Callout>
+
+## Where Vantage fits
+
+Vantage is an open-source Rust command-line tool that builds a cryptographic inventory from source code and live TLS, SSH, SMTP and IMAP endpoints. `vantage scan . --format cbom` writes a CycloneDX 1.6 CBOM, and `--format sarif` writes SARIF 2.1.0 for code scanning. Key sizes that it cannot resolve are reported as `unknown` rather than guessed. Go detection is the strongest part of the tool. Python detection is experimental, with 17.5% in-scope recall on the repositories it was measured against, so treat its output as partial.
+
+## Sources
+
+- [CycloneDX cryptographic key use case, with the 1.6 cryptographic-asset example](https://cyclonedx.org/use-cases/cryptographic-key/)
+- [CycloneDX v1.7 release announcement](https://cyclonedx.org/news/cyclonedx-v1.7-released)
+- [Ecma International, ECMA-424 (CycloneDX Bill of materials specification)](https://ecma-international.org/publications-and-standards/standards/ecma-424/)
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)
+- [OASIS, SARIF Version 2.1.0 Plus Errata 01](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html)

@@ -1,0 +1,106 @@
+---
+title: "What is post-quantum cryptography? A plain-English guide"
+slug: "what-is-post-quantum-cryptography"
+date: "2026-12-04"
+category: "Foundations"
+readTime: "8 min read"
+summary: "What encryption and signatures do, why a quantum computer breaks some of them and not others, how far away that is, and why migration starts now."
+sourceRef: "Part 01 · Basics"
+---
+
+Post-quantum cryptography (PQC) is the set of algorithms designed to keep working after someone builds a quantum computer large enough to run Shor's algorithm. The public-key systems that protect most connections today, RSA and elliptic-curve cryptography, would not survive that machine. Symmetric ciphers such as AES mostly would, with a smaller loss of safety margin. This guide starts from what cryptography is for and ends with the timeline.
+
+<MetricGrid items="2030|NIST deprecates quantum-vulnerable public-key algorithms;2035|NIST disallows them in its standards;Under 1M|Noisy qubits in the 2025 RSA-2048 estimate by Gidney;0.1%|Gate error rate assumed in that estimate" />
+
+## What cryptography is for
+
+Cryptography gives you three guarantees, and each one is a separate problem.
+
+- **Confidentiality** means only the intended reader can read a message. Encryption provides it.
+- **Integrity** means the message was not changed in transit. A message authentication code or a signature provides it.
+- **Authenticity** means the message came from who it claims to come from. A digital signature, or a certificate that binds a public key to a name, provides it.
+
+A TLS connection to a bank uses all three at once. The server's certificate lets your browser check that it is talking to the bank (authenticity). The session key encrypts each record (confidentiality). An authentication tag on each record makes any modification detectable (integrity).
+
+## Symmetric and public-key cryptography
+
+A **symmetric** cipher uses one secret key for both encrypting and decrypting. AES-256 takes a 256-bit (32-byte) key and works on 16-byte blocks. Both sides must already hold the same key, and that is the hard part on the internet, where a browser has never met most of the servers it talks to.
+
+**Public-key** (asymmetric) cryptography solves this with a pair of keys. The public key can be shared with anyone. The private key stays with its owner. Data encrypted with the public key can only be opened with the private key. A signature runs the other way: the private key produces it, and anyone holding the public key can check it.
+
+In practice the two are combined. A public-key exchange lets two parties agree on a fresh symmetric key over an open network, and the symmetric cipher then carries the bulk data. The quantum problem sits in the public-key half, which is why this guide keeps returning to it.
+
+Three public-key families cover nearly everything deployed today:
+
+- **RSA** rests on the difficulty of factoring a large number into its two prime factors.
+- **Diffie-Hellman (DH)** and **elliptic-curve Diffie-Hellman (ECDH)**, including the X25519 curve, rest on the discrete logarithm problem: given g and g^x, recover x.
+- **ECDSA** and **Ed25519** are signature schemes built on the same elliptic-curve discrete logarithm problem.
+
+The next post in this series works through each one with small numbers.
+
+## What a quantum computer is, and what it is not
+
+A classical bit is either 0 or 1. A quantum bit, or qubit, can be prepared in a superposition of both. Several qubits can be entangled, so that the machine's joint state carries amplitudes spread over many bit patterns at once. A quantum algorithm steers those amplitudes so that wrong answers cancel and the right one becomes likely when the machine is measured.
+
+Measurement returns a single outcome. That is why a quantum computer is not a machine that tries every answer in parallel and hands you all of them. It is also why it is not a faster laptop. For word processing, databases and web servers it offers no advantage. It helps with a small set of problems whose structure lets interference do the work, and factoring and discrete logarithms are two of them.
+
+Qubits are fragile. Noise flips or dephases them, so useful computation needs quantum error correction, where many physical qubits jointly encode one more reliable logical qubit. Most attack estimates count physical qubits, which is one reason the numbers look so large.
+
+As of this writing, no quantum computer has broken an RSA or elliptic-curve key of real size. Claims of a broken key usually involve very small numbers or a classical shortcut, not Shor's algorithm running at scale.
+
+## Shor's algorithm and Grover's algorithm
+
+Two quantum algorithms matter here, and they affect different primitives.
+
+**Shor's algorithm** finds the period of a function, and that period gives you the factors of an integer or a discrete logarithm in a suitable group. Its running time grows polynomially with the size of the input, while the best known classical factoring methods grow much faster. Against RSA it recovers the private key from the public modulus. Against ECDH and ECDSA it recovers the private key from the public point. The key size does not save you. A 4096-bit RSA key falls to the same algorithm, it just needs more qubits.
+
+**Grover's algorithm** searches an unstructured space of N possibilities in roughly the square root of N steps. Brute-forcing an n-bit symmetric key takes about 2^n steps classically. Grover's search reduces that to about 2^(n/2). A naive count therefore gives AES-128 about 64 bits of strength and AES-256 about 128 bits.
+
+The naive count overstates the threat. Grover's iterations depend on each other, so they must run one after another, and splitting the search across many machines gives back much of the speedup. Filippo Valsorda's analysis, linked below, works through this serial-depth limit and concludes that AES-128 and SHA-256 remain secure for the foreseeable future. NIST's IR 8547 keeps all AES key sizes approved and uses AES-128 as the benchmark for the lowest PQC security category.
+
+## What breaks and what survives
+
+| Primitive | Examples | Effect of a large quantum computer | Action |
+| --- | --- | --- | --- |
+| RSA | RSA-2048, RSA-3072, RSA-4096 | Broken by Shor | Move to ML-KEM or ML-DSA |
+| Elliptic-curve | X25519, ECDH, P-256, ECDSA, Ed25519 | Broken by Shor | Move to ML-KEM or ML-DSA |
+| Finite-field DH | DH, DSA | Broken by Shor | Move to ML-KEM or ML-DSA |
+| Symmetric ciphers | AES-128, AES-256, ChaCha20 | Grover halves the exponent | Keep; use AES-256 where policy requires it |
+| Hash functions | SHA-256, SHA-384, SHA-3 | Grover applies to preimages | Keep; SHA-2 and SHA-3 remain approved |
+
+The rule of thumb is simple. If an algorithm's security depends on factoring or discrete logs, a quantum computer changes it from hard to practical. If it depends on the output of a symmetric cipher or hash, the quantum change is a square root that you can absorb by choosing a larger key.
+
+## How far away is it?
+
+Nobody knows the date. Anyone who gives you one with confidence is guessing. What can be measured is the resource cost of the attack, and that number has moved a lot.
+
+In 2019, Craig Gidney and Martin Ekerå estimated that a 2048-bit RSA integer could be factored in about eight hours using 20 million noisy qubits. In May 2025, Gidney published a new estimate with better arithmetic: a 2048-bit RSA integer could be factored in under a week using fewer than one million noisy qubits. The paper keeps the 2019 physical assumptions, a uniform gate error rate of 0.1% and a surface-code cycle time of 1 microsecond. Gidney also says that, without changing those assumptions, he sees no route to another order-of-magnitude cut in qubits.
+
+Read that as a bound on the engineering, not a forecast. It is an estimate for a machine that does not exist. Real hardware has to reach those error rates, scale to those qubit counts, and keep them stable for days. Progress could stall for a decade or arrive sooner than planners expect. The sensible position is to plan for the second case without assuming it will happen on a schedule.
+
+## Why start now: harvest now, decrypt later
+
+A signature only needs a quantum computer at the moment someone wants to forge it. Encrypted traffic is different. An adversary can record it today and decrypt it later, once a suitable machine exists. NIST's IR 8547 calls this "harvest now, decrypt later" and says it makes starting the transition urgent for data that stays sensitive for years, such as government secrets or medical records.
+
+That is why key establishment migrates first. A recorded TLS session that used only classical key exchange can be decrypted once the private key is recovered, and nothing about the record expires. Signatures matter too, but a forged signature is only a problem while the forger is active.
+
+The public timeline in IR 8547, finalized in October 2026, is as follows.
+
+1. **Now:** inventory every place RSA, DH, ECDH and ECDSA are used. That includes TLS, SSH, code signing, JSON Web Tokens and internal certificate authorities.
+2. **Now:** turn on hybrid key exchange where your stack supports it. A hybrid combines a classical exchange with a post-quantum one, so an attacker has to break both.
+3. **After 2030:** NIST deprecates quantum-vulnerable public-key algorithms. They remain usable, but the data owner must assess the risk. US federal high-value systems also face the December 31, 2030 deadline for PQC key establishment and December 31, 2031 for signatures, set by Executive Order 14412.
+4. **After 2035:** NIST disallows those algorithms in its standards and guidelines.
+
+<Callout type="note" title="What is uncertain">
+The exact qubit count for a real attack is unknown, because it depends on hardware error rates that have not been demonstrated at that scale. The 2030 and 2035 dates are policy decisions, not predictions of when a quantum computer will arrive.
+</Callout>
+
+## Where Vantage fits
+
+Vantage is an open-source command-line tool that builds a cryptographic inventory of your code and of live endpoints. `vantage scan .` reads the source and reports which algorithms and key sizes it uses. Go detection is the strong part; Python support is experimental and has low recall. A key size Vantage cannot resolve appears as `unknown` rather than a guess. `vantage probe` reports what a server supports for TLS, SSH, SMTP and IMAP, and it should only be pointed at hosts you are authorized to test. Output comes as JSON, SARIF 2.1.0 or a CycloneDX 1.6 CBOM, and `--fail-on` lets a CI job stop on new findings. It produces an inventory and evidence; it does not certify that anything is quantum-safe.
+
+## Sources
+
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final)](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)
+- [Craig Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv:2505.15917](https://arxiv.org/abs/2505.15917)
+- [Filippo Valsorda, 128 bits of security and Grover's algorithm](https://words.filippo.io/128-bits/)

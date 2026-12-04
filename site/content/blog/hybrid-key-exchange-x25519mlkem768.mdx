@@ -1,0 +1,107 @@
+---
+title: "Hybrid key exchange: why X25519MLKEM768 runs two algorithms at once"
+slug: "hybrid-key-exchange-x25519mlkem768"
+date: "2026-12-04"
+category: "Protocols"
+readTime: "9 min read"
+summary: "How the X25519MLKEM768 hybrid key exchange works, why browsers and servers combine it with classic ECDH, what its key shares cost on the wire, and which libraries enable it by default."
+sourceRef: "Part 10 · Hybrid"
+---
+
+A hybrid key exchange runs a classic elliptic-curve Diffie-Hellman exchange and a post-quantum key encapsulation side by side, then mixes both results into one session key. The combination most deployed today is `X25519MLKEM768`, a TLS 1.3 named group that pairs X25519 with ML-KEM-768. The point of running both is that the session stays safe if either algorithm turns out to be broken.
+
+<MetricGrid items="1216 B|Client key share for X25519MLKEM768;1120 B|Server key share;52%|Human web traffic PQ-encrypted, early Dec 2025;4588 (0x11EC)|IANA TLS group code point" />
+
+## Key exchange in plain words
+
+A key exchange lets two parties who have never met agree on a secret that an eavesdropper cannot compute from the traffic they watch. In TLS 1.3 the client sends a **key share**, a public value for one group, and the server answers with its own. Both sides combine their private value with the other's public value and end up with the same shared secret. That secret feeds the key schedule that encrypts the rest of the connection.
+
+Elliptic-curve Diffie-Hellman (ECDH) does this with a curve. X25519 is ECDH over Curve25519, with 32-byte public keys. Its security rests on the discrete logarithm problem on an elliptic curve, which Shor's algorithm would solve on a sufficiently large quantum computer.
+
+A key encapsulation mechanism (KEM) does the same job with different mathematics. The client generates a key pair and sends the encapsulation key. The server runs `Encaps` on that key, which produces a ciphertext and a shared secret. The client runs `Decaps` on the ciphertext and gets the same secret. ML-KEM, standardised by NIST as FIPS 203, is a lattice-based KEM. Its security rests on the Module Learning With Errors problem, which no known quantum algorithm breaks efficiently.
+
+Two terms matter for the rest of this article. "Harvest now, decrypt later" describes an adversary who records encrypted traffic today and stores it until a quantum computer can break the key exchange. That threat is why key exchange is migrated first: a recorded handshake cannot be re-run later. A "CRQC" is a cryptographically relevant quantum computer, one large and reliable enough to run Shor's algorithm against real key sizes. No such machine exists today.
+
+## Why combine them
+
+Running ECDH and ML-KEM together looks redundant, so it is worth spelling out what each one protects against.
+
+If ML-KEM-768 turns out to have a flaw, whether a mathematical break or a bad implementation, X25519 still stops a passive eavesdropper today. The connection is then no weaker than it was before the upgrade. That is the reason the IETF draft and the published RFC describe hybrids as a way to get at least the security of the classical algorithm.
+
+If a CRQC arrives, X25519 falls, but ML-KEM still protects the session secret. This is the case that makes harvest-now-decrypt-later matter. The hybrid only holds if the attacker must break both halves.
+
+The trade-off is size and complexity. Two key exchanges mean more bytes in the handshake, two code paths to implement correctly, and a combiner that has to be right. NSA's CNSA 2.0 FAQ names ML-KEM-1024 as the required key-establishment algorithm for National Security Systems, and says the agency will not require hybrid products for security. Its stated objections to hybrids are complexity, compatibility, and the fact that a hybrid is an interim step that eventually has to move to pure post-quantum algorithms. The IETF went the other way and standardised the hybrid. The result is published as RFC 10024, "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3", a Proposed Standard dated August 2026. Browsers and libraries mostly followed the hybrid, so pure ML-KEM is the minority configuration on the open web today. No published data measuring how often pure ML-KEM is negotiated in TLS has been identified.
+
+## How the two secrets are combined
+
+The hybrid does not invent a new key exchange. It runs the two existing ones, takes the two shared secrets, and concatenates them. The IETF draft defines the combiner for `X25519MLKEM768` as the ML-KEM shared secret followed by the X25519 shared secret, 64 bytes in total. The draft names the order explicitly because other hybrids use the reverse order, and a mismatch would make two implementations derive different keys.
+
+The concatenated value is not used as the session key directly. It goes into the TLS 1.3 key schedule, which runs HKDF to derive the traffic keys. The draft points to NIST SP 800-56C as approving HKDF-based derivation with two distinct shared secrets, which is the reason the concatenate-then-KDF design is considered sound.
+
+A simplified view of the derivation:
+
+```text
+ss_mlkem  = 32 bytes   (ML-KEM-768 shared secret)
+ss_x25519 = 32 bytes   (X25519 shared secret)
+combined  = ss_mlkem || ss_x25519          (64 bytes)
+traffic   = HKDF(combined, transcript hash, labels)
+```
+
+The attacker has to recover both 32-byte values, or break the KDF, to learn the traffic keys. That is the formal reason the hybrid is at least as strong as its stronger component.
+
+## Group names and code points
+
+Hybrid groups are named after their parts. The three you will see in TLS are:
+
+| Group              | IANA code point | Classical part  | Client key share | Server key share |
+| ------------------ | --------------- | --------------- | ---------------- | ---------------- |
+| X25519MLKEM768     | 0x11EC (4588)   | X25519          | 1216 bytes       | 1120 bytes       |
+| SecP256r1MLKEM768  | 0x11EB (4587)   | NIST P-256 ECDH | 1249 bytes       | 1153 bytes       |
+| SecP384r1MLKEM1024 | 0x11ED (4589)   | NIST P-384 ECDH | 1665 bytes       | 1665 bytes       |
+
+The sizes come from the draft's key share section. For X25519MLKEM768 the client share is the 1184-byte ML-KEM-768 encapsulation key followed by a 32-byte X25519 public key, which is 1216 bytes. The server share is the 1088-byte ML-KEM-768 ciphertext followed by a 32-byte X25519 public key, which is 1120 bytes.
+
+SecP256r1MLKEM768 exists for deployments that need a NIST curve, usually for a FIPS-validated stack. Its ECDH part is a 65-byte uncompressed P-256 point, so the client share is 65 + 1184 = 1249 bytes. SecP384r1MLKEM1024 pairs P-384 with ML-KEM-1024, the parameter set that CNSA 2.0 requires. The ML-KEM-1024 parts are larger: 1568 bytes for the encapsulation key and 1568 bytes for the ciphertext, plus 97 bytes for an uncompressed P-384 point, which gives 1665 bytes on both sides.
+
+Compare that with a classic X25519 key share of 32 bytes on each side, and the cost is clear. The hybrid adds about 1.2 KB to the client's first message and about 1.1 KB to the server's reply.
+
+## The ClientHello size problem
+
+TLS 1.3 starts with a ClientHello, which lists the client's supported groups and sends a key share for at least one of them. Browsers send key shares for the hybrid group and for X25519, so the ClientHello grows by roughly 1.2 KB. That pushes it past a single Ethernet-sized TCP segment. The Maximum Segment Size on standard Ethernet is 1460 bytes, and a ClientHello with the hybrid share plus the usual extensions no longer fits in one segment.
+
+The trouble is what sits between the client and the server. A load balancer, firewall or intrusion detection box that expects the whole ClientHello in one packet can drop, truncate or misroute it. Some devices read the Server Name Indication from the first packet to pick a backend. If the ClientHello is split, that device sees part of the message and either fails or sends the connection to the wrong place. Go's release notes for version 1.24 describe the same failure mode from the server side. Go enables the hybrid by default, and the `tlsmlkem=0` GODEBUG setting exists for "buggy TLS servers that do not handle large records correctly, causing a timeout during the handshake."
+
+Apple hit the same problem. Its guidance for network administrators says that from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 the ClientHello includes `X25519MLKEM768` in `supported_groups`, and that some legacy servers fail on the larger message because of TLS implementations that cannot read large ClientHello messages. Apple provides a temporary compatibility mode for those servers and says it will not exist in a future release. If you run a middlebox, the practical test is simple: connect with a client that offers the hybrid and see whether the handshake completes.
+
+## How it reached production
+
+The rollout took about two years and went through a draft codepoint first. The timeline below uses dates from primary release notes or the vendor's own post.
+
+1. In 2024 Chrome 124 turned on the earlier Kyber-based hybrid for TLS 1.3 and QUIC on desktop. Google's September 2024 post on the switch to ML-KEM, [A new path for Kyber on the web](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html), says the Kyber codepoint 0x6399 would be replaced by 0x11EC and that the change waited until Chrome 131 so server operators could update.
+2. Chrome 131, released in November 2024, moved to the standardised ML-KEM hybrid.
+3. OpenSSH 9.9 added `mlkem768x25519-sha256`. OpenSSH 10.0, released on 9 April 2025, made it the default key agreement in `ssh`, and disabled finite-field Diffie-Hellman in `sshd` by default. The [OpenSSH 10.0 release notes](https://www.openssh.org/txt/release-10.0) state both changes.
+4. OpenSSL 3.5.0 shipped in April 2025 and changed the default TLS key shares to offer `X25519MLKEM768` and `X25519`. The [OpenSSL 3.5 release notes](https://openssl-library.org/news/openssl-3.5-notes) list ML-KEM, ML-DSA and SLH-DSA support among the new algorithms.
+5. Go 1.24, released in February 2025, enables `X25519MLKEM768` by default when `Config.CurvePreferences` is nil, and the [Go 1.24 release notes](https://go.dev/doc/go1.24) say so in the crypto/tls section.
+6. Apple's iOS 26 and macOS Tahoe 26 advertise the hybrid by default for TLS 1.3 connections made through system networking, as described in [Apple's network guidance](https://support.apple.com/en-gb/122756).
+7. By late October 2025, Cloudflare reported that "over 50% (and rising!) of human traffic is protected against store-now/decrypt-later" in its [State of the post-quantum Internet in 2025](https://blog.cloudflare.com/pq-2025/) post, dated 28 October 2025. The same post says support at origin servers was 3.7% in 2025, up from 0.5% in 2023. The gap between client and server support is the single most useful fact in this list: browsers moved years ahead of the servers they talk to.
+
+Cloudflare's Radar year-in-review gives the global human-traffic figure as 29% at the start of 2025 and 52% in early December. Those numbers count traffic that reaches Cloudflare, so they describe Cloudflare's visitors, not the whole internet.
+
+## What "supported" means for a server
+
+A server that lists `X25519MLKEM768` in its supported groups is not necessarily using it. Preference order decides what is negotiated. Under TLS 1.3 the server picks a group from the client's offer, and a client that offers the hybrid and X25519 will get the hybrid only when the server prefers it. OpenSSL 3.5's default group list ranks the hybrid groups first, so a server on those defaults that receives a modern client will usually negotiate the hybrid. A server with a hand-written group list may not.
+
+The reverse also holds. A client that sends only X25519 gets no post-quantum protection, even against a server that supports the hybrid. Clients decide whether to send a hybrid key share, so a probe of a server tells you what the server can do, not what a given client will receive.
+
+## Where Vantage fits
+
+Vantage's TLS scanner reports the key exchange groups a server accepts, including `X25519MLKEM768`, and it records the server's and client's preference for TLS 1.2 cipher suites. Each result is labelled as what the server supports rather than what a particular client would negotiate, and a key size it cannot determine is reported as `unknown` rather than filled in. The `vantage probe` command runs these checks against explicit hosts and never scans address ranges. Part 11 covers how to run the probes by hand and read what they return.
+
+## Sources
+
+- [draft-ietf-tls-ecdhe-mlkem-05, IETF Datatracker archive](https://www.ietf.org/archive/id/draft-ietf-tls-ecdhe-mlkem-05.txt): code points, key share sizes, shared secret order
+- [Cloudflare, State of the post-quantum Internet in 2025 (28 Oct 2025)](https://blog.cloudflare.com/pq-2025/): human traffic share, origin support
+- [OpenSSH 10.0 release notes](https://www.openssh.org/txt/release-10.0): default key agreement, sshd default change
+- [OpenSSL 3.5 release notes](https://openssl-library.org/news/openssl-3.5-notes): default TLS key shares
+- [Go 1.24 release notes](https://go.dev/doc/go1.24): default X25519MLKEM768 and the tlsmlkem GODEBUG
+- [Apple, Prepare your network for quantum-secure encryption in TLS](https://support.apple.com/en-gb/122756): iOS 26 and macOS Tahoe 26 default behaviour

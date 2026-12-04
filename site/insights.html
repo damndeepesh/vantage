@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vantage Insights: Post-Quantum Cryptography &amp; Engineering Notes</title>
+    <meta
+      name="description"
+      content="Technical notes, blind-benchmark methodology, and post-quantum transition guides from building Vantage."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161822'/%3E%3Cpath d='M6.5 8.5h5.2l4.3 12.2 4.3-12.2h5.2L18 24.5h-4L6.5 8.5Z' stroke='%235B8CFF' stroke-width='2.1' fill='none'/%3E%3Cpath d='M11.5 8.5h9' stroke='%235B8CFF' stroke-width='2.1'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" defer></script>
+    <script src="./main.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="bg-canvas__halo"></div>
+      <div class="bg-canvas__grid"></div>
+      <div class="bg-canvas__dots"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="nav-capsule">
+          <a class="brand-link" href="./index.html" aria-label="Vantage home">
+            <svg class="brand-mark" width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4H8L11 15.5L14 4H19.5L12.8 18.5H9.2L2.5 4Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="miter"
+              />
+              <path d="M7 4H15" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            <span>Vantage</span>
+            <span class="brand-ver tabular">v0.1.0</span>
+          </a>
+
+          <nav aria-label="Primary navigation">
+            <ul class="nav-links">
+              <li><a class="nav-link" href="./index.html#capabilities">Capabilities</a></li>
+              <li><a class="nav-link" href="./index.html#workflow">CI workflow</a></li>
+              <li><a class="nav-link" href="./usage.html">Usage</a></li>
+              <li><a class="nav-link" href="./insights.html" aria-current="page">Insights</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <a
+              class="btn btn--ghost btn--compact btn--with-leading-icon"
+              href="https://github.com/damndeepesh/vantage"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <button class="btn btn--primary btn--compact" type="button" data-open-modal="install-modal">
+              Get Vantage
+            </button>
+            <button
+              class="nav-menu-btn"
+              type="button"
+              data-open-modal="mobile-nav-modal"
+              aria-label="Open navigation menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="insights-page-hero" aria-labelledby="insights-title">
+          <div class="container">
+            <h1 class="insights-page-hero__title" id="insights-title" data-hero-stagger>
+              Cryptography,
+              <span class="insights-page-hero__accent">explained plainly.</span>
+            </h1>
+            <p class="insights-page-hero__lead" data-hero-stagger>
+              A plain-English series on post-quantum cryptography, from what it is and why it matters to inventories, CBOMs and migration. Read it in order, or jump to a topic.
+            </p>
+          </div>
+        </section>
+
+        <section class="section" style="padding-block-start: 0; border-block-start: 0;" aria-label="Insights library">
+          <div class="container">
+            <article class="insights-spotlight" data-hero-stagger>
+              <div class="insights-spotlight__copy">
+                <span class="insights-spotlight__cat">Featured · Foundations</span>
+                <h2 class="insights-spotlight__title">
+                  What is post-quantum cryptography? A plain-English guide
+                </h2>
+                <p class="insights-spotlight__summary">
+                  What encryption and signatures do, why a quantum computer breaks some of them and not others, how far away that is, and why migration starts now.
+                </p>
+                <div class="insights-spotlight__foot">
+                  <span class="insights-spotlight__meta tabular">8 min read · Part 01 · Basics</span>
+                  <a
+                    class="insights-spotlight__trigger"
+                    href="./article.html?post=what-is-post-quantum-cryptography"
+                  >
+                    <span>Read article</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+              <div class="insights-spotlight__art" aria-hidden="true">
+                <svg viewBox="0 0 300 200" fill="none">
+                  <path d="M40 130L150 78L260 130L150 182L40 130Z" fill="rgba(91,140,255,0.12)" stroke="rgba(148,176,255,0.45)" stroke-width="1.4" />
+                  <path d="M40 105L150 53L260 105L150 157L40 105Z" fill="rgba(22,26,42,0.9)" stroke="rgba(148,176,255,0.55)" stroke-width="1.4" />
+                  <path d="M72 95L150 58L228 95L150 132L72 95Z" fill="rgba(91,140,255,0.22)" stroke="#7EA6FF" stroke-width="1.5" />
+                  <rect x="132" y="42" width="36" height="36" rx="8" fill="#3B6BFF" stroke="#AFC5FF" stroke-width="1.5" />
+                  <path d="M142 60l6 6 11-12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </article>
+
+            <div class="blog-controls" data-reveal>
+              <label class="blog-search"><span class="sr-only">Search articles</span><input id="blog-search" type="search" placeholder="Search articles" autocomplete="off" /></label>
+              <div class="filter-group" role="group" aria-label="Filter insights by topic">
+                <button class="filter-pill" type="button" data-blog-filter="all" aria-pressed="true">All topics</button>
+                <button class="filter-pill" type="button" data-blog-filter="Foundations" aria-pressed="false">Foundations</button>
+                <button class="filter-pill" type="button" data-blog-filter="Governance" aria-pressed="false">Governance</button>
+                <button class="filter-pill" type="button" data-blog-filter="Architecture" aria-pressed="false">Architecture</button>
+                <button class="filter-pill" type="button" data-blog-filter="Protocols" aria-pressed="false">Protocols</button>
+                <button class="filter-pill" type="button" data-blog-filter="Engineering" aria-pressed="false">Engineering</button>
+              </div>
+              <span class="blog-count tabular" id="blog-count">15 articles</span>
+            </div>
+
+            <div class="blog-grid" id="blog-grid">
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">01</span>
+                  <span class="blog-card__topic">Basics</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                  </div>
+                  <h3 class="blog-card__title">What is post-quantum cryptography? A plain-English guide</h3>
+                  <p class="blog-card__summary">
+                    What encryption and signatures do, why a quantum computer breaks some of them and not others, how far away that is, and why migration starts now.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">8 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=what-is-post-quantum-cryptography">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">02</span>
+                  <span class="blog-card__topic">Basics</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                  </div>
+                  <h3 class="blog-card__title">How public-key cryptography works: RSA, Diffie-Hellman and elliptic curves</h3>
+                  <p class="blog-card__summary">
+                    RSA, Diffie-Hellman and elliptic curves from first principles, with toy numbers you can check by hand, the hard problem behind each, and where they appear.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">8 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=how-public-key-cryptography-works">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">03</span>
+                  <span class="blog-card__topic">PQC vs RSA</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                  </div>
+                  <h3 class="blog-card__title">PQC vs RSA and ECC: what actually changes</h3>
+                  <p class="blog-card__summary">
+                    ML-KEM, ML-DSA, SLH-DSA and FN-DSA compared with RSA, X25519, P-256 and Ed25519 on key and signature bytes, speed, handshake cost and the hard problems behind them.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=rsa-and-ecc-vs-pqc-algorithms">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">04</span>
+                  <span class="blog-card__topic">Threat model</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                  </div>
+                  <h3 class="blog-card__title">Harvest now, decrypt later: the threat that starts before quantum computers exist</h3>
+                  <p class="blog-card__summary">
+                    How harvest-now-decrypt-later works, why it is about how long data must stay secret, Mosca's inequality with a worked example, and what to protect first.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">8 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=harvest-now-decrypt-later">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Governance">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">05</span>
+                  <span class="blog-card__topic">Standards</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Governance</span>
+                  </div>
+                  <h3 class="blog-card__title">NIST's post-quantum standards: FIPS 203, 204 and 205, and what is still open</h3>
+                  <p class="blog-card__summary">
+                    How NIST's eight-year post-quantum competition produced ML-KEM, ML-DSA and SLH-DSA, what each one is, what is still unstandardised, and why SIKE was broken.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">8 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=nist-pqc-standards-fips-203-204-205">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Foundations">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">06</span>
+                  <span class="blog-card__topic">How it works</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Foundations</span>
+                  </div>
+                  <h3 class="blog-card__title">Lattice cryptography explained: how ML-KEM and ML-DSA actually work</h3>
+                  <p class="blog-card__summary">
+                    What a lattice is, how Learning With Errors makes it hard, how ML-KEM encapsulates and decapsulates a shared secret step by step, and where implementations fail.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=lattice-cryptography-explained">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Architecture">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">07</span>
+                  <span class="blog-card__topic">CBOM</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Architecture</span>
+                  </div>
+                  <h3 class="blog-card__title">What is a CBOM? The Cryptographic Bill of Materials explained</h3>
+                  <p class="blog-card__summary">
+                    What a Cryptographic Bill of Materials records, how the CycloneDX 1.6 model represents it, where ECMA-424 stands, and what a CBOM cannot tell you.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=what-is-a-cbom">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Architecture">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">08</span>
+                  <span class="blog-card__topic">Inventory</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Architecture</span>
+                  </div>
+                  <h3 class="blog-card__title">How to build a cryptographic inventory, and why unknowns must stay unknown</h3>
+                  <p class="blog-card__summary">
+                    The sources a cryptographic inventory needs, how to rank what to migrate first, why static scanners should refuse to guess, and how to measure recall honestly.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=cryptographic-inventory-cbom-and-unknowns">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Architecture">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">09</span>
+                  <span class="blog-card__topic">Crypto-agility</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Architecture</span>
+                  </div>
+                  <h3 class="blog-card__title">Crypto-agility: how to design systems that can change their cryptography</h3>
+                  <p class="blog-card__summary">
+                    What crypto-agility means, why SHA-1, RC4 and SSLv3 migrations took years, and the design patterns, downgrade risks and tests that make an algorithm swap routine.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">10 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=crypto-agility">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Protocols">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">10</span>
+                  <span class="blog-card__topic">Hybrid</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Protocols</span>
+                  </div>
+                  <h3 class="blog-card__title">Hybrid key exchange: why X25519MLKEM768 runs two algorithms at once</h3>
+                  <p class="blog-card__summary">
+                    How the X25519MLKEM768 hybrid key exchange works, why browsers and servers combine it with classic ECDH, what its key shares cost on the wire, and which libraries enable it by default.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=hybrid-key-exchange-x25519mlkem768">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Protocols">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">11</span>
+                  <span class="blog-card__topic">Testing endpoints</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Protocols</span>
+                  </div>
+                  <h3 class="blog-card__title">Testing whether your TLS and SSH endpoints negotiate post-quantum key exchange</h3>
+                  <p class="blog-card__summary">
+                    How to check, with openssl s_client and ssh, whether a host negotiates X25519MLKEM768 or mlkem768x25519-sha256, what those checks cannot prove, and a before and after config for nginx and OpenSSH.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">8 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=probing-hybrid-pqc-tls-and-ssh">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Protocols">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">12</span>
+                  <span class="blog-card__topic">PKI</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Protocols</span>
+                  </div>
+                  <h3 class="blog-card__title">Post-quantum certificates: why PKI migrates later and costs more bytes</h3>
+                  <p class="blog-card__summary">
+                    What changes when ML-DSA replaces RSA and ECDSA in certificate chains, how the larger signatures hit TLS and QUIC, which proposals are trying to shrink them, and what to inventory now.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">9 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=pqc-certificates-and-pki">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Governance">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">13</span>
+                  <span class="blog-card__topic">Migration playbook</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Governance</span>
+                  </div>
+                  <h3 class="blog-card__title">A post-quantum migration playbook, step by step</h3>
+                  <p class="blog-card__summary">
+                    A practical order of work for post-quantum migration: owners, inventory, risk ranking, edge quick wins, libraries, vendors, signatures last, testing, rollback and metrics.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">10 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=pqc-migration-roadmap">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Governance">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">14</span>
+                  <span class="blog-card__topic">Deadlines</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Governance</span>
+                  </div>
+                  <h3 class="blog-card__title">Post-quantum deadlines: NIST IR 8547, EO 14412, OMB M-26-15 and the rest</h3>
+                  <p class="blog-card__summary">
+                    Verified post-quantum deadlines for the US, EU, UK, Canada and Australia, with a clear split between what is binding and what is guidance.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">7 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=compliance-timelines-ir-8547-eo-14412">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card" data-category="Engineering">
+                <div class="blog-card__index" aria-hidden="true">
+                  <span class="blog-card__num">15</span>
+                  <span class="blog-card__topic">CI</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__top">
+                    <span class="blog-card__cat">Engineering</span>
+                  </div>
+                  <h3 class="blog-card__title">Putting post-quantum crypto governance into CI</h3>
+                  <p class="blog-card__summary">
+                    How to run a cryptographic inventory on every pull request with a baseline, a gate, SARIF upload, expiring suppressions and exit codes that CI can act on.
+                  </p>
+                  <div class="blog-card__foot">
+                    <span class="blog-card__file tabular">7 min read</span>
+                    <a class="blog-card__trigger" href="./article.html?post=ci-baselines-and-continuous-pqc-gates">Read article &rarr;</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <p class="blog-empty" id="blog-empty" hidden>No articles match. Try a different term or topic.</p>
+
+            <a class="insights-bar-link" href="./index.html" data-reveal>
+              <span>Explore the Vantage CLI, CBOM exports &amp; live probe showcase</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section section--tinted" aria-labelledby="cta-title">
+          <div class="container">
+            <div class="cta-band" data-reveal>
+              <div class="cta-band__copy">
+                <h2 class="cta-band__title" id="cta-title">Start your cryptographic inventory today.</h2>
+                <p class="cta-band__desc">
+                  Install the static Rust binary, generate a CycloneDX 1.6 CBOM, and verify post-quantum baselines in CI.
+                </p>
+              </div>
+              <div class="cta-band__actions">
+                <button class="btn btn--primary btn--with-trailing-icon" type="button" data-open-modal="install-modal">
+                  <span>Get Vantage CLI</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <a class="btn btn--secondary" href="./index.html">Back to overview</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="ft" id="footer">
+        <div class="container">
+          <div class="ft__top">
+            <div class="ft__intro">
+              <p class="ft__statement">Find the cryptography a quantum computer could break, and track the fix.</p>
+              <p class="ft__note">Open source, Apache-2.0. Nothing leaves your repository.</p>
+              <dl class="ft__facts">
+                <div class="ft__fact">
+                  <dt>Install</dt>
+                  <dd>
+                    <code>cargo install vantage-crypto</code>
+                    <button class="copy-btn copy-btn--dark" type="button" data-copy="cargo install vantage-crypto" data-copy-label="install command"><span data-copy-text>Copy</span></button>
+                  </dd>
+                </div>
+                <div class="ft__fact">
+                  <dt>Source</dt>
+                  <dd><a href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer"><code>damndeepesh/vantage</code></a></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="ft__cols">
+            <nav class="ft__col" aria-labelledby="ft-product">
+              <h2 class="ft__title" id="ft-product">Product</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./index.html#capabilities">Capabilities</a></li>
+              <li><a class="ft__link" href="./index.html#workflow">CI workflow</a></li>
+              <li><a class="ft__link" href="./index.html#benchmarks">Benchmarks</a></li>
+              <li><a class="ft__link" href="./usage.html">Usage reference</a></li>
+              <li><a class="ft__link" href="./article.html?doc=coverage-gaps">Coverage gaps</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-learn">
+              <h2 class="ft__title" id="ft-learn">Learn</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./insights.html">All insights</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-post-quantum-cryptography">What is PQC?</a></li>
+              <li><a class="ft__link" href="./article.html?post=rsa-and-ecc-vs-pqc-algorithms">PQC vs RSA and ECC</a></li>
+              <li><a class="ft__link" href="./article.html?post=what-is-a-cbom">What is a CBOM?</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-migration-roadmap">Migration roadmap</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-standards">
+              <h2 class="ft__title" id="ft-standards">Standards</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="./article.html?post=nist-pqc-standards-fips-203-204-205">NIST FIPS 203, 204, 205</a></li>
+              <li><a class="ft__link" href="./article.html?post=compliance-timelines-ir-8547-eo-14412">Deadlines and mandates</a></li>
+              <li><a class="ft__link" href="./article.html?post=hybrid-key-exchange-x25519mlkem768">Hybrid TLS key exchange</a></li>
+              <li><a class="ft__link" href="./article.html?post=pqc-certificates-and-pki">PQC certificates and PKI</a></li>
+              </ul>
+            </nav>
+            <nav class="ft__col" aria-labelledby="ft-project">
+              <h2 class="ft__title" id="ft-project">Project</h2>
+              <ul class="ft__list">
+              <li><a class="ft__link" href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer">GitHub <span class="ft__ext" aria-hidden="true">&nearr;</span></a></li>
+              <li><a class="ft__link" href="./article.html?doc=architecture">Architecture</a></li>
+              <li><a class="ft__link" href="./article.html?doc=changelog">Changelog</a></li>
+              <li><a class="ft__link" href="./article.html?doc=security">Security policy</a></li>
+              </ul>
+            </nav>
+            </div>
+          </div>
+          <div class="ft__wordmark" aria-hidden="true"><span>Vantage</span></div>
+          <div class="ft__bottom">
+            <p class="ft__legal">&copy; 2026 Vantage Crypto <a href="https://github.com/damndeepesh/vantage/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a> <a href="./article.html?doc=security">Security</a> <a href="#top">Back to top &uarr;</a></p>
+            <p class="ft__stack">Zero telemetry <span aria-hidden="true">|</span> Rust 1.88+ <span aria-hidden="true">|</span> JSON, SARIF, CBOM</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Quickstart & Install Modal -->
+    <dialog class="modal" id="install-modal" aria-labelledby="install-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="install-modal-title">Install &amp; run Vantage</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close install dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist" aria-label="Installation methods">
+          <button class="modal-tab" type="button" role="tab" aria-selected="true" data-install-tab="cargo">Cargo</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">From source</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="action">GitHub Action</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" data-install-tab="mcp">Claude MCP</button>
+        </div>
+        <div class="modal-snippet-box">
+          <div class="modal-snippet-top">
+            <p id="install-modal-desc">Installs the static vantage CLI binary from crates.io (requires Rust 1.88+).</p>
+            <button
+              class="copy-btn"
+              id="install-modal-copy"
+              type="button"
+              data-copy="cargo install vantage-crypto"
+              data-copy-label="install snippet"
+              aria-label="Copy install snippet"
+            >
+              <span class="copy-btn__icon-wrap" aria-hidden="true">
+                <svg class="copy-btn__icon copy-btn__icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <svg class="copy-btn__icon copy-btn__icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span data-copy-text>Copy</span>
+            </button>
+          </div>
+          <pre class="code-block"><code id="install-modal-code">cargo install vantage-crypto</code></pre>
+        </div>
+        <p class="modal-note" id="install-modal-note">
+          Verify installation with vantage --version and run vantage scan . inside any repository.
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Mobile Navigation Pop-up -->
+    <dialog class="modal" id="mobile-nav-modal" aria-labelledby="mobile-nav-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="mobile-nav-title">Navigation</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="./index.html#capabilities">Capabilities</a></li>
+          <li><a class="mobile-nav-link" href="./index.html#workflow">CI workflow</a></li>
+          <li><a class="mobile-nav-link" href="./index.html#benchmarks">Benchmarks</a></li>
+          <li><a class="mobile-nav-link" href="./insights.html">Insights</a></li>
+          <li><a class="mobile-nav-link" href="https://github.com/damndeepesh/vantage" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+        </ul>
+        <button class="btn btn--primary" type="button" data-open-modal="install-modal">Get Vantage CLI</button>
+      </div>
+    </dialog>
+
+    <!-- Floating Copy Toast Notification -->
+    <div class="toast-pill" id="toast-pill" hidden>
+      <svg class="toast-pill__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="toast-pill__text" id="toast-text">Copied to clipboard</span>
+      <button class="toast-pill__close" id="toast-close" type="button" aria-label="Dismiss notification">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+---
+title: "Putting post-quantum crypto governance into CI"
+slug: "ci-baselines-and-continuous-pqc-gates"
+date: "2026-12-04"
+category: "Engineering"
+readTime: "7 min read"
+summary: "How to run a cryptographic inventory on every pull request with a baseline, a gate, SARIF upload, expiring suppressions and exit codes that CI can act on."
+sourceRef: "Part 15 · CI"
+---
+
+A cryptographic inventory taken once is out of date by the next merge. The fix is to scan every pull request against a committed baseline and fail only on findings that are new. The gate then enforces the policy without a quarterly audit, and the baseline records what the team has already accepted. This post covers the setup, the suppression rules, the SARIF path into GitHub code scanning, and the mistakes that make teams switch the gate off.
+
+<MetricGrid items="10 MB|Gzipped SARIF size limit per file in GitHub code scanning;25,000|Results per SARIF run before GitHub truncates;5,000|Results kept when a run is truncated, ranked by severity;17.5%|In-scope recall for Vantage's Python detectors, which are experimental" />
+
+## Why one-time inventories rot
+
+A spreadsheet inventory has three failure modes. It is a snapshot, so it starts going stale on the day it is finished. It has no owner after the consultant leaves. And nothing connects it to the code: a new service that calls `rsa.GenerateKey` with a 1024-bit key adds a finding that nobody sees until the next audit, which may be a year away.
+
+CI fixes the second and third problems. The scan runs with each change, the owner is whoever reviews the pull request, and the new finding appears in the diff where the code is written. The first problem is handled by the baseline, which turns the snapshot into a rule: existing findings are accepted and tracked, and new ones fail the build.
+
+## Baselines: accept the past, fail on the new
+
+Create the baseline once, from the main branch:
+
+```sh
+vantage scan . --baseline-write vantage-baseline.json
+```
+
+Commit that file. On every pull request, scan against it and gate on what is new:
+
+```sh
+vantage scan . --baseline vantage-baseline.json --fail-on vulnerable
+```
+
+Identity matters here. Vantage's baseline identity ignores file path and line number, so moving or reformatting a function does not make its old findings new. Duplicates across files are told apart by an ordinal, so two identical `GenerateKey` calls in different files are two separate findings, and adding a third one is detected as new. That property is what makes baselines usable on a codebase that is changing every day. If identity depended on line numbers, every refactor would produce a wall of "new" findings and people would stop reading the gate.
+
+Treat the baseline as a reviewed artifact. Changes to `vantage-baseline.json` show up in the pull request diff, so a reviewer can see when someone accepted a new finding instead of fixing it. Keep the baseline in the same repository as the code it describes.
+
+## The gate: choosing what fails
+
+`--fail-on` takes one of three levels, and the level sets how strict the gate is. The docs define them as follows:
+
+- `weak` is broken or disallowed today, regardless of quantum computers. Examples: MD5, SHA-1, DES, RC4, and RSA, DH or DSA with a known key below 2048 bits, or EC curves below 224 bits.
+- `vulnerable` covers algorithms a future quantum computer could break, plus anything weak.
+- `any` fails on every new finding.
+
+An unknown size never counts as weak. That rule is deliberate, and it has a consequence you need to plan for. A gate on `weak` will pass a key whose size Vantage could not resolve, so unknowns must be tracked as their own metric. More on that below.
+
+`--fail-on` requires a baseline. Without one, Vantage has nothing to compare against, so the flag is rejected. The GitHub Action follows the same rule: if `fail-on` is set without a baseline, it logs a warning and ignores the gate.
+
+## Policy as code in `.vantage.toml`
+
+Put the rules in a file in the repository, so they are reviewed like any other code:
+
+```toml
+[policy]
+fail_on = "weak"          # default gate; the --fail-on flag overrides it
+min_key_bits = 3072       # raise the RSA/DH/DSA floor above NIST's 2048
+deny = ["sha1", "3des"]   # algorithms this repository forbids outright
+```
+
+Denied algorithms and keys below the floor count as `weak`. They appear as SARIF level `error` and as `classically_weak` in JSON. A bad value in this file is an error, not silently ignored. Use `min_key_bits` to encode your organization's floor, because Vantage has no built-in CNSA 2.0 profile and will not guess one.
+
+## Suppressions that need a reason and an expiry
+
+Some findings are real and accepted for now: a legacy HSM integration, a vendored library, a test fixture. Suppress them, but make the suppression explicit and temporary. There are two forms. Inline, next to the code:
+
+```go
+// vantage:ignore go.rsa.GenerateKey reason="legacy HSM, ticket 42" expires=2027-03-01
+```
+
+Or in `.vantage.toml`, which keeps the list in one place:
+
+```toml
+[[suppress]]
+rule = "go.rsa.GenerateKey"
+path = "legacy/"            # a file, or a directory prefix ending in /
+reason = "vendored code"
+expires = "2027-03-01"
+```
+
+Three rules keep suppressions honest. A suppression without a reason makes the whole scan incomplete, which is exit code 3, so a missing justification fails CI rather than passing quietly. An expired suppression is reported on stderr and in the JSON `notes`, so the finding comes back into view when the date passes. Suppressed findings stay in the JSON and SARIF output, marked as suppressed, and only the CBOM leaves them out. That last point matters for audits: the record of what was accepted never disappears.
+
+## Exit codes and what CI should do with them
+
+CI needs a small, fixed set of outcomes. Vantage gives you four:
+
+| Code | Meaning                                                       | What CI should do                                |
+| ---- | ------------------------------------------------------------- | ------------------------------------------------ |
+| 0    | Scan completed, nothing new matched the gate                  | Pass                                             |
+| 1    | Error (bad input, file that cannot be read, bad policy value) | Fail, and show the error                         |
+| 3    | Incomplete scan, such as a suppression with no reason         | Fail, and tell the author to fix the suppression |
+| 4    | New findings matched `--fail-on`                              | Fail, and link to the SARIF annotations          |
+
+Keep these distinct. Code 4 means "a human must decide": fix the code, or add a reasoned suppression. Code 3 means the tool could not finish its job honestly. Treating both as the same failure hides which one a developer needs to act on.
+
+## SARIF into GitHub code scanning
+
+SARIF 2.1.0 is the format GitHub code scanning reads, so findings show up as annotations on the pull request and in the security tab. The GitHub Action wraps the whole flow. Its inputs are `version` (required, an exact release tag), `path` (default `.`), `baseline`, `fail-on`, `upload-sarif` (default `true`) and `category` (default `vantage`). It outputs `exit-code` and the path to the SARIF file. Here is a workflow that uses it:
+
+```yaml
+name: crypto-inventory
+on: pull_request
+
+jobs:
+  vantage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: damndeepesh/vantage@v0.1.0 # pin a full commit SHA in production
+        with:
+          version: v0.1.0 # exact release tag, never "latest"
+          baseline: vantage-baseline.json
+          fail-on: vulnerable
+          category: vantage
+```
+
+The `security-events: write` permission is what lets the upload succeed. The `category` input matters when a repository runs more than one scan, because it keeps their results separate in code scanning.
+
+If you run the CLI directly, the pattern is the same: capture the exit code, upload the SARIF even when the gate fails, and then fail the job. This sketch uses the same CodeQL upload action pin that Vantage's own `action.yml` uses:
+
+```yaml
+- name: Scan and gate
+  id: scan
+  run: |
+    set +e
+    vantage scan . --baseline vantage-baseline.json --fail-on vulnerable --format sarif > vantage.sarif
+    echo "code=$?" >> "$GITHUB_OUTPUT"
+- name: Upload SARIF
+  if: ${{ always() && hashFiles('vantage.sarif') != '' }}
+  uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+  with:
+    sarif_file: vantage.sarif
+    category: vantage
+- name: Enforce gate
+  env:
+    CODE: ${{ steps.scan.outputs.code }}
+  run: exit "${CODE:-1}"
+```
+
+Passing the exit code through an environment variable, as the action does, avoids interpolating untrusted values into the shell.
+
+GitHub limits each SARIF upload. The docs give 10 MB per gzipped file, 25,000 results per run, and, when a run exceeds that, only the top 5,000 results by severity are kept. On a large monorepo, scan by path with `path` and split the scans with `category`, rather than hoping one run fits.
+
+## Measuring progress over time
+
+The gate tells you what is new. Progress is a different question: is the inventory getting smaller and cleaner? Track four numbers on a schedule, from the same branch, with the same flags:
+
+- The count of quantum-vulnerable findings in the baseline, which should fall as code migrates
+- The count of `unknown` key sizes, which should fall as resolution improves
+- The count of suppressions and how many are close to expiry
+- The size of the CBOM, kept as a CI artifact each week
+
+Vantage does not ship a CBOM diff command, so compare the stored files yourself. Check the shape of your CBOM first, then count entries with a short `jq` expression, and keep the weekly numbers in a small log. A trend line is more useful than a single snapshot, because it shows whether the migration is happening or only being documented.
+
+## Pitfalls
+
+**Noise fatigue.** The first full scan of a large repository can produce thousands of findings, and if the gate fails on all of them, the team will disable it within a week. Create the baseline first, then gate on `weak` for a few weeks, then move to `vulnerable`. Each step should be a deliberate change in a reviewed file.
+
+**Gating on unknowns.** An `unknown` key size is never counted as weak, so a gate on `weak` passes it. That is correct for an honest tool, and it is dangerous if a team reads a green build as "clean". Report unknowns as a metric and give each one an owner, instead of treating a pass as proof.
+
+**Trusting the gate across languages.** Vantage's Go detectors are the strongest. Its Python detectors are experimental, and the README's benchmark reports zero false positives but 17.5% in-scope recall across four repositories. Gate hard on Go, and treat Python findings as a list to review, not a guarantee of coverage. A repository that is mostly Python will look cleaner than it is.
+
+**Suppressions as an escape hatch.** Expiry dates are only useful if someone reads them. Review the suppression list at the same cadence as the metrics, and reject suppressions with vague reasons in review. "legacy" is not a reason. "legacy HSM firmware, vendor upgrade ticket 42, expected Q2" is.
+
+**Probes in the wrong place.** `vantage probe` contacts live hosts, and it should run only against hosts you are authorized to test. Keep probes out of the pull-request gate, run them on a schedule against an allow-listed set (`--allow-file`), and keep the rate and timeout flags (`--delay-ms`, `--timeout-ms`) at their defaults unless you have a reason to change them.
+
+**Baselines that drift.** A baseline that is regenerated carelessly quietly accepts everything. Only regenerate it in a pull request that a reviewer reads, and make the reason part of the commit message.
+
+## Where Vantage fits
+
+Vantage is the scanner in this setup. The CLI runs `vantage scan` with `--baseline`, `--baseline-write`, `--fail-on` and `--format sarif`, the GitHub Action wraps it with the inputs above, and `.vantage.toml` holds the policy and suppressions. Exit codes 0, 1, 3 and 4 are the contract CI relies on. It does not replace code review, and it does not decide what your organization's key floor should be.
+
+## Sources
+
+- [GitHub SARIF support for code scanning (limits)](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning)
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)
+- [OMB M-26-15, Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf)

@@ -1,0 +1,107 @@
+---
+title: "How to build a cryptographic inventory, and why unknowns must stay unknown"
+slug: "cryptographic-inventory-cbom-and-unknowns"
+date: "2026-12-04"
+category: "Architecture"
+readTime: "9 min read"
+summary: "The sources a cryptographic inventory needs, how to rank what to migrate first, why static scanners should refuse to guess, and how to measure recall honestly."
+sourceRef: "Part 08 · Inventory"
+---
+
+A cryptographic inventory is a list of every place an organization uses cryptography, with enough detail to plan a change: the algorithm, its parameters, what it protects and where it runs. Most organizations cannot produce one, and the usual result is a spreadsheet assembled by interviewing teams. This post covers how to build one from evidence, how to decide what to fix first, and how to measure whether your tooling is missing things.
+
+<MetricGrid items="82.1%|In-scope Go recall on 5 unseen repos;0|False positives on the same repos;17.5%|In-scope Python recall, experimental" />
+
+## What counts as an inventory source
+
+Cryptography enters a system through many doors. An inventory that reads only one of them will look complete and be wrong. The source families, roughly in the order they are cheap to read:
+
+- **Source code.** Calls to key generation, signing, encryption, TLS configuration and hashing. This is where the intent is recorded, and where parameters usually appear as literals or constants.
+- **Dependencies.** Lock files and manifests show which libraries bring cryptography in, including transitive ones. A web framework may pull in a JWT library that you never import directly.
+- **Binaries and images.** Compiled programs and container layers contain code you did not write and may not have source for. Symbol names, linked libraries and embedded configuration are the evidence.
+- **Configuration.** Web server cipher lists, SSH daemon settings, database TLS options, VPN profiles, Kubernetes ingress annotations. Configuration often sets the real algorithm at deploy time, which the code never shows.
+- **Certificates.** X.509 certificates record the key algorithm, key size, signature algorithm and expiry. They are cheap to collect from certificate stores and from TLS handshakes.
+- **Network endpoints.** What a running server accepts: TLS versions, key-exchange groups, SSH host-key and key-exchange algorithms. This is what the outside world can negotiate with you.
+- **Hardware and key services.** HSMs, cloud KMS and secret managers hold keys and perform operations. Their configuration lives in the cloud console or the device, not in your repository.
+- **Vendors.** Third-party products that terminate TLS, sign documents or store data. Usually you learn their algorithms by asking, and the answer is only as good as the contract that requires it.
+
+No single source covers the others. Code shows intent, configuration shows the deployed choice, and the network shows what the server actually does. Reconcile them, and record which source each fact came from.
+
+## Ranking what to migrate first
+
+An inventory of a mid-sized company can have thousands of occurrences. You need an order. Two properties drive most of the ranking.
+
+**Data lifetime.** How long must the protected data stay confidential, or how long must a signature remain verifiable? A session key for a chat that ends in an hour carries little risk from a future quantum attack. A medical record that must stay private for 30 years, or a signed firmware image that devices will trust for a decade, carries a lot.
+
+**Exposure.** Can an attacker record the traffic or the artifact now? Key exchange on a public TLS endpoint can be recorded by anyone on the path. Cloudflare reports that by late October 2025 most human-initiated traffic to its network used post-quantum key agreement, so the hybrid question is already live for many endpoints. A key stored inside an HSM that never leaves the device is much harder to get at.
+
+A simple scoring rule works well in practice: multiply a severity from data lifetime (say 1 to 5) by an exposure level (1 to 5), then sort. The numbers matter less than the discipline of writing down the reasoning for each score, so a reviewer can argue with it. Public-facing key exchange with long-lived data sits at the top. Internal signing of short-lived build artifacts sits lower, but not at zero, because the signing key itself can be long-lived.
+
+## Static analysis beats regex, but only if it resolves
+
+The cheapest scanner greps for `RSA`, `SHA1` or `ecdsa`. It is fast and it is wrong in both directions. It matches comments, test fixtures and variable names. It misses an algorithm imported under an alias, a constant defined in another file, or a call wrapped in a helper.
+
+An abstract syntax tree (AST) parser understands the program's structure. It knows that `rsa.GenerateKey` resolves to the `crypto/rsa` package even when the import is renamed, and it can follow an import alias such as `import rsa2 "crypto/rsa"`. That is a real gain. The trade-off is that the parser must resolve names, and resolution is where the difficulty sits.
+
+Consider a Go fragment:
+
+```go
+const keyBits = 3072
+
+func newSigningKey(bits int) (*rsa.PrivateKey, error) {
+    return rsa.GenerateKey(rand.Reader, bits)
+}
+
+key, err := newSigningKey(loadBits())
+```
+
+The call to `rsa.GenerateKey` is certain. The key size is not. `keyBits` is a constant that never reaches the call. The value passed in comes from `loadBits()`, which may read a configuration file, an environment variable, or a default. A scanner that assumes `2048` or `3072` from the nearby constant is inventing data. The correct entry is an RSA key generation with a key size of `unknown`, plus a pointer to the call site where a reviewer can see why.
+
+This is the core rule of a trustworthy inventory: **an unresolved parameter stays unknown.** Do not default it, do not infer it from neighbouring code, and do not count it as weak. A report with an honest `unknown` tells the reader exactly where to look. A report with a guessed `2048` hides the uncertainty, and when the real value is 1024 the report is wrong in the most dangerous direction.
+
+The same rule applies to algorithm names in strings. A string such as `"RS256"` in a JWT header is strong evidence, but a string `"aes"` in a log message is not. Treat exact, whole-literal matches as high-confidence and partial matches as low-confidence, and say which is which.
+
+## Measuring recall and false positives honestly
+
+Two numbers tell you how good a scanner is, and most vendors publish neither. The first thing to be clear about is what each number is measured over.
+
+**Precision** is the share of reported findings that are real. A scanner with many false positives trains developers to ignore it. **Recall** is the share of real occurrences that the scanner found. A scanner with high precision and low recall gives a false sense of coverage.
+
+To measure either, you need ground truth: a corpus where a human has labelled every occurrence. The labelling must be blind. If the people writing the scanner also label the corpus, they will label what the scanner can see. A workable setup:
+
+1. Pick repositories the scanner's authors have not read. Keep a holdout set and never tune against it.
+2. Have a labeller who does not see the scanner output list every cryptographic occurrence, with the algorithm and parameters, and mark cases they cannot decide as unresolved.
+3. Run the scanner and match its findings to the labels, using a tolerance for line numbers. A tolerance of a couple of lines is a reasonable starting point, because formatting and refactoring move code.
+4. Report false positives as a count and an example list. Report recall twice: once over in-scope cases, and once including documented gaps, so readers see both the rate and the denominator.
+5. Publish the gaps. A known gap, such as certificate creation through a generic helper that needs cross-file type resolution, is more useful to a security lead than a headline number.
+
+Vantage's published Go numbers show why the denominator matters. Its detectors reported zero false positives on five repositories the authors had not tuned against, with 82.1% in-scope recall and 45.1% recall when the documented gaps are counted. On the repositories the detectors were tuned on, overall recall was 53.3%. The Python detector is experimental, and its measured in-scope recall is 17.5%. Those are the honest figures, and they are the reason the tool treats its output as a partial inventory for Python.
+
+## Pitfalls
+
+- **Scanning only the default branch.** Migration work spans release branches, forks and vendored copies. Decide which branches count and scan them all.
+- **Treating the inventory as static.** A key that rotates every 90 days changes the inventory every 90 days. Schedule re-scans and keep the history.
+- **Counting libraries instead of uses.** A dependency that is present but never called is a lower risk than one called on every request. Record both, but rank by use.
+- **Silent skipping.** Files the parser cannot read, generated code and vendored binaries are where gaps hide. Record every skipped file as an issue, and make the exit status reflect it.
+- **Letting unknowns drift to zero.** When a dashboard shows "0 unknown", someone has probably filled defaults. Audit the defaulting code.
+- **Confusing server support with client behaviour.** A probe shows what a server accepts. What a given client negotiates depends on that client's configuration.
+
+## A 30, 60, 90 day plan
+
+**Days 1 to 30: scope and first pass.** List the systems in scope, including vendors and cloud accounts. Scan code and dependencies for your three most important repositories. Probe the public endpoints you own, with authorisation. Produce a first inventory with unknowns marked, and publish the counts by source.
+
+**Days 31 to 60: resolve and rank.** Work through the unknowns, starting with the highest-ranked assets. Some will resolve by reading configuration. Others need an owner's answer, which you should record with a name and a date. Apply the lifetime and exposure ranking, and agree the top ten items with the system owners. Rank the post-quantum exposure against the timelines in NIST IR 8547, which sets a 2030 deprecation and a 2035 disallowance target for quantum-vulnerable public-key algorithms (the final text is dated October 2026; check the figures you quote against it).
+
+**Days 61 to 90: automate and measure.** Put the scan in CI with a baseline, so only new occurrences fail the build. Start a blind-labelled sample for two or three of your highest-value languages, and publish precision and recall for your own tooling. Set a review date for the inventory, and assign an owner for keeping it current.
+
+## Where Vantage fits
+
+Vantage builds this inventory for Go and, experimentally, Python source, and it probes TLS, SSH, SMTP and IMAP endpoints you are authorised to test. `vantage scan .` writes JSON, `--format sarif` writes SARIF 2.1.0 for code scanning, and `--format cbom` writes a CycloneDX 1.6 CBOM. It reports unresolved key sizes as `unknown`, supports baselines so only new findings fail a pull request, and publishes its accuracy figures in its benchmark directory. It does not cover every source family above: IKEv2 and IPsec endpoints are not probed, and third-party libraries are covered only where a rule exists.
+
+## Sources
+
+- [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)
+- [CycloneDX cryptographic key use case](https://cyclonedx.org/use-cases/cryptographic-key/)
+- [Ecma International, ECMA-424 (CycloneDX Bill of materials specification)](https://ecma-international.org/publications-and-standards/standards/ecma-424/)
+- [OASIS, SARIF Version 2.1.0 Plus Errata 01](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html)
+- [Cloudflare, State of the post-quantum Internet in 2025](https://blog.cloudflare.com/pq-2025)

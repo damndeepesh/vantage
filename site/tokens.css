@@ -1,0 +1,182 @@
+:root {
+  color-scheme: light;
+
+  /* Color primitives: Architectural warm stone & obsidian ink */
+  --stone-50: oklch(99.3% 0.002 90);
+  --stone-100: oklch(97.2% 0.005 86);
+  --stone-150: oklch(94.5% 0.007 86);
+  --stone-200: oklch(89.5% 0.009 86);
+  --stone-400: oklch(64% 0.012 256);
+  --stone-500: oklch(54% 0.014 258);
+  --stone-600: oklch(43% 0.015 258);
+  --stone-800: oklch(25% 0.014 260);
+  --stone-950: oklch(14.5% 0.013 260);
+
+  /* Color primitives: Dark instrument & typographic footer */
+  --ink-950: oklch(13% 0.012 260);
+  --ink-900: oklch(17.5% 0.014 260);
+  --ink-850: oklch(22% 0.015 260);
+  --ink-750: oklch(31% 0.015 260);
+  --ink-400: oklch(72% 0.010 256);
+  --ink-200: oklch(87% 0.006 256);
+  --ink-50: oklch(97.5% 0.003 90);
+
+  /* Color primitives: Electric Cobalt accent (hue 262) */
+  --cobalt-50: oklch(95.5% 0.022 262);
+  --cobalt-100: oklch(91.5% 0.042 262);
+  --cobalt-200: oklch(83% 0.075 262);
+  --cobalt-400: oklch(66% 0.165 262);
+  --cobalt-500: oklch(53% 0.195 262);
+  --cobalt-600: oklch(47% 0.21 262);
+  --cobalt-700: oklch(40% 0.19 262);
+
+  /* Color primitives: Status ramps */
+  --red-50: oklch(96% 0.018 24);
+  --red-400: oklch(73% 0.165 24);
+  --red-700: oklch(47% 0.185 24);
+  --red-950: oklch(22% 0.05 24);
+
+  --amber-50: oklch(96.5% 0.025 80);
+  --amber-400: oklch(81% 0.14 76);
+  --amber-800: oklch(44% 0.115 72);
+  --amber-950: oklch(23% 0.045 76);
+
+  --emerald-50: oklch(96% 0.022 155);
+  --emerald-400: oklch(77% 0.14 154);
+  --emerald-700: oklch(43% 0.125 155);
+  --emerald-950: oklch(22% 0.045 154);
+
+  /* Semantic light-surface tokens */
+  --color-bg-canvas: var(--stone-100);
+  --color-bg-surface: var(--stone-50);
+  --color-bg-subtle: var(--stone-150);
+  --color-border-subtle: var(--stone-200);
+  --color-border-control: var(--stone-500);
+  --color-border-soft-control: var(--stone-400);
+
+  --color-text-primary: var(--stone-950);
+  --color-text-secondary: var(--stone-800);
+  --color-text-muted: var(--stone-600);
+
+  /* Semantic dark-instrument & footer tokens */
+  --color-dark-bg: var(--ink-950);
+  --color-dark-surface: var(--ink-900);
+  --color-dark-raised: var(--ink-850);
+  --color-dark-border: var(--ink-750);
+  --color-dark-text: var(--ink-50);
+  --color-dark-text-secondary: var(--ink-200);
+  --color-dark-text-muted: var(--ink-400);
+
+  /* Semantic accent tokens */
+  --color-accent-solid: var(--cobalt-600);
+  --color-accent-hover: var(--cobalt-500);
+  --color-accent-ink: var(--stone-50);
+  --color-accent-text: var(--cobalt-700);
+  --color-accent-on-dark: var(--cobalt-400);
+  --color-accent-tint: var(--cobalt-50);
+  --color-accent-tint-strong: var(--cobalt-100);
+  --color-accent-border: var(--cobalt-200);
+  --color-focus-ring: var(--cobalt-600);
+  --color-focus-ring-dark: var(--cobalt-400);
+
+  /* Semantic status tokens */
+  --color-status-danger-bg: var(--red-950);
+  --color-status-danger-text: var(--red-400);
+  --color-status-danger-light-bg: var(--red-50);
+  --color-status-danger-light-text: var(--red-700);
+
+  --color-status-warn-bg: var(--amber-950);
+  --color-status-warn-text: var(--amber-400);
+  --color-status-warn-light-bg: var(--amber-50);
+  --color-status-warn-light-text: var(--amber-800);
+
+  --color-status-safe-bg: var(--emerald-950);
+  --color-status-safe-text: var(--emerald-400);
+  --color-status-safe-light-bg: var(--emerald-50);
+  --color-status-safe-light-text: var(--emerald-700);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-display-alt: "Space Grotesk", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 2vw + 1rem, 2.5rem);
+  --text-display: clamp(2.375rem, 4.6vw + 0.75rem, 4.25rem);
+  --text-footer-giant: clamp(4.25rem, 18.5vw, 15.5rem);
+
+  --tracking-tight: -0.032em;
+  --tracking-heading: -0.022em;
+  --tracking-eyebrow: 0.06em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 72rem;
+  --gutter: 2rem;
+  --nav-offset: 5.5rem;
+
+  /* Layered surface shadows */
+  --shadow-card:
+    0 1px 2px oklch(15% 0.02 260 / 0.05),
+    0 10px 26px -12px oklch(15% 0.02 260 / 0.12);
+  --shadow-nav:
+    0 1px 2px oklch(15% 0.02 260 / 0.06),
+    0 12px 32px -12px oklch(15% 0.02 260 / 0.14);
+  --shadow-instrument:
+    0 2px 4px oklch(15% 0.02 260 / 0.08),
+    0 28px 64px -20px oklch(15% 0.03 260 / 0.28);
+  --shadow-modal:
+    0 24px 64px -16px oklch(10% 0.02 260 / 0.42);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-swap: 300ms;
+  --dur-modal: 350ms;
+
+  /* Layers */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-header: 100;
+  --z-toast: 250;
+  --z-skip: 300;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --gutter: 1.25rem;
+    --nav-offset: 4.75rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  :root {
+    --gutter: 1rem;
+  }
+}
