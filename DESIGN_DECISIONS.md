@@ -83,3 +83,13 @@ Append-only. To change one, add a new entry that says "Supersedes D-NNN".
 - Gate: no new false positive, lost true positive or wrong parameter versus `bench/baseline.json`; precision >= 90% always. An unlabelled finding, an `unreviewed` label or an unaccepted skipped file fails the run instead of being scored.
 - Recall is reported against declared scope only; `docs/COVERAGE.md` publishes what is out of scope. 100% recall on this corpus is not a coverage claim: the `missed` labels came from an API audit of the same repos.
 - Go parse errors (grammar lag) are counted per repo, not failed on: a cross-check showed no covered use lost in affected files.
+
+## D-013 Blind labels, `known_gap` ruling, two recall numbers
+
+Decision: report in-scope recall and overall recall (including documented gaps) separately, and
+score blind labels only after every disagreement has a ruling. Why: seeded labels are circular;
+the first blind run showed 100% in-scope recall next to 24.3% overall, and a single number would
+have hidden one or the other. Matching is maximum bipartite, not greedy, so a nearby use cannot
+steal a finding. Consequence: gap rules (TLS cipher suites, curve constants, JOSE) must be added
+and then re-measured on fresh repos, because these files stop being a holdout.
+

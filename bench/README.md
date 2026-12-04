@@ -58,3 +58,39 @@ determine; a value reached only through a variable or argument is `unknown`.
 - The `test` split is small (72 findings) because three of its four repositories are crypto-light.
 - Precision of an identifier-based detector is high by construction; the informative numbers are
   recall, parameter accuracy and the coverage table.
+
+## Independent (blind) benchmark
+
+The seeded labels above share the detector's blind spots. This second check does not.
+Six labellers (Claude Sonnet subagents) listed every in-scope crypto use in a seeded random
+sample of crypto-importing Go files (`bench/blind/sample.json`: 72 files, 18 repos, 6 of them
+`holdout` repos chosen after the rules were frozen). They never saw the detector, its rules or
+its output. `cargo run --release --example accuracy -- --blind` compares the two lists, pairs
+them by maximum matching (+/-2 lines), and refuses to score until every disagreement has a
+ruling in `bench/blind/<repo>.json`.
+
+First run (2026-12-04, 459 labelled uses):
+
+| | |
+|---|---|
+| Agreed uses (TP) | 104 |
+| False positives / in-scope misses ruled | 0 / 0 |
+| Real uses in documented gaps (`known_gap`) | 324 |
+| **Overall recall including gaps** | **24.3%** |
+| In-scope recall | 100% (104 of 104) |
+
+Read it this way: what the detector reports is accurate, and what it covers it finds, but it
+covers about a quarter of what a reader would call crypto use. The gaps are TLS cipher suites
+(63), algorithm-name strings (28), library constants and curve constants such as JOSE algorithm
+names, `tls.CurveP256`, `elliptic.P256` and OpenPGP (about 176), type assertions, aliased
+wrappers and `sha1.Size` (about 57). Closing them is the next work, in that order.
+
+Limits, stated plainly:
+- Labellers are AI, not people, and one grepped `smallstep-certificates/authority/tls_test.go`
+  instead of reading it. A human spot-check of the labels and rulings is still owed.
+- The rulings were applied by rule (`neighbour of a covered use` -> `labeller_wrong`, no
+  algorithm named -> `labeller_wrong`, everything else -> `known_gap`) by the same author as the
+  detector, then sampled. They are auditable in the JSON files but not independent.
+- 104 agreed uses give a precision lower bound of roughly 97% (rule of three), not "100%".
+- Once rules are added for the gaps, these 72 files are no longer unseen. Fresh holdout
+  repos are needed for the next honest number.

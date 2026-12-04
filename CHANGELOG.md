@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Blind benchmark: independent labels for 72 sampled files across 18 repos (6 fresh holdout repos), `--blind` scoring, `known_gap` ruling; first run 100% in-scope recall, 24.3% overall recall
 - Real-repository accuracy benchmark: 12 pinned Go repositories, hand-reviewed labels, regression gate (`make bench-corpus`), generated `bench/RESULTS.md`, `docs/COVERAGE.md`
 - Accuracy harness (`src/bench`, `cargo run --example accuracy`, `make bench`): inline `// want:` labels, per-rule precision/recall, parameter correct/unknown/wrong, confidence calibration; synthetic Go corpus (`bench/synthetic/go`) enforced exactly by `make check`
 - `--format cbom` (CycloneDX 1.6 cryptographic-asset components with occurrences); CBOM and SARIF output are validated against the official schemas in tests
