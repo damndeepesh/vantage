@@ -91,9 +91,11 @@ impl Detector for ConfigFileDetector {
         kind_of(path).is_some()
     }
 
-    /// A `.conf` that is not text cannot hold the directives read here; it is not an error.
-    fn detect_bytes(&self, _path: &str, _bytes: &[u8]) -> Option<Result<Detection, DetectError>> {
-        Some(Ok(Detection::default()))
+    /// A config with a stray non-UTF-8 byte (a Latin-1 comment) must still be read: skipping it
+    /// would silently drop real settings. Directive names and values are ASCII, so a lossy decode
+    /// loses nothing that matters.
+    fn detect_bytes(&self, path: &str, bytes: &[u8]) -> Option<Result<Detection, DetectError>> {
+        Some(self.detect(path, &String::from_utf8_lossy(bytes)))
     }
 
     fn detect(&self, path: &str, source: &str) -> Result<Detection, DetectError> {
@@ -884,5 +886,20 @@ mod tests {
             "[tsa]\ndigests = sha1, sha256\ndefault_md = md5\n",
         );
         assert_eq!(t.findings.len(), 2);
+    }
+
+    #[test]
+    fn a_stray_non_utf8_byte_does_not_hide_settings() {
+        let mut bytes = b"# caf\xe9 comment\nssl_protocols TLSv1;\n".to_vec();
+        bytes.extend_from_slice(b"ssl_ciphers RC4-MD5;\n");
+        let d = ConfigFileDetector
+            .detect_bytes("nginx.conf", &bytes)
+            .unwrap()
+            .unwrap();
+        let r: Vec<_> = d.findings.iter().map(|f| f.rule_id.as_str()).collect();
+        assert!(
+            r.contains(&"tls.version.1.0") && r.contains(&"tls.suite.RC4-MD5"),
+            "{r:?}"
+        );
     }
 }

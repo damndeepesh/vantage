@@ -5,6 +5,7 @@ task: "Steps 2-9 done: Action+release, MCP, fresh-repo recall, policy weak, cove
 status: in_progress
 plan: .agent/plans/baseline-suppressions-diff.md
 done:
+  - security review fix: non-UTF-8 .conf is decoded lossily and scanned, not skipped (was fail-open); regression test
   - config benchmark: 45 files, 458 blind labels, 351 TP 0 FP 0 FN 13 known gaps (TUNED, D-028); detector fixes; make bench-config; next: PR feature/config-benchmark -> dev, fresh untuned config sample, Python recall on fresh repos, release 0.2.0 (dev->main) when owner OKs
   - cert-files + config-files merged to dev (PRs 7, 8; dev is 4 commits ahead of main, unreleased); config benchmark in progress on feature/config-benchmark: sample frozen (bench/config/sample.json, 45 files), scorer bench/tools/score_config.py, 2 blind Sonnet labellers running (scratchpad blind_out/cfgb0,1.json); next: merge labels into bench/config/blind.json, score, rule disagreements, fix real misses, document the number
   - feature/config-files: src/detectors/configfile.rs (nginx/Apache/OpenSSH/openssl.cnf), deprecated protocols weak (D-027), tests/configfile.rs, robustness test; PR #7 (cert-files) open to dev; next: blind-label a config corpus for a number, Python recall on fresh repos, Java only if calls say so

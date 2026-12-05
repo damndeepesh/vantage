@@ -313,4 +313,6 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   rule `tls.alias.*`); aliases that name none (`HIGH`, `AESGCM`) stay a note. The labeller rubric said
   otherwise; the rubric was wrong and is recorded as such in the benchmark README.
 - `SSLProtocol all -SSLv2` stays a note: the effective set depends on the build and version.
+- A `.conf` that is not valid UTF-8 is decoded lossily and scanned, not skipped: skipping would drop real
+  settings silently (found by the security review). Directives are ASCII, so nothing is lost.
 
