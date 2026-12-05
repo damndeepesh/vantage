@@ -164,7 +164,7 @@ pub(crate) fn public_key(spki: &SubjectPublicKeyInfo<'_>) -> Option<(Algorithm, 
             Algorithm::Ecdsa
         }
         "1.3.101.112" => Algorithm::Ed25519,
-        "1.2.840.10040.4.1" => Algorithm::Dsa,
+        "1.2.840.10040.4.1" | "1.3.14.3.2.12" => Algorithm::Dsa,
         other => {
             let set = mldsa_set(other)?;
             params.parameter_set = Param::Known(set.into());
@@ -185,14 +185,21 @@ pub(crate) fn signature_by_oid(oid: &str) -> Option<(Algorithm, Option<Algorithm
         "1.2.840.113549.1.1.4" => (Algorithm::Rsa, Some(Algorithm::Md5)),
         "1.2.840.113549.1.1.5" => (Algorithm::Rsa, Some(Algorithm::Sha1)),
         "1.2.840.113549.1.1.10"
+        | "1.2.840.113549.1.1.14"
         | "1.2.840.113549.1.1.11"
         | "1.2.840.113549.1.1.12"
         | "1.2.840.113549.1.1.13" => (Algorithm::Rsa, None),
         "1.2.840.10045.4.1" => (Algorithm::Ecdsa, Some(Algorithm::Sha1)),
-        "1.2.840.10045.4.3.2" | "1.2.840.10045.4.3.3" | "1.2.840.10045.4.3.4" => {
-            (Algorithm::Ecdsa, None)
-        }
-        "1.2.840.10040.4.3" => (Algorithm::Dsa, Some(Algorithm::Sha1)),
+        "1.2.840.10045.4.3.1"
+        | "1.2.840.10045.4.3.2"
+        | "1.2.840.10045.4.3.3"
+        | "1.2.840.10045.4.3.4" => (Algorithm::Ecdsa, None),
+        "1.2.840.10040.4.3" | "1.3.14.3.2.27" => (Algorithm::Dsa, Some(Algorithm::Sha1)),
+        // dsa-with-sha224/256/384/512: the SHA-2 hash is out of scope, the DSA key is not.
+        "2.16.840.1.101.3.4.3.1"
+        | "2.16.840.1.101.3.4.3.2"
+        | "2.16.840.1.101.3.4.3.3"
+        | "2.16.840.1.101.3.4.3.4" => (Algorithm::Dsa, None),
         "1.3.101.112" => (Algorithm::Ed25519, None),
         other => {
             mldsa_set(other)?;

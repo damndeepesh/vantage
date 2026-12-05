@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Scan config files: nginx, Apache, OpenSSH and openssl.cnf crypto settings
+- Certificates: DSA-with-SHA2, OIW DSA and RSA/ECDSA-SHA224 signature OIDs
 - Scan key and certificate files: PEM/DER certificates, requests, public and private keys, DH parameters, SSH keys
 - Release notes for v0.1.0 in docs/releases/
 - Published to crates.io as `vantage-crypto` (binary `vantage`)
@@ -37,6 +39,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Finding model: `Param<T>` (known or unknown), algorithm family, usage, confidence, location, stable fingerprint, deterministic sort
 
 ### Fixed
+- Deprecated protocol versions (TLS 1.0/1.1, SSLv2/SSLv3) are now `weak`, including from the live probe
 - Scans no longer depend on the machine's global git ignore
 - Test fixtures: the throwaway TLS test keys were missing from git (global ignore), failing CI
 - Unaliased imports of `/vN` module paths bound the wrong package name, hiding every use

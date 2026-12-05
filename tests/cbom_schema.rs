@@ -136,3 +136,13 @@ fn key_and_certificate_file_findings_validate() {
     assert!(!doc["components"].as_array().unwrap().is_empty());
     common::assert_valid(&common::cyclonedx_validator(), &doc);
 }
+
+#[test]
+fn config_file_findings_validate() {
+    let doc = cbom(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/configs"
+    ));
+    assert!(!doc["components"].as_array().unwrap().is_empty());
+    common::assert_valid(&common::cyclonedx_validator(), &doc);
+}

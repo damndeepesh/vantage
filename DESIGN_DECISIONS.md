@@ -285,3 +285,21 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Competitor note: cbomkit-theia (IBM/PQCA, Go, Apache-2.0) already scans certificates, so this is parity
   plus SARIF and one binary, not a lead. The config scanner is the differentiator.
 
+## D-027 Config-file scanning (2026-12-05)
+
+- A `config` detector reads nginx, Apache, OpenSSH and `openssl.cnf`. It reuses the probe's vocabulary
+  (`tls.version.*`, `tls.group.*`, `tls.suite.*`, `ssh.kex.*`) so a setting in a file and the same thing
+  seen on a live server are the same finding and share baselines and gates.
+- Reports what is written, not what is effective. A missing directive's default depends on the build, so
+  nothing is invented; `-name` removals and `!`/`-` cipher exclusions are not uses; `HIGH`-style aliases,
+  `SSLProtocol all` and SSH wildcards are *notes*, not guesses.
+- A `*ssl*.conf`/`*tls*.conf` snippet or one under `tls/`, `snippets/`, `conf.d/` runs both nginx and
+  Apache directive sets: they never collide (`ssl_*` vs `SSL*`), and server type is often unknowable.
+- Found on real files: a single-file scan lost its directory so `httpd-ssl.conf` was not recognised
+  (name match added); `DHE-DSS` suites missed the DSA signature; SSLv2/SSLv3 produced no finding.
+- Deprecated protocol versions now count as `weak` (RFC 8996: TLS 1.0/1.1; RFC 7568: SSLv3; RFC 6176:
+  SSLv2). This also fixes the live probe, whose TLS 1.0/1.1 findings were never weak before.
+- Not done: Terraform, Kubernetes, `include` resolution, Ed448/X448 (needs a sourced registry entry).
+- Evidence so far is review by eye on h5bp, certbot, OpenSSH and OpenSSL configs plus synthetic tests; no
+  blind-labelled accuracy number exists yet, and the README says so.
+

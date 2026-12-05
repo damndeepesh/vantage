@@ -59,6 +59,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` incomplete scan (some files skippe
 | **Go** | `crypto/*`, `x/crypto` (incl. ssh), go-jose, golang-jwt, age, nkeys, nacl/box, ML-KEM / ML-DSA, TLS cipher suites and curves, whole-literal SSH/JOSE names | 0 false positives; 82.1% in-scope recall on 5 repositories it had never seen (45.1% counting known gaps) |
 | **Python** (experimental) | `cryptography`, PyCryptodome, `hashlib`, `paramiko`, PyJWT | 0 false positives; **17.5% in-scope recall** on 4 repositories, so treat it as a partial inventory |
 | **Key and certificate files** | PEM and DER certificates, certificate requests, public and private keys (OpenSSL and OpenSSH formats), DH parameters, `authorized_keys`/`known_hosts` lines: algorithm, key size or curve, signature hash. Metadata only; key bytes are never stored or printed | tested against openssl and ssh-keygen output; PKCS#12/JKS keystores are not read (binary, password protected) |
+| **Config files** | nginx, Apache, OpenSSH (`sshd_config`, `ssh_config`) and `openssl.cnf`: protocol versions (SSLv2/SSLv3/TLS 1.0/1.1), cipher suites, key-exchange groups (incl. ML-KEM hybrids), SSH algorithm lists, default key size and hash | reviewed line by line on real configs (h5bp, certbot, OpenSSH, OpenSSL); not yet blind-labelled. Terraform and Kubernetes are not covered |
 | **TLS** | protocol versions, key-exchange groups incl. `X25519MLKEM768`, TLS 1.2 suites and server/client cipher preference, certificate chain | tested against real rustls servers |
 | **SSH** | key-exchange, host-key and legacy cipher lists | unit and loopback tests |
 | **SMTP / IMAP** | the same as TLS, after STARTTLS | loopback tests |
@@ -123,6 +124,9 @@ and the probe tool exists only with an allow-list. A ready skill is in
 
 ## Known limits
 
+- Config scanning reports what is written, not the effective setting: defaults a missing directive falls back
+  to, `include`d files and cipher aliases (`HIGH`) are not resolved, and the tool says so in `notes`.
+- Deprecated protocol versions (TLS 1.0/1.1, SSLv2/SSLv3) now count as `weak` for `--fail-on weak`.
 - Python recall is low (above). Go recall is 53.3% overall on repositories it was tuned on.
 - Third-party libraries are covered only where a rule exists. Algorithm names in strings are matched only
   when the whole literal is an exact SSH or JOSE name, at low confidence.

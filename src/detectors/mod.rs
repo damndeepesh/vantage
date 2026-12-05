@@ -3,6 +3,7 @@
 use crate::detector::Detector;
 
 mod certfile;
+mod configfile;
 mod go;
 mod go_rules;
 mod python;
@@ -17,6 +18,7 @@ pub fn all() -> Vec<Box<dyn Detector>> {
         Box::new(go::GoDetector),
         Box::new(python::PythonDetector),
         Box::new(certfile::CertFileDetector),
+        Box::new(configfile::ConfigFileDetector),
     ]
 }
 
