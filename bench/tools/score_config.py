@@ -54,8 +54,8 @@ def main():
         for f in json.loads(out.stdout)["findings"]:
             found[f["location"]["path"]].append((f["location"]["line"], family(f["algorithm"])))
         for fl in repo["files"]:
-            labels = sorted({(u["line"], family(u["algorithm"])) for u in fl["uses"]})
-            tp, lo, fo = match(labels, found.get(fl["file"], []))
+            labels = sorted({(u["line"], family(u["algorithm"])) for u in fl["uses"]})  # a line counts once per algorithm
+            tp, lo, fo = match(labels, sorted(set(found.get(fl["file"], []))))
             totals["tp"] += tp
             for line, fam in lo:
                 k = (name, fl["file"], line, fam, "labeller_only")

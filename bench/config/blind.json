@@ -1,0 +1,2946 @@
+{
+ "labelled_by": "blind AI labellers (Claude Sonnet subagents): saw only the listed config files and the scope rubric, never the detector, its rules or results",
+ "repos": [
+  {
+   "repo": "certbot",
+   "commit": "20544631bbcb6c1b76fc2673877a5bc3efa11809",
+   "files": [
+    {
+     "file": "certbot-ci/src/certbot_integration_tests/assets/sample-config/options-ssl-apache.conf",
+     "uses": [
+      {
+       "line": 6,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 leaves TLS1.0/1.1 enabled (unsure)"
+      },
+      {
+       "line": 7,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256 etc"
+      },
+      {
+       "line": 7,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 7,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 7,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 7,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-GCM-SHA256"
+      },
+      {
+       "line": 7,
+       "algorithm": "3des",
+       "note": "[cipher] DES-CBC3-SHA"
+      }
+     ]
+    },
+    {
+     "file": "certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf",
+     "uses": [
+      {
+       "line": 48,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 48,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 104,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 104,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*"
+      },
+      {
+       "line": 104,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 104,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*, DHE-DSS-*"
+      },
+      {
+       "line": 104,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-GCM-SHA256"
+      }
+     ]
+    },
+    {
+     "file": "certbot-compatibility-test/nginx/nginx-roundtrip-testdata/imapproxyexample/nginx.conf",
+     "uses": [
+      {
+       "line": 15,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 15,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols SSLv3"
+      }
+     ]
+    },
+    {
+     "file": "certbot-compatibility-test/nginx/nginx-roundtrip-testdata/iredmail/iredadmin.conf",
+     "uses": [
+      {
+       "line": 9,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols SSLv3"
+      },
+      {
+       "line": 9,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 10,
+       "algorithm": "rc4",
+       "note": "[cipher] RC4+RSA"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] RC4+RSA"
+      }
+     ]
+    },
+    {
+     "file": "certbot-compatibility-test/nginx/nginx-roundtrip-testdata/iredmail/nginx.conf",
+     "uses": [
+      {
+       "line": 40,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols SSLv2"
+      },
+      {
+       "line": 40,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols SSLv3"
+      },
+      {
+       "line": 40,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 41,
+       "algorithm": "rc4",
+       "note": "[cipher] RC4+RSA"
+      },
+      {
+       "line": 41,
+       "algorithm": "rsa",
+       "note": "[cipher] RC4+RSA"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/apache/tls_configs/current-options-ssl-apache.conf",
+     "uses": [
+      {
+       "line": 11,
+       "algorithm": "x25519",
+       "note": "[group] Curves X25519"
+      },
+      {
+       "line": 11,
+       "algorithm": "ecdh",
+       "note": "[group] Curves prime256v1:secp384r1"
+      },
+      {
+       "line": 12,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 12,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 12,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 12,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/apache/tls_configs/old-options-ssl-apache.conf",
+     "uses": [
+      {
+       "line": 15,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 15,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 15,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*"
+      },
+      {
+       "line": 15,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-old.conf",
+     "uses": [
+      {
+       "line": 17,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 17,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 17,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 17,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-tls12-only.conf",
+     "uses": [
+      {
+       "line": 18,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 18,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 18,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*"
+      },
+      {
+       "line": 18,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-tls13-session-tix-on.conf",
+     "uses": [
+      {
+       "line": 17,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 17,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 17,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*"
+      },
+      {
+       "line": 17,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx.conf",
+     "uses": [
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 14,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 14,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 14,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 14,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 14,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/missing-double-quote-1724.conf",
+     "uses": [
+      {
+       "line": 8,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 leaves TLS1.0/1.1 enabled (unsure)"
+      },
+      {
+       "line": 9,
+       "algorithm": "ecdh",
+       "note": "[cipher] EECDH+ECDSA+AESGCM alias expression (unsure)"
+      },
+      {
+       "line": 9,
+       "algorithm": "ecdsa",
+       "note": "[cipher] EECDH+ECDSA+AESGCM alias expression (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/multivhost-1093b.conf",
+     "uses": [
+      {
+       "line": 172,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol All -SSLv2 -SSLv3 (leaves TLSv1/TLSv1.1 enabled) (unsure)"
+      },
+      {
+       "line": 466,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol All -SSLv2 -SSLv3 (leaves TLSv1/TLSv1.1 enabled) (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143b.conf",
+     "uses": [
+      {
+       "line": 13,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 leaves TLS1.0/1.1 enabled (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] EECDH alias expressions (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdsa",
+       "note": "[cipher] EECDH+ECDSA+AESGCM alias expression (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "rc4",
+       "note": "[cipher] EECDH+aRSA+RC4 and RC4 enabled"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143d.conf",
+     "uses": [
+      {
+       "line": 13,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 leaves TLS1.0/1.1 enabled (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdh",
+       "note": "[cipher] EECDH alias expressions (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "ecdsa",
+       "note": "[cipher] EECDH+ECDSA+AESGCM alias expression (unsure)"
+      },
+      {
+       "line": 14,
+       "algorithm": "rc4",
+       "note": "[cipher] EECDH+aRSA+RC4 and RC4 enabled"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/missing-quote-1724.conf",
+     "uses": [
+      {
+       "line": 8,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 (leaves TLSv1/TLSv1.1 enabled) (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf",
+     "uses": [
+      {
+       "line": 11,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 -SSLv3 (leaves TLSv1/TLSv1.1 enabled) (unsure)"
+      },
+      {
+       "line": 13,
+       "algorithm": "rc4",
+       "note": "[cipher] EECDH+aRSA+RC4 / RC4 tokens, later !RC4 removes them (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/centos7_apache/apache/httpd/conf.d/ssl.conf",
+     "uses": [
+      {
+       "line": 75,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all -SSLv2 leaves SSLv3/TLS1.0 enabled (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/augeas_vhosts/apache2/mods-available/ssl.conf",
+     "uses": [
+      {
+       "line": 77,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all enables SSLv3/TLS1.0/1.1 (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/default_vhost/apache2/mods-available/ssl.conf",
+     "uses": [
+      {
+       "line": 77,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all (enables SSLv3/TLSv1/TLSv1.1) (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/multiple_vhosts/apache2/mods-available/ssl.conf",
+     "uses": [
+      {
+       "line": 77,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol all (enables SSLv3/TLSv1/TLSv1.1) (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf",
+     "uses": [
+      {
+       "line": 27,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] SSLProtocol ALL -SSLv2 -SSLv3 (leaves TLSv1/TLSv1.1 enabled) (unsure)"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-DSS-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-GCM-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-SHA384"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-DSS-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES256-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES256-SHA256"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-DSS-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES256-SHA"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-GCM-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 34,
+       "algorithm": "rsa",
+       "note": "[cipher] AES256-GCM-SHA384 (RSA key transport)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "repo": "nginx-proxy",
+   "commit": "1f0901fd791b14ca30e90132088f5a4f25bb9d50",
+   "files": [
+    {
+     "file": "nginx.tmpl",
+     "uses": [
+      {
+       "line": 193,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 193,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 198,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 198,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 198,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-*"
+      },
+      {
+       "line": 198,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*"
+      },
+      {
+       "line": 201,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 201,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 202,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 202,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 202,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256, DES-CBC3-SHA"
+      },
+      {
+       "line": 202,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-*"
+      },
+      {
+       "line": 202,
+       "algorithm": "3des",
+       "note": "[cipher] DES-CBC3-SHA"
+      },
+      {
+       "line": 210,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 210,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 215,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 215,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 215,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 219,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 219,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 219,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 223,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 223,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 223,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 227,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 227,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 227,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 230,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 231,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 231,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 231,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 234,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 234,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 235,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 235,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 235,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 239,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 239,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 239,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 243,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 243,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 243,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 247,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 247,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 247,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 250,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 251,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 251,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 251,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 254,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 254,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 255,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 255,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 255,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*"
+      },
+      {
+       "line": 259,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 259,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 259,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 263,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 263,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 263,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 266,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 267,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 267,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 267,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 270,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 270,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 271,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 271,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 271,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, AES128-GCM-SHA256"
+      },
+      {
+       "line": 274,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 274,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 275,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 275,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 275,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DES-CBC3-SHA"
+      },
+      {
+       "line": 275,
+       "algorithm": "3des",
+       "note": "[cipher] DES-CBC3-SHA"
+      },
+      {
+       "line": 278,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 278,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 279,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 279,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 279,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-AES128-SHA, DES-CBC3-SHA"
+      },
+      {
+       "line": 279,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-SHA, DHE-DSS-AES128-SHA"
+      },
+      {
+       "line": 279,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-SHA"
+      },
+      {
+       "line": 279,
+       "algorithm": "3des",
+       "note": "[cipher] DES-CBC3-SHA"
+      },
+      {
+       "line": 282,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1"
+      },
+      {
+       "line": 282,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] ssl_protocols TLSv1.1"
+      },
+      {
+       "line": 283,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-* suites"
+      },
+      {
+       "line": 283,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-*"
+      },
+      {
+       "line": 283,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-*, DHE-RSA-AES128-SHA"
+      },
+      {
+       "line": 283,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-SHA, DHE-DSS-AES128-SHA"
+      },
+      {
+       "line": 283,
+       "algorithm": "dsa",
+       "note": "[cipher] DHE-DSS-AES128-SHA"
+      }
+     ]
+    },
+    {
+     "file": "test/test_virtual-proto/ssl-app-multi-ports.conf",
+     "uses": [
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 20,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 20,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 20,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 20,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-CHACHA20-POLY1305"
+      }
+     ]
+    },
+    {
+     "file": "test/test_virtual-proto/ssl-app-single-port.conf",
+     "uses": [
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ECDHE-ECDSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 10,
+       "algorithm": "ecdh",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] ECDHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 10,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES128-GCM-SHA256"
+      },
+      {
+       "line": 10,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-AES256-GCM-SHA384"
+      },
+      {
+       "line": 10,
+       "algorithm": "dh",
+       "note": "[cipher] DHE-RSA-CHACHA20-POLY1305"
+      },
+      {
+       "line": 10,
+       "algorithm": "rsa",
+       "note": "[cipher] DHE-RSA-CHACHA20-POLY1305"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "repo": "openssh-portable",
+   "commit": "7eb0ba1cbe23449ea2c52d8117f214a571b3af0c",
+   "files": [
+    {
+     "file": "ssh_config",
+     "uses": []
+    },
+    {
+     "file": "sshd_config",
+     "uses": []
+    }
+   ]
+  },
+  {
+   "repo": "openssl",
+   "commit": "29472e59c9f62a858ea8cfc3a044d0154104da75",
+   "files": [
+    {
+     "file": "apps/openssl-vms.cnf",
+     "uses": [
+      {
+       "line": 154,
+       "algorithm": "rsa",
+       "note": "[key-size] default_bits = 2048"
+      },
+      {
+       "line": 328,
+       "algorithm": "sha1",
+       "note": "[hash] TSA digests list includes sha1 (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "apps/openssl.cnf",
+     "uses": [
+      {
+       "line": 154,
+       "algorithm": "rsa",
+       "note": "[key-size] default_bits = 2048"
+      },
+      {
+       "line": 328,
+       "algorithm": "sha1",
+       "note": "[hash] digests = sha1, sha256, sha384, sha512"
+      }
+     ]
+    },
+    {
+     "file": "demos/certs/ca.cnf",
+     "uses": [
+      {
+       "line": 16,
+       "algorithm": "rsa",
+       "note": "[key-size] default_bits = 1024"
+      }
+     ]
+    },
+    {
+     "file": "test/recipes/90-test_includes_data/conf-includes/includes1.cnf",
+     "uses": [
+      {
+       "line": 26,
+       "algorithm": "md5",
+       "note": "[hash] default_md = md5"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/09-alpn.cnf",
+     "uses": []
+    },
+    {
+     "file": "test/ssl-tests/10-resumption.cnf",
+     "uses": [
+      {
+       "line": 84,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 85,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 92,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 121,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 122,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 129,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 158,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 159,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 166,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 195,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 196,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 203,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 232,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 233,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 269,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 270,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 306,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 307,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 343,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 344,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 380,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 381,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 388,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 417,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 418,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 425,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 454,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 455,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 462,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 491,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 492,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 499,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 528,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 529,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 565,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 566,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 602,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 603,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 639,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 640,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 684,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 721,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 758,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 795,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 980,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1017,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1054,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1091,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1273,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1274,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1280,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1309,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1310,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1316,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1345,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1346,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1352,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1381,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1382,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1388,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1417,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1418,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1453,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1454,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1489,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1490,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1525,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1526,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 1561,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1562,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1568,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1597,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1598,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1604,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1633,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1634,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1640,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1669,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1670,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1676,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1705,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1706,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1741,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1742,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1777,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1778,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1813,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1814,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1.1"
+      },
+      {
+       "line": 1856,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1892,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 1928,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1964,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 2144,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 2180,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 2216,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 2252,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 2420,
+       "algorithm": "ecdh",
+       "note": "[group] Curves = P-256"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/12-ct.cnf",
+     "uses": []
+    },
+    {
+     "file": "test/ssl-tests/17-renegotiate.cnf",
+     "uses": [
+      {
+       "line": 241,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-GCM-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 254,
+       "algorithm": "rsa",
+       "note": "[cipher] RenegotiateCiphers AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 273,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 286,
+       "algorithm": "rsa",
+       "note": "[cipher] RenegotiateCiphers AES128-GCM-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 305,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 318,
+       "algorithm": "rsa",
+       "note": "[cipher] RenegotiateCiphers AES256-SHA (RSA key transport)"
+      },
+      {
+       "line": 337,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-GCM-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 350,
+       "algorithm": "rsa",
+       "note": "[cipher] RenegotiateCiphers AES256-GCM-SHA384 (RSA key transport)"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/19-mac-then-encrypt.cnf",
+     "uses": [
+      {
+       "line": 30,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 54,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 80,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA (RSA key transport)"
+      },
+      {
+       "line": 106,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 130,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 156,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256 (RSA key transport)"
+      },
+      {
+       "line": 182,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA@SECLEVEL=0 (RSA key transport)"
+      },
+      {
+       "line": 183,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 184,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 207,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA@SECLEVEL=0 (RSA key transport)"
+      },
+      {
+       "line": 208,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 209,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      },
+      {
+       "line": 234,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA@SECLEVEL=0 (RSA key transport)"
+      },
+      {
+       "line": 235,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1"
+      },
+      {
+       "line": 236,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MinProtocol = TLSv1"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/20-cert-select.cnf",
+     "uses": [
+      {
+       "line": 117,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = P-384"
+      },
+      {
+       "line": 123,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = P-256:P-384"
+      },
+      {
+       "line": 150,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = P-256:P-384"
+      },
+      {
+       "line": 156,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = P-384"
+      },
+      {
+       "line": 223,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ecdSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 223,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms eD25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 282,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCDsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 316,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCdSa+SHA384 (sigalg) (unsure)"
+      },
+      {
+       "line": 348,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcDsA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 376,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCdsA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 407,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rsA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 441,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms RSA-pss+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 498,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCdsA+SHA384:ECdSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 528,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcdSA+SHA256:ECDSA+SHA384 (sigalg) (unsure)"
+      },
+      {
+       "line": 564,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms eD25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 564,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCdsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 600,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECdSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 699,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms ed25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 699,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCdsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 736,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcDSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 832,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECdsa+SHA1 (sigalg) (unsure)"
+      },
+      {
+       "line": 832,
+       "algorithm": "sha1",
+       "note": "[hash] SignatureAlgorithms ECdsa+SHA1"
+      },
+      {
+       "line": 855,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = brainpoolP256r1 (unsure)"
+      },
+      {
+       "line": 860,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = brainpoolP256r1 (unsure)"
+      },
+      {
+       "line": 896,
+       "algorithm": "x25519",
+       "note": "[group] Curves = X25519"
+      },
+      {
+       "line": 898,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCDsA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 898,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms ed25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 933,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcdSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1003,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rSa-PSS+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1039,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rsa_Pss_PsS_sHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1092,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms RSA_psS_PsS_shA512 (sigalg) (unsure)"
+      },
+      {
+       "line": 1119,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1169,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rSa_PSS_psS_Sha256:Rsa_pss_Pss_sha512 (sigalg) (unsure)"
+      },
+      {
+       "line": 1196,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms RsA_PSS_pSs_ShA512:rSA_PsS_PsS_sha256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1223,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rSA_PSs_psS_sha512 (sigalg) (unsure)"
+      },
+      {
+       "line": 1271,
+       "algorithm": "tls-legacy",
+       "note": "[protocol] MaxProtocol = TLSv1.1"
+      },
+      {
+       "line": 1303,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ecDsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1335,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcdSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1371,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms EcDSa+SHA1 (sigalg) (unsure)"
+      },
+      {
+       "line": 1371,
+       "algorithm": "sha1",
+       "note": "[hash] SignatureAlgorithms EcDSa+SHA1"
+      },
+      {
+       "line": 1404,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCDSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1404,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rsA-pSS+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1440,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECDSA+SHA384 (sigalg) (unsure)"
+      },
+      {
+       "line": 1440,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms Rsa-PSS+SHA384 (sigalg) (unsure)"
+      },
+      {
+       "line": 1469,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECDSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1501,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms rSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1533,
+       "algorithm": "rsa",
+       "note": "[cipher] SignatureAlgorithms RsA-PsS+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1556,
+       "algorithm": "rsa",
+       "note": "[cipher] ClientSignatureAlgorithms pSs+SHA256 (RSA-PSS) (unsure)"
+      },
+      {
+       "line": 1592,
+       "algorithm": "rsa",
+       "note": "[cipher] ClientSignatureAlgorithms pSS+SHA256 (RSA-PSS) (unsure)"
+      },
+      {
+       "line": 1629,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ClientSignatureAlgorithms EcdSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1676,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms eD25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 1744,
+       "algorithm": "x25519",
+       "note": "[group] Groups = X25519"
+      },
+      {
+       "line": 1745,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECDSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1745,
+       "algorithm": "ed25519",
+       "note": "[cipher] SignatureAlgorithms ED25519 (sigalg) (unsure)"
+      },
+      {
+       "line": 1780,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms eCDSA+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1864,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = brainpoolP256r1 (unsure)"
+      },
+      {
+       "line": 1869,
+       "algorithm": "ecdh",
+       "note": "[group] Groups = brainpoolP256r1 (unsure)"
+      },
+      {
+       "line": 1950,
+       "algorithm": "dsa",
+       "note": "[cipher] SignatureAlgorithms dsA+SHA256:dSA+SHA1 (sigalg) (unsure)"
+      },
+      {
+       "line": 1950,
+       "algorithm": "sha1",
+       "note": "[hash] SignatureAlgorithms dSA+SHA1"
+      },
+      {
+       "line": 1970,
+       "algorithm": "ecdsa",
+       "note": "[cipher] ClientSignatureAlgorithms ECDsa+SHA1 (sigalg) (unsure)"
+      },
+      {
+       "line": 1970,
+       "algorithm": "sha1",
+       "note": "[hash] ClientSignatureAlgorithms ECDsa+SHA1"
+      },
+      {
+       "line": 1970,
+       "algorithm": "dsa",
+       "note": "[cipher] ClientSignatureAlgorithms Dsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 1970,
+       "algorithm": "rsa",
+       "note": "[cipher] ClientSignatureAlgorithms RSa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 2004,
+       "algorithm": "dsa",
+       "note": "[cipher] SignatureAlgorithms DsA+SHA1:Dsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 2004,
+       "algorithm": "sha1",
+       "note": "[hash] SignatureAlgorithms DsA+SHA1"
+      },
+      {
+       "line": 2004,
+       "algorithm": "ecdsa",
+       "note": "[cipher] SignatureAlgorithms ECdsa+SHA256 (sigalg) (unsure)"
+      },
+      {
+       "line": 2027,
+       "algorithm": "ml-dsa",
+       "note": "[cipher] SignatureAlgorithms MLdsA44 (sigalg) (unsure)"
+      },
+      {
+       "line": 2033,
+       "algorithm": "ml-dsa",
+       "note": "[cipher] SignatureAlgorithms MlDSa44 (sigalg) (unsure)"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/23-srp.cnf",
+     "uses": []
+    },
+    {
+     "file": "test/ssl-tests/24-padding.cnf",
+     "uses": []
+    },
+    {
+     "file": "test/ssl-tests/30-extended-master-secret.cnf",
+     "uses": [
+      {
+       "line": 28,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA"
+      },
+      {
+       "line": 53,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA"
+      },
+      {
+       "line": 80,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA"
+      },
+      {
+       "line": 114,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA"
+      },
+      {
+       "line": 121,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA"
+      },
+      {
+       "line": 148,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256"
+      },
+      {
+       "line": 173,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256"
+      },
+      {
+       "line": 200,
+       "algorithm": "rsa",
+       "note": "[cipher] AES128-SHA256"
+      }
+     ]
+    },
+    {
+     "file": "test/ssl-tests/32-compressed-certificate.cnf",
+     "uses": []
+    }
+   ]
+  },
+  {
+   "repo": "server-configs-apache",
+   "commit": "3937cc346fb9ee5c823231be7807c22bab30101c",
+   "files": [
+    {
+     "file": "h5bp/tls/policy_balanced.conf",
+     "uses": []
+    },
+    {
+     "file": "h5bp/tls/policy_strict.conf",
+     "uses": [
+      {
+       "line": 29,
+       "algorithm": "x25519",
+       "note": "[group] SSLOpenSSLConfCmd ECDHParameters X25519"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "repo": "server-configs-nginx",
+   "commit": "73a91b4b2b74271703f49561e82ce1c08d0b1f5b",
+   "files": [
+    {
+     "file": "h5bp/tls/policy_balanced.conf",
+     "uses": [
+      {
+       "line": 20,
+       "algorithm": "x25519",
+       "note": "[group] ssl_ecdh_curve X25519"
+      },
+      {
+       "line": 20,
+       "algorithm": "ecdh",
+       "note": "[group] prime256v1:secp521r1:secp384r1"
+      }
+     ]
+    },
+    {
+     "file": "h5bp/tls/policy_strict.conf",
+     "uses": [
+      {
+       "line": 47,
+       "algorithm": "x25519",
+       "note": "[group] ssl_ecdh_curve X25519"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "adjudications": [
+  {
+   "repo": "certbot",
+   "file": "certbot-ci/src/certbot_integration_tests/assets/sample-config/options-ssl-apache.conf",
+   "line": 6,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/missing-double-quote-1724.conf",
+   "line": 8,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/missing-double-quote-1724.conf",
+   "line": 9,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/multivhost-1093b.conf",
+   "line": 172,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/multivhost-1093b.conf",
+   "line": 466,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143b.conf",
+   "line": 13,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143b.conf",
+   "line": 14,
+   "algorithm": "dh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143b.conf",
+   "line": 14,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143d.conf",
+   "line": 13,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143d.conf",
+   "line": 14,
+   "algorithm": "dh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143d.conf",
+   "line": 14,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/missing-quote-1724.conf",
+   "line": 8,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/missing-quote-1724.conf",
+   "line": 9,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/missing-quote-1724.conf",
+   "line": 9,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf",
+   "line": 11,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf",
+   "line": 13,
+   "algorithm": "dh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf",
+   "line": 13,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf",
+   "line": 13,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/centos7_apache/apache/httpd/conf.d/ssl.conf",
+   "line": 75,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/augeas_vhosts/apache2/mods-available/ssl.conf",
+   "line": 77,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/default_vhost/apache2/mods-available/ssl.conf",
+   "line": 77,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/debian_apache_2_4/multiple_vhosts/apache2/mods-available/ssl.conf",
+   "line": 77,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "certbot",
+   "file": "certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf",
+   "line": 27,
+   "algorithm": "tls-legacy",
+   "side": "labeller_only",
+   "ruling": "known_gap",
+   "reason": "`SSLProtocol all -SSLv2 ...`: whether legacy versions remain enabled depends on the OpenSSL build; the tool reports a note, not a guess (D-027)"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 90,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 122,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 155,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 188,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 221,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 250,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 469,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 561,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 597,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 695,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 732,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 859,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 895,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 930,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 967,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 1246,
+   "algorithm": "rsa",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "openssl",
+   "file": "test/ssl-tests/20-cert-select.cnf",
+   "line": 1868,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "server-configs-apache",
+   "file": "h5bp/tls/policy_balanced.conf",
+   "line": 14,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "server-configs-apache",
+   "file": "h5bp/tls/policy_strict.conf",
+   "line": 26,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "server-configs-nginx",
+   "file": "h5bp/tls/policy_balanced.conf",
+   "line": 17,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  },
+  {
+   "repo": "server-configs-nginx",
+   "file": "h5bp/tls/policy_strict.conf",
+   "line": 44,
+   "algorithm": "ecdh",
+   "side": "detector_only",
+   "ruling": "labeller_wrong",
+   "reason": "cipher alias (aECDSA, kRSA, EECDH+aRSA ...) selects suites using this algorithm; the labeller rubric said aliases name nothing, which was my error. Detector judgment, not independent agreement"
+  }
+ ]
+}

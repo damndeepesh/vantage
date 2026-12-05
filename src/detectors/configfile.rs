@@ -44,22 +44,38 @@ fn kind_of(path: &str) -> Option<Kind> {
         || (name.ends_with(".conf") && (in_dir("apache2") || in_dir("httpd")))
     {
         Some(Kind::Apache)
-    } else if name.starts_with("openssl") && name.ends_with(".cnf") {
+    } else if name.ends_with(".cnf") {
+        // OpenSSL's own test configs (`10-resumption.cnf`) and `openssl.cnf` variants. Only
+        // OpenSSL's directive names are read, so a `my.cnf` yields nothing.
         Some(Kind::OpenSsl)
-    } else if name.ends_with(".conf")
-        && (name.contains("ssl")
-            || name.contains("tls")
-            || [
-                "ssl",
-                "tls",
-                "snippets",
-                "conf.d",
-                "sites-enabled",
-                "sites-available",
-            ]
-            .iter()
-            .any(|d| in_dir(d)))
-    {
+    } else if is_template(name) {
+        template_kind(name)
+    } else if name.ends_with(".conf") {
+        // Any other `.conf`: the server type is unknown (certbot's test vhosts sit in directories
+        // named after nothing), so both directive sets apply. Only specific `ssl_*` / `SSL*`
+        // directive names are read, so an unrelated `.conf` yields nothing.
+        Some(Kind::WebServer)
+    } else {
+        None
+    }
+}
+
+/// A server config kept as a template (`nginx.tmpl`, `sshd_config.j2`): the settings are ordinary
+/// directive lines with template markup around them.
+fn is_template(name: &str) -> bool {
+    [".tmpl", ".j2", ".erb", ".template"]
+        .iter()
+        .any(|e| name.ends_with(e))
+}
+
+fn template_kind(name: &str) -> Option<Kind> {
+    if name.contains("sshd") || name.contains("ssh_config") {
+        Some(Kind::Ssh)
+    } else if name.contains("nginx") {
+        Some(Kind::Nginx)
+    } else if name.contains("apache") || name.contains("httpd") {
+        Some(Kind::Apache)
+    } else if name.contains("ssl") || name.contains("tls") {
         Some(Kind::WebServer)
     } else {
         None
@@ -73,6 +89,11 @@ impl Detector for ConfigFileDetector {
 
     fn handles(&self, path: &str) -> bool {
         kind_of(path).is_some()
+    }
+
+    /// A `.conf` that is not text cannot hold the directives read here; it is not an error.
+    fn detect_bytes(&self, _path: &str, _bytes: &[u8]) -> Option<Result<Detection, DetectError>> {
+        Some(Ok(Detection::default()))
     }
 
     fn detect(&self, path: &str, source: &str) -> Result<Detection, DetectError> {
@@ -227,6 +248,9 @@ fn group(name: &str) -> Option<(Algorithm, Params, String)> {
             Params::unknown(),
             "secp384r1mlkem1024".into(),
         ),
+        n if n.starts_with("brainpoolp") => {
+            (Algorithm::Ecdh, params_curve(name.trim()), n.to_string())
+        }
         "ffdhe2048" => (Algorithm::Dh, params_bits(2048), "ffdhe2048".into()),
         "ffdhe3072" => (Algorithm::Dh, params_bits(3072), "ffdhe3072".into()),
         "ffdhe4096" => (Algorithm::Dh, params_bits(4096), "ffdhe4096".into()),
@@ -308,12 +332,33 @@ fn is_suite_name(token: &str) -> bool {
             .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '-' || c == '_')
 }
 
+/// What one OpenSSL cipher-string alias part means for the inventory. Aliases such as `HIGH`
+/// stay unresolved; the parts that name a key exchange, authentication or a legacy cipher do not.
+fn alias_part(part: &str) -> Option<(Algorithm, Usage)> {
+    Some(match part {
+        "EECDH" | "ECDHE" | "kEECDH" | "kECDHE" | "ECDH" | "kECDH" => {
+            (Algorithm::Ecdh, Usage::KeyExchange)
+        }
+        "EDH" | "DHE" | "kEDH" | "kDHE" | "DH" | "kDH" => (Algorithm::Dh, Usage::KeyExchange),
+        "ECDSA" | "aECDSA" => (Algorithm::Ecdsa, Usage::Signature),
+        "aRSA" => (Algorithm::Rsa, Usage::Signature),
+        "kRSA" | "RSA" => (Algorithm::Rsa, Usage::KeyExchange),
+        "DSS" | "aDSS" => (Algorithm::Dsa, Usage::Signature),
+        "3DES" => (Algorithm::TripleDes, Usage::Encryption),
+        "DES" => (Algorithm::Des, Usage::Encryption),
+        "RC4" => (Algorithm::Rc4, Usage::Encryption),
+        "MD5" => (Algorithm::Md5, Usage::Hash),
+        _ => return None,
+    })
+}
+
 fn cipher_list(ctx: &Ctx<'_>, directive: &str, value: &str, d: &mut Detection) {
     let mut aliases = false;
     for token in value.split([':', ',', ' ']) {
-        let token = token.trim();
-        if token.is_empty() || token.starts_with(['!', '-']) {
-            continue; // exclusions remove suites; they are not uses
+        // `AES128-SHA@SECLEVEL=0` carries a security-level suffix; the name is what precedes it.
+        let token = token.split('@').next().unwrap_or("").trim();
+        if token.is_empty() || token.starts_with(['!', '-', '+']) {
+            continue; // exclusions remove suites; `+X` only reorders them
         }
         if is_suite_name(token) {
             for (algorithm, usage) in openssl_cipher_algorithms(token) {
@@ -326,7 +371,25 @@ fn cipher_list(ctx: &Ctx<'_>, directive: &str, value: &str, d: &mut Detection) {
                     Confidence::Medium,
                 ));
             }
-        } else {
+            continue;
+        }
+        // `EECDH+aRSA+AESGCM` selects suites matching every part, so each part that names an
+        // algorithm is one in use; `HIGH`, `AESGCM` and the like name none.
+        let mut named = false;
+        for part in token.split('+') {
+            if let Some((algorithm, usage)) = alias_part(part) {
+                named = true;
+                d.findings.push(ctx.finding(
+                    &format!("tls.alias.{token}"),
+                    directive,
+                    algorithm,
+                    usage,
+                    Params::unknown(),
+                    Confidence::Medium,
+                ));
+            }
+        }
+        if !named {
             aliases = true;
         }
     }
@@ -335,6 +398,71 @@ fn cipher_list(ctx: &Ctx<'_>, directive: &str, value: &str, d: &mut Detection) {
             "{}:{}: {directive} uses cipher aliases (HIGH, DEFAULT, ...); the suites they expand to are not resolved",
             ctx.path, ctx.line
         ));
+    }
+}
+
+/// TLS signature-algorithm lists (`ECDSA+SHA256:ed25519`, `rsa_pss_rsae_sha256`): the signature
+/// scheme and, when it is one of the findings, the hash.
+fn signature_algorithms(ctx: &Ctx<'_>, directive: &str, value: &str, d: &mut Detection) {
+    for token in value.split([':', ',']) {
+        let t = token.trim().to_ascii_lowercase();
+        if t.is_empty() {
+            continue;
+        }
+        let (scheme, hash) = match t.split_once('+') {
+            Some((a, b)) => (a.to_string(), b.to_string()),
+            None => (t.clone(), t.clone()),
+        };
+        let algorithm = if scheme.starts_with("rsa") || scheme == "pss" {
+            Some(Algorithm::Rsa)
+        } else if scheme.starts_with("ecdsa") {
+            Some(Algorithm::Ecdsa)
+        } else if scheme == "ed25519" {
+            Some(Algorithm::Ed25519)
+        } else if scheme.starts_with("dsa") {
+            Some(Algorithm::Dsa)
+        } else if matches!(scheme.as_str(), "mldsa44" | "mldsa65" | "mldsa87") {
+            let mut p = Params::unknown();
+            p.parameter_set = Param::Known(format!("ML-DSA-{}", &scheme[5..]));
+            d.findings.push(ctx.finding(
+                &format!("tls.sigalg.{t}"),
+                directive,
+                Algorithm::MlDsa,
+                Usage::Signature,
+                p,
+                Confidence::High,
+            ));
+            None
+        } else {
+            None
+        };
+        if let Some(a) = algorithm {
+            d.findings.push(ctx.finding(
+                &format!("tls.sigalg.{t}"),
+                directive,
+                a,
+                Usage::Signature,
+                Params::unknown(),
+                Confidence::High,
+            ));
+        }
+        let hash_alg = if hash.contains("sha1") {
+            Some(Algorithm::Sha1)
+        } else if hash.contains("md5") {
+            Some(Algorithm::Md5)
+        } else {
+            None
+        };
+        if let Some(h) = hash_alg {
+            d.findings.push(ctx.finding(
+                &format!("tls.sigalg.{t}"),
+                directive,
+                h,
+                Usage::Hash,
+                Params::unknown(),
+                Confidence::High,
+            ));
+        }
     }
 }
 
@@ -375,6 +503,19 @@ fn apache_setting(ctx: &Ctx<'_>, directive: &str, value: &str, d: &mut Detection
             }
         }
         "sslciphersuite" => cipher_list(ctx, directive, value, d),
+        "sslopensslconfcmd" => {
+            let (cmd, arg) = value.split_once(char::is_whitespace).unwrap_or((value, ""));
+            let arg = arg.trim();
+            match cmd.to_ascii_lowercase().as_str() {
+                "curves" | "groups" | "ecdhparameters" => groups(ctx, directive, arg, d),
+                "minprotocol" | "maxprotocol" => {
+                    if let Some(short) = legacy_version(arg) {
+                        d.findings.push(version_finding(ctx, directive, short));
+                    }
+                }
+                _ => {}
+            }
+        }
         _ => {}
     }
 }
@@ -446,12 +587,38 @@ fn openssl_setting(
     let ctx = Ctx { path, line };
     let value = value.trim_matches('"');
     match key.to_ascii_lowercase().as_str() {
-        "minprotocol" => {
+        // A maximum of TLS 1.0 means TLS 1.0 is what gets negotiated, so it is a use like a minimum.
+        "minprotocol" | "maxprotocol" => {
             if let Some(short) = legacy_version(value) {
                 d.findings.push(version_finding(&ctx, key, short));
             }
         }
-        "cipherstring" => cipher_list(&ctx, key, value, d),
+        k if k.ends_with("cipherstring") || k.ends_with("ciphers") => {
+            cipher_list(&ctx, key, value, d)
+        }
+        "signaturealgorithms" | "clientsignaturealgorithms" => {
+            signature_algorithms(&ctx, key, value, d)
+        }
+        // OpenSSL's TSA section: the digests a time-stamp request may use.
+        "digests" => {
+            for name in value.split(',').map(str::trim) {
+                let hash = match name.to_ascii_lowercase().as_str() {
+                    "md5" => Some(Algorithm::Md5),
+                    "sha1" => Some(Algorithm::Sha1),
+                    _ => None,
+                };
+                if let Some(h) = hash {
+                    d.findings.push(ctx.finding(
+                        "config.openssl.digests",
+                        key,
+                        h,
+                        Usage::Hash,
+                        Params::unknown(),
+                        Confidence::High,
+                    ));
+                }
+            }
+        }
         "groups" | "curves" => groups(&ctx, key, value, d),
         // The RSA key size `openssl req` generates by default, from the `[req]` section only.
         "default_bits" if section == "req" => match value.parse::<u32>() {
@@ -467,7 +634,7 @@ fn openssl_setting(
                 "{path}:{line}: default_bits `{value}` is not a number"
             )),
         },
-        "default_md" if section == "req" || section.ends_with("_ca") || section == "ca" => {
+        "default_md" => {
             let hash = match value.to_ascii_lowercase().as_str() {
                 "md5" => Some(Algorithm::Md5),
                 "sha1" => Some(Algorithm::Sha1),
@@ -510,13 +677,18 @@ mod tests {
             "etc/nginx/conf.d/tls.conf",
             "etc/httpd/conf.d/ssl.conf",
             "ssl/openssl.cnf",
+            "test/ssl-tests/10-resumption.cnf",
+            "conf/nginx.tmpl",
             "httpd-ssl.conf",
             "snippets/ssl-params.conf",
             "h5bp/tls/policy_strict.conf",
         ] {
             assert!(d.handles(p), "{p}");
         }
-        assert!(!d.handles("app/settings.conf"));
+        assert!(
+            d.handles("app/settings.conf"),
+            "any .conf is read, for specific directives only"
+        );
         assert!(!d.handles("main.go"));
     }
 
@@ -617,6 +789,15 @@ mod tests {
     }
 
     #[test]
+    fn a_maximum_protocol_of_tls10_is_a_use() {
+        let d = scan(
+            "10-resumption.cnf",
+            "[s]\nMaxProtocol = TLSv1\nMinProtocol = TLSv1.2\n",
+        );
+        assert_eq!(rules(&d), ["tls.version.1.0"]);
+    }
+
+    #[test]
     fn default_bits_outside_the_req_section_is_ignored() {
         let d = scan("openssl.cnf", "[ other ]\ndefault_bits = 1024\n");
         assert!(d.findings.is_empty());
@@ -630,5 +811,78 @@ mod tests {
         );
         assert!(rules(&d).contains(&"tls.version.1.0".to_string()));
         assert!(d.notes.iter().any(|n| n.contains("SSLProtocol all")));
+    }
+
+    #[test]
+    fn old_style_alias_combinations_name_their_algorithms() {
+        let d = scan(
+            "nginx.conf",
+            "ssl_ciphers EECDH+aRSA+AESGCM:RC4+RSA:+HIGH:!aNULL;\n",
+        );
+        let algs: Vec<_> = d.findings.iter().map(|f| f.algorithm.clone()).collect();
+        assert!(algs.contains(&Algorithm::Ecdh));
+        assert!(algs.contains(&Algorithm::Rc4));
+        assert!(algs.contains(&Algorithm::Rsa));
+        assert!(
+            d.notes.is_empty(),
+            "AESGCM and +HIGH are not unresolved aliases: {:?}",
+            d.notes
+        );
+    }
+
+    #[test]
+    fn an_unrelated_conf_file_yields_nothing() {
+        let d = scan(
+            "app/supervisord.conf",
+            "[program:x]\ncommand=/bin/run --ciphers fast\nSSLNote hi\n",
+        );
+        assert!(d.findings.is_empty() && d.notes.is_empty());
+    }
+
+    #[test]
+    fn pss_and_ml_dsa_signature_schemes_are_read() {
+        let d = scan("1.cnf", "[s]\nSignatureAlgorithms = pSs+SHA256:MLdsA44\n");
+        let algs: Vec<_> = d.findings.iter().map(|f| f.algorithm.clone()).collect();
+        assert!(algs.contains(&Algorithm::Rsa) && algs.contains(&Algorithm::MlDsa));
+    }
+
+    #[test]
+    fn a_security_level_suffix_is_not_part_of_the_suite_name() {
+        let d = scan(
+            "1.cnf",
+            "[s]\nCipherString = AES128-SHA@SECLEVEL=0\nRenegotiateCiphers = AES128-SHA\n",
+        );
+        assert_eq!(d.findings.len(), 2);
+    }
+
+    #[test]
+    fn openssl_signature_algorithm_lists_are_read() {
+        let d = scan(
+            "1.cnf",
+            "[s]\nSignatureAlgorithms = ecdSA+SHA256:RSA+SHA1:eD25519:rsa_pss_rsae_sha256\n",
+        );
+        let algs: Vec<_> = d.findings.iter().map(|f| f.algorithm.clone()).collect();
+        for a in [
+            Algorithm::Ecdsa,
+            Algorithm::Rsa,
+            Algorithm::Sha1,
+            Algorithm::Ed25519,
+        ] {
+            assert!(algs.contains(&a), "{a:?}");
+        }
+    }
+
+    #[test]
+    fn apache_openssl_conf_commands_and_tsa_digests_are_read() {
+        let d = scan(
+            "ssl.conf",
+            "SSLOpenSSLConfCmd Curves X25519:brainpoolP256r1\n",
+        );
+        assert_eq!(rules(&d), ["tls.group.x25519", "tls.group.brainpoolp256r1"]);
+        let t = scan(
+            "openssl.cnf",
+            "[tsa]\ndigests = sha1, sha256\ndefault_md = md5\n",
+        );
+        assert_eq!(t.findings.len(), 2);
     }
 }

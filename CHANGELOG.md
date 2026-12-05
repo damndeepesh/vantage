@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- Config scanning: signature-algorithm lists, alias combinations, `MaxProtocol`, Apache `SSLOpenSSLConfCmd`, templates, any `.conf`/`.cnf`; benchmark `make bench-config`
 - Scan config files: nginx, Apache, OpenSSH and openssl.cnf crypto settings
 - Certificates: DSA-with-SHA2, OIW DSA and RSA/ECDSA-SHA224 signature OIDs
 - Scan key and certificate files: PEM/DER certificates, requests, public and private keys, DH parameters, SSH keys

@@ -162,3 +162,33 @@ cryptography test suite, paramiko key classes, and certbot constants. Not tuned 
 so it is a fair first number. Of 473 labels, 430 were unmatched at first; every disagreement was ruled by me
 from the labeller's note, not re-read line by line, so the rulings are not independently audited.
 
+## Config files (nginx, Apache, OpenSSH, OpenSSL), first measurement
+
+45 real config files from 6 repositories (certbot, nginx-proxy, h5bp nginx and Apache configs, OpenSSL's test
+configs, OpenSSH), sample frozen before labelling (`bench/config/sample.json`), labelled blind by two Sonnet
+subagents (458 uses, `bench/config/blind.json`), scored by `bench/tools/score_config.py` (`make bench-config`).
+A line counts once per algorithm: a 20-suite cipher line is one setting.
+
+**This number is tuned, not held out.** The first run produced 519 disagreements; I fixed the detector for
+every real miss the sample exposed (`MaxProtocol`, OpenSSL test configs, `.tmpl` templates, any `.conf`,
+`SignatureAlgorithms` lists, `@SECLEVEL` suffixes, alias combinations such as `EECDH+aRSA`, Apache
+`SSLOpenSSLConfCmd`, TSA `digests`, brainpool curves) and then re-scored. There is no untuned config figure yet.
+
+| | |
+| --- | --- |
+| Matched labels | 320 |
+| Detector-only, ruled correct | 31 (all cipher aliases; see below) |
+| True positives | 351 |
+| False positives | 0 |
+| Misses | 0 |
+| Known gaps | 13 (`SSLProtocol all -SSLv2 ...`: effective versions depend on the OpenSSL build; reported as a note) |
+| Precision / in-scope recall / overall recall | 100% / 100% / 96.4% |
+
+Caveats, plainly:
+- The 31 detector-only findings are cipher aliases (`aECDSA`, `kRSA`, `EECDH+aRSA`). My labeller rubric told
+  labellers aliases name no algorithm, which was my error; I ruled the detector right. That is my judgment
+  over my own rubric, not independent agreement. Without those rulings: 320 matched, 31 unmatched findings.
+- 100% recall on 45 files, 6 repositories and most of them OpenSSL/certbot test fixtures is not a claim about
+  production configs. Expect lower on unseen files; the next step is a fresh, untuned sample.
+- Rulings were made by one person (me) from the file text, not independently audited.
+
