@@ -303,3 +303,16 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
 - Evidence so far is review by eye on h5bp, certbot, OpenSSH and OpenSSL configs plus synthetic tests; no
   blind-labelled accuracy number exists yet, and the README says so.
 
+## D-028 Config benchmark and what it changed (2026-12-05)
+
+- Config scanning is measured the same way as Go and Python: frozen sample, blind labellers, scorer with
+  rulings. The first run (519 disagreements) was mostly my detector's gaps, fixed in D-027's detector:
+  every `.conf` and `.cnf` is a candidate (directive names are specific, non-UTF-8 files are ignored not
+  failed), `MaxProtocol`, signature-algorithm lists, alias combinations, `@SECLEVEL`, `.tmpl`.
+- Cipher aliases that name an algorithm (`aECDSA`, `kRSA`, `EECDH+aRSA`) are findings (Medium confidence,
+  rule `tls.alias.*`); aliases that name none (`HIGH`, `AESGCM`) stay a note. The labeller rubric said
+  otherwise; the rubric was wrong and is recorded as such in the benchmark README.
+- `SSLProtocol all -SSLv2` stays a note: the effective set depends on the build and version.
+- A `.conf` that is not valid UTF-8 is decoded lossily and scanned, not skipped: skipping would drop real
+  settings silently (found by the security review). Directives are ASCII, so nothing is lost.
+

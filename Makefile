@@ -1,4 +1,4 @@
-.PHONY: setup dev fmt check build bench bench-corpus bench-results
+.PHONY: setup dev fmt check build bench bench-corpus bench-config bench-results
 
 setup:
 	rustup component add rustfmt clippy
@@ -32,3 +32,9 @@ bench-corpus:
 bench-results:
 	scripts/bench-fetch.sh
 	cargo run -q --locked --example accuracy -- --corpus --write-baseline --write-results > /dev/null
+
+# Config-file accuracy against blind labels (fetches pinned repositories; exits non-zero on an unruled disagreement).
+bench-config: build
+	scripts/bench-fetch-config.sh
+	python3 bench/tools/score_config.py
+
