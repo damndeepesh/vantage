@@ -129,3 +129,10 @@ fn synthetic_report_covering_all_variants_validates() {
     let doc: serde_json::Value = serde_json::from_str(&text).unwrap();
     common::assert_valid(&common::cyclonedx_validator(), &doc);
 }
+
+#[test]
+fn key_and_certificate_file_findings_validate() {
+    let doc = cbom(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/files"));
+    assert!(!doc["components"].as_array().unwrap().is_empty());
+    common::assert_valid(&common::cyclonedx_validator(), &doc);
+}

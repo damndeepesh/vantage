@@ -13,6 +13,7 @@ use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
 use rustls::{ClientConfig, ClientConnection, DigitallySignedStruct, SignatureScheme};
 use x509_parser::prelude::{FromDer, X509Certificate};
 use x509_parser::public_key::PublicKey;
+use x509_parser::x509::SubjectPublicKeyInfo;
 
 use super::starttls::Starttls;
 use super::{ProbeError, Target};
@@ -119,7 +120,7 @@ pub fn fetch(
         .ok_or_else(|| fail("the server sent no certificate".into()))
 }
 
-fn curve_name(oid: &str) -> Option<&'static str> {
+pub(crate) fn curve_name(oid: &str) -> Option<&'static str> {
     match oid {
         "1.2.840.10045.3.1.7" => Some("P-256"),
         "1.3.132.0.34" => Some("P-384"),
@@ -138,8 +139,7 @@ fn mldsa_set(oid: &str) -> Option<&'static str> {
 }
 
 /// Public-key algorithm of a certificate, or `None` for one we do not model.
-fn public_key(cert: &X509Certificate<'_>) -> Option<(Algorithm, Params)> {
-    let spki = cert.public_key();
+pub(crate) fn public_key(spki: &SubjectPublicKeyInfo<'_>) -> Option<(Algorithm, Params)> {
     let oid = spki.algorithm.algorithm.to_id_string();
     let mut params = Params::unknown();
     let algorithm = match oid.as_str() {
@@ -176,8 +176,12 @@ fn public_key(cert: &X509Certificate<'_>) -> Option<(Algorithm, Params)> {
 
 /// Signature algorithm of a certificate plus its hash when the hash is itself a finding.
 fn signature(cert: &X509Certificate<'_>) -> Option<(Algorithm, Option<Algorithm>)> {
-    let oid = cert.signature_algorithm.algorithm.to_id_string();
-    Some(match oid.as_str() {
+    signature_by_oid(&cert.signature_algorithm.algorithm.to_id_string())
+}
+
+/// The same, from a signature-algorithm OID (also used for certificate requests).
+pub(crate) fn signature_by_oid(oid: &str) -> Option<(Algorithm, Option<Algorithm>)> {
+    Some(match oid {
         "1.2.840.113549.1.1.4" => (Algorithm::Rsa, Some(Algorithm::Md5)),
         "1.2.840.113549.1.1.5" => (Algorithm::Rsa, Some(Algorithm::Sha1)),
         "1.2.840.113549.1.1.10"
@@ -197,7 +201,7 @@ fn signature(cert: &X509Certificate<'_>) -> Option<(Algorithm, Option<Algorithm>
     })
 }
 
-fn finding(
+pub(crate) fn finding(
     path: &str,
     symbol: &str,
     rule: &str,
@@ -220,6 +224,16 @@ fn finding(
 /// Findings for a certificate chain (leaf first). A certificate that cannot be parsed or
 /// uses an algorithm we do not model becomes a warning, never a silent gap.
 pub fn findings(path: &str, symbol: &str, chain: &[Vec<u8>]) -> (Vec<Finding>, Vec<String>) {
+    findings_as("tls.cert", path, symbol, chain)
+}
+
+/// As [`findings`], with the rule-id prefix chosen by the caller (`tls.cert`, `file.cert`).
+pub(crate) fn findings_as(
+    prefix: &str,
+    path: &str,
+    symbol: &str,
+    chain: &[Vec<u8>],
+) -> (Vec<Finding>, Vec<String>) {
     let mut out = Vec::new();
     let mut warnings = Vec::new();
     for (i, der) in chain.iter().enumerate() {
@@ -233,11 +247,11 @@ pub fn findings(path: &str, symbol: &str, chain: &[Vec<u8>]) -> (Vec<Finding>, V
             warnings.push(format!("{path}: {role} certificate could not be parsed"));
             continue;
         };
-        match public_key(&cert) {
+        match public_key(cert.public_key()) {
             Some((a, p)) => out.push(finding(
                 path,
                 &symbol,
-                "tls.cert.public_key",
+                &format!("{prefix}.public_key"),
                 a,
                 Usage::Signature,
                 p,
@@ -252,7 +266,7 @@ pub fn findings(path: &str, symbol: &str, chain: &[Vec<u8>]) -> (Vec<Finding>, V
                 out.push(finding(
                     path,
                     &symbol,
-                    "tls.cert.signature",
+                    &format!("{prefix}.signature"),
                     a,
                     Usage::Signature,
                     Params::unknown(),
@@ -261,7 +275,7 @@ pub fn findings(path: &str, symbol: &str, chain: &[Vec<u8>]) -> (Vec<Finding>, V
                     out.push(finding(
                         path,
                         &symbol,
-                        "tls.cert.signature_hash",
+                        &format!("{prefix}.signature_hash"),
                         h,
                         Usage::Hash,
                         Params::unknown(),

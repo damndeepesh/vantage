@@ -268,3 +268,20 @@ Cost: an ECDH-only use is labelled `ecdsa` in the output. Bare type mentions
   mean the client does; anything else says nothing. Two extra connections per target. Verified against a
   real rustls server both ways (`ignore_client_order`). Reported as a note, not a finding.
 
+## D-026 Key and certificate files (2026-12-05)
+
+- A `certfile` detector reads PEM and DER material found in a scanned tree and reuses the probe's
+  certificate code (`probe::cert`), so a certificate in a repo and one on a server produce the same
+  parameters; rule ids are `file.*` instead of `tls.*`.
+- Metadata only: key bytes are parsed in memory for a size or curve and dropped. An encrypted PKCS#8 key
+  has nothing readable, so it is a note, not a finding and not a scan failure. OpenSSH keys keep their
+  public blob in clear, so a locked key's algorithm is still known. Explicit EC parameters give `unknown`.
+- PKCS#12 and JKS are not read: binary and nearly always password protected. Said so in the README rather
+  than guessed at.
+- `Detector::detect_bytes` lets a detector read non-UTF-8 files (DER) without every such file becoming a
+  scan issue. `Detection.notes` carries things worth saying that are not failures.
+- The walker no longer honours the scanner machine's global git ignore: results must not depend on whose
+  laptop runs the scan (found when a `*.key` global ignore hid every key file).
+- Competitor note: cbomkit-theia (IBM/PQCA, Go, Apache-2.0) already scans certificates, so this is parity
+  plus SARIF and one binary, not a lead. The config scanner is the differentiator.
+

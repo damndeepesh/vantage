@@ -2,6 +2,7 @@
 
 use crate::detector::Detector;
 
+mod certfile;
 mod go;
 mod go_rules;
 mod python;
@@ -12,7 +13,11 @@ pub(crate) use go_rules::cipher_suite_algorithms;
 
 /// Every detector enabled in this build.
 pub fn all() -> Vec<Box<dyn Detector>> {
-    vec![Box::new(go::GoDetector), Box::new(python::PythonDetector)]
+    vec![
+        Box::new(go::GoDetector),
+        Box::new(python::PythonDetector),
+        Box::new(certfile::CertFileDetector),
+    ]
 }
 
 /// The Go detector alone: the accuracy benchmarks are Go corpora, and a second language must not
